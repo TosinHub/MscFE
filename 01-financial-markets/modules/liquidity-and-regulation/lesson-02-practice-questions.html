@@ -1,0 +1,122 @@
+<h1>Lesson 2: Credit Risk Deep Dive, Liens, and Model Risk – Practice Questions</h1>
+<h2>First and Second Liens</h2>
+<h3>Question 1</h3>
+<p>Define first lien and second lien. In a default, who is paid first from the sale of the house?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>First lien (primary mortgage):</strong> Secured by the mortgage and has <strong>priority of payment</strong> over any other liens. In default, it is paid first from the sale of the house.</li>
+<li><strong>Second lien (secondary mortgage):</strong> Also secured by the mortgage but has <strong>lower priority</strong> than the first lien. It is paid only after the first lien is satisfied.</li>
+</ul>
+<p>The <strong>first-lien lender</strong> is paid first; the <strong>second-lien lender</strong> receives only what remains after the first lien is paid.</p>
+<hr />
+<h3>Question 2</h3>
+<p>Why might an MBS investor prefer a pool where almost all loans are first-lien?</p>
+<p><strong>Answer:</strong></p>
+<p>The <strong>first lien is senior</strong> to the second lien. In default, the first-lien creditor has <strong>priority</strong> to the value of the collateral. A pool with <strong>mostly first-lien</strong> loans has <strong>better collateral quality</strong>: in a downturn, first-lien holders are more likely to recover. Second-lien holders absorb losses first (after the borrower’s equity is wiped out), so a pool with many second-lien loans is <strong>riskier</strong> for the MBS investor.</p>
+<hr />
+<h2>Default Rates by LTV and DTI</h2>
+<h3>Question 3</h3>
+<p>How do LTV and DTI relate to default probability, according to empirical evidence?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Higher LTV</strong> (especially approaching 100%) and <strong>higher debt-service-to-income (DTI)</strong> are associated with <strong>higher probability of default (PD)</strong>. Empirical studies (e.g. loan-level data, graphs of default rates by LTV and by DTI) show an <strong>upward slope</strong>: as LTV or DTI increases, default rates increase. Government-backed or guaranteed loans (e.g. NHG) tend to show <strong>lower default rates</strong> than otherwise similar non-guaranteed loans at the same LTV or DTI.</p>
+<hr />
+<h2>Non-Recourse and Option Analogies</h2>
+<h3>Question 4</h3>
+<p>What is a non-recourse mortgage? Why is the bank’s position analogous to a short put?</p>
+<p><strong>Answer:</strong></p>
+<p>In a <strong>non-recourse</strong> loan, the <strong>lender’s claim is limited to the collateral</strong> (the house); the lender generally <strong>cannot pursue the borrower’s other assets</strong> for a shortfall. The bank’s <strong>loss</strong> arises when the house value <strong>falls below the loan balance</strong> and the borrower defaults (e.g. walks away). The bank’s P&amp;L is <strong>flat</strong> when house value ≥ loan balance and <strong>increases in loss</strong> as house value falls below the loan (strike). This payoff shape is the same as that of a <strong>short put</strong> on the house value with strike equal to the <strong>loan balance</strong>.</p>
+<hr />
+<h3>Question 5</h3>
+<p>Why is the homeowner’s equity in a non-recourse mortgage analogous to a long call?</p>
+<p><strong>Answer:</strong></p>
+<p>The <strong>homeowner</strong> has <strong>limited downside</strong> (they can walk away and not lose other assets) and <strong>unlimited upside</strong> (they benefit from house price appreciation). Their payoff is <strong>zero or negative</strong> (e.g. down payment lost) when house value is below the loan balance, and <strong>positive and increasing</strong> as house value rises above the loan. This is the same shape as a <strong>long call</strong> on the house value with strike ≈ loan balance.</p>
+<hr />
+<h2>Conditions and Pool Characteristics</h2>
+<h3>Question 6</h3>
+<p>What is a cash-out refinance? Why might a pool with a high percentage of cash-out refinance loans be riskier?</p>
+<p><strong>Answer:</strong></p>
+<p>A <strong>cash-out refinance</strong> is when the borrower <strong>withdraws</strong> additional principal (new loan &gt; old balance), increasing leverage. A pool with a high percentage of <strong>cash-out refinance</strong> loans may be <strong>riskier</strong> because: (1) <strong>LTV/CLTV</strong> is often higher (more debt per dollar of collateral); (2) the purpose may be consumption rather than investment; (3) it may indicate less equity cushion. From a <strong>conditions</strong> (and collateral) perspective, <strong>purchase</strong> and <strong>primary residence</strong> loans are generally considered <strong>lower risk</strong> than heavy refinance/cash-out and investor/second-home loans.</p>
+<hr />
+<h3>Question 7</h3>
+<p>What is CLTV? Why might analysts pay attention to the proportion of borrowers with CLTV &gt; 80%?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>CLTV (Combined Loan-to-Value)</strong> = (Sum of <strong>original principal balances of all loans</strong> secured by the property) / <strong>Appraised value</strong>. It measures total leverage on the property (first + second lien, etc.). <strong>Higher CLTV</strong> (e.g. &gt; 80%) means <strong>less equity</strong> and is associated with <strong>higher default risk</strong>. Analysts focus on the <strong>proportion of borrowers with CLTV &gt; 80%</strong> to assess <strong>collateral and capital</strong> quality of the pool.</p>
+<hr />
+<h2>Model Risk and Credit Risk Formulae</h2>
+<h3>Question 8</h3>
+<p>Define PD, LGD, EAD, RR, and EL. Give the relationship EL = PD × LGD × EAD (and the version using LGD as a fraction).</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>PD (Probability of Default):</strong> Likelihood the borrower defaults within a given horizon.</li>
+<li><strong>LGD (Loss Given Default):</strong> Fraction (or dollar amount) of exposure lost when default occurs.</li>
+<li><strong>EAD (Exposure at Default):</strong> Total value of the loan (exposure) at the time of default.</li>
+<li><strong>RR (Recovery Rate):</strong> Percentage of each dollar of exposure recovered in default. <strong>LGD = 1 − RR</strong> (as fractions).</li>
+<li><strong>EL (Expected Loss):</strong> <strong>EL = PD × LGD × EAD</strong> (in currency). If LGD is a fraction: <strong>EL = EAD × PD × LGD</strong>.</li>
+</ul>
+<hr />
+<h3>Question 9</h3>
+<p>A bank has a loan with EAD = $320,000 and assumes RR = 50%. What is LGD in dollar terms? If PD = 6%, what is the expected loss?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>LGD (dollar) = EAD × (1 − RR) = 320,000 × 0.5 = $160,000.</strong><br />
+<strong>EL = PD × LGD = 0.06 × 160,000 = $9,600.</strong></p>
+<hr />
+<h3>Question 10</h3>
+<p>Outstanding debt is $320,000; quick-sale value of collateral is $190,000. What is LGD as a percentage? If PD = 6%, what is expected loss (using this LGD)?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>LGD (percentage) = 1 − (190,000 / 320,000) = 1 − 0.59375 ≈ 40.63%.</strong><br />
+<strong>EL = Outstanding debt × PD × LGD = 320,000 × 0.06 × 0.4063 ≈ $7,801.</strong><br />
+Using collateral (lower LGD) <strong>reduces</strong> expected loss compared to a generic RR assumption.</p>
+<hr />
+<h2>Information Asymmetry and Moral Hazard</h2>
+<h3>Question 11</h3>
+<p>What are SIVA, SISA, NINA, and NINJA? Why are they sometimes called “liar loans”?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>SIVA:</strong> Stated Income, Verified Assets.</li>
+<li><strong>SISA:</strong> Stated Income, Stated Assets.</li>
+<li><strong>NINA:</strong> No Income, No Assets.</li>
+<li><strong>NINJA:</strong> No Income, No Job or Assets.</li>
+</ul>
+<p>Borrowers <strong>state</strong> (or omit) income and assets without full verification. They are sometimes called <strong>“liar loans”</strong> because borrowers could <strong>overstate</strong> capacity and capital; the lender has <strong>asymmetric information</strong> (borrower knows more), creating <strong>informational friction</strong> and potential <strong>moral hazard</strong>.</p>
+<hr />
+<h3>Question 12</h3>
+<p>Explain moral hazard in the context of (a) insurance and (b) a non-recourse mortgage.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>(a) Insurance:</strong> Once insured, the insured party may take <strong>less care</strong> (e.g. fire safety, car security) because the <strong>insurer</strong> bears the loss—the insured does not bear the full cost of the risk.</p>
+<p><strong>(b) Non-recourse mortgage:</strong> If the house value falls <strong>below</strong> the loan balance (e.g. $400,000 loan, house worth $300,000), the borrower can <strong>walk away</strong> and the <strong>lender</strong> bears the loss. The borrower does not bear the full cost of the decline; this can encourage <strong>default</strong> when underwater (moral hazard).</p>
+<hr />
+<h2>Conflicts of Interest and Regulation</h2>
+<h3>Question 13</h3>
+<p>What conflict of interest do rating agencies face? Why does it matter for MBS and structured products?</p>
+<p><strong>Answer:</strong></p>
+<p>Rating agencies are <strong>paid by the issuers</strong> of the debt they rate. This can create an incentive to give <strong>favorable ratings</strong> to retain business, potentially <strong>compromising objectivity</strong>. For MBS and structured products, <strong>overstated ratings</strong> contributed to the crisis: investors relied on ratings that did not fully reflect credit risk. Investors should consider <strong>independent</strong> credit analysis and the <strong>limitations</strong> of ratings.</p>
+<hr />
+<h3>Question 14</h3>
+<p>What is meant by “excessive leverage” and “synthetic leverage” in the context of regulation (e.g. Dodd-Frank)?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Excessive leverage:</strong> Investment banks (and others) held very <strong>high debt relative to equity</strong>, amplifying losses when asset values fell.</li>
+<li><strong>Synthetic leverage:</strong> <strong>Derivatives</strong> (e.g. CDS, structured products) created <strong>large notional exposure</strong> with limited <strong>capital</strong>, adding another layer of leverage. <strong>Dodd-Frank</strong> and related regulation aimed to <strong>limit</strong> leverage and <strong>synthetic leverage</strong> and to improve transparency (e.g. of rating agencies’ methodologies).</li>
+</ul>
+<hr />
+<h2>5 Cs and Pool Statistics</h2>
+<h3>Question 15</h3>
+<p>How do the 5 Cs map to mortgage pool statistics used when evaluating an MBS?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Character:</strong> Delinquencies, bankruptcy, <strong>low credit score</strong> (e.g. FICO).</li>
+<li><strong>Capacity:</strong> <strong>Debt-service-to-income (DTI)</strong>.</li>
+<li><strong>Capital / Collateral:</strong> <strong>LTV</strong>, <strong>CLTV</strong>, proportion with CLTV &gt; 80%.</li>
+<li><strong>Conditions:</strong> <strong>Purchase vs refinance</strong> (including cash-out); <strong>primary residence vs second home vs investor</strong>; <strong>first-lien vs second-lien</strong> share.</li>
+</ul>
+<p>Pool statistics (e.g. % first-lien, % purchase, % primary residence, average CLTV, average DTI) are used to assess the <strong>credit and collateral quality</strong> of the underlying mortgages.</p>
+<hr />
+<h3>Question 16</h3>
+<p>What does “all models are wrong but some are useful” mean for credit risk models (PD, LGD, EL)?</p>
+<p><strong>Answer:</strong></p>
+<p>Models depend on <strong>inputs</strong> and <strong>assumptions</strong>; they are <strong>simplifications</strong> of reality and thus “wrong” in the sense of not being perfect. They are <strong>useful</strong> if they help <strong>structure thinking</strong>, <strong>compare</strong> loans or pools, and <strong>quantify</strong> risk (e.g. PD, LGD, EL) for pricing and capital. It is important to know <strong>which inputs can be known exactly</strong> and <strong>which must be estimated</strong>, and to use models <strong>judiciously</strong> (model risk).</p>
+<hr />
+<h3>Question 17</h3>
+<p>What will the next lesson in this module cover?</p>
+<p><strong>Answer:</strong></p>
+<p>The <strong>next lesson</strong> will cover: the <strong>broader credit market</strong> and <strong>credit risk</strong> (probability of default); the <strong>relationship between credit spread and probability of default</strong>; how <strong>investors</strong> use <strong>rating agencies</strong> and the <strong>relationship between credit ratings and PD</strong>; and <strong>liquidity risk</strong> and <strong>ways to quantify</strong> it.</p>

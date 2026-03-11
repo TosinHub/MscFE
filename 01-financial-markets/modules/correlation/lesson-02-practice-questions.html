@@ -1,0 +1,242 @@
+<h1>Lesson 2: Correlation - Practice Questions</h1>
+<h2>Diversification and Negative Correlations</h2>
+<h3>Question 1</h3>
+<p>An equally weighted portfolio has <strong>σ_A = 4%</strong>, <strong>σ_B = 10%</strong>. Compute <strong>σ_P</strong> when <strong>ρ_A,B = 1</strong>, <strong>0.5</strong>, <strong>0</strong>, <strong>−0.5</strong>, and <strong>−1</strong>.</p>
+<p><strong>Answer:</strong></p>
+<p>Use <strong>σ_P = √(w_A² σ_A² + w_B² σ_B² + 2 ρ w_A w_B σ_A σ_B)</strong> with <strong>w_A = w_B = 0.50</strong>, <strong>σ_A = 0.04</strong>, <strong>σ_B = 0.10</strong>.</p>
+<ul>
+<li>
+<p><strong>ρ = 1:</strong><br />
+  σ_P = √(0.25×0.0016 + 0.25×0.01 + 2×1×0.25×0.004) = √0.0070 ≈ <strong>8.37%</strong></p>
+</li>
+<li>
+<p><strong>ρ = 0.5:</strong><br />
+  σ_P = √(0.0029 + 2×0.5×0.001) = √0.0039 ≈ <strong>6.24%</strong></p>
+</li>
+<li>
+<p><strong>ρ = 0:</strong><br />
+  σ_P = √(0.0004 + 0.0025) = √0.0029 ≈ <strong>5.39%</strong></p>
+</li>
+<li>
+<p><strong>ρ = −0.5:</strong><br />
+  σ_P = √(0.0029 − 0.001) = √0.0019 ≈ <strong>4.36%</strong></p>
+</li>
+<li>
+<p><strong>ρ = −1:</strong><br />
+  σ_P = √(0.0029 − 0.002) = √0.0009 = <strong>3.00%</strong></p>
+</li>
+</ul>
+<p><strong>Answer:</strong><br />
+ρ = 1 → 8.37%; ρ = 0.5 → 6.24%; ρ = 0 → 5.39%; ρ = −0.5 → 4.36%; ρ = −1 → 3.00%.</p>
+<hr />
+<h3>Question 2</h3>
+<p>Same setup as Question 1 (<strong>w_A = w_B = 0.5</strong>, <strong>σ_A = 4%</strong>, <strong>σ_B = 10%</strong>). Use the <strong>variance reduction</strong> formula vs <strong>ρ = 1</strong> to find the reduction when <strong>ρ = 0</strong> and when <strong>ρ = −0.5</strong>.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Variance reduction = (1 − ρ) × (2 w_A w_B σ_A σ_B)</strong><br />
+<strong>2 w_A w_B σ_A σ_B = 2 × 0.25 × 0.04 × 0.10 = 0.002</strong></p>
+<ul>
+<li>
+<p><strong>ρ = 0:</strong><br />
+  Reduction = (1 − 0) × 0.002 = <strong>0.002</strong> (variance units).<br />
+  In % terms, σ_P drops from 8.37% (ρ=1) to 5.39% (ρ=0).</p>
+</li>
+<li>
+<p><strong>ρ = −0.5:</strong><br />
+  Reduction = (1 − (−0.5)) × 0.002 = 1.5 × 0.002 = <strong>0.003</strong>.</p>
+</li>
+</ul>
+<p><strong>Answer:</strong><br />
+ρ = 0: variance reduction = 0.002; ρ = −0.5: variance reduction = 0.003.</p>
+<hr />
+<h3>Question 3</h3>
+<p><strong>σ_A = 5%</strong>, <strong>σ_B = 12%</strong>, <strong>w_A = 0.60</strong>, <strong>w_B = 0.40</strong>. Calculate <strong>σ_P</strong> when <strong>ρ_A,B = 0.7</strong> and when <strong>ρ_A,B = −0.3</strong>.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>ρ = 0.7:</strong><br />
+σ_P = √(0.36×0.0025 + 0.16×0.0144 + 2×0.7×0.24×0.05×0.12)<br />
+= √(0.0009 + 0.002304 + 0.002016) = √0.00522 ≈ <strong>7.22%</strong></p>
+<p><strong>ρ = −0.3:</strong><br />
+σ_P = √(0.003204 − 2×0.3×0.24×0.006) = √(0.003204 − 0.000864) = √0.00234 ≈ <strong>4.84%</strong></p>
+<p><strong>Answer:</strong><br />
+ρ = 0.7 → σ_P ≈ 7.22%; ρ = −0.3 → σ_P ≈ 4.84%.</p>
+<hr />
+<h2>Pearson Correlation</h2>
+<h3>Question 4</h3>
+<p>Covariance between assets A and B is <strong>0.0012</strong>. <strong>σ_A = 4%</strong>, <strong>σ_B = 6%</strong>. Find <strong>ρ_A,B</strong> (Pearson).</p>
+<p><strong>Answer:</strong></p>
+<p><strong>ρ_A,B = σ_A,B / (σ_A × σ_B) = 0.0012 / (0.04 × 0.06) = 0.0012 / 0.0024 = 0.5</strong></p>
+<p><strong>Answer:</strong> <strong>ρ_A,B = 0.5</strong></p>
+<hr />
+<h3>Question 5</h3>
+<p><strong>σ_A,B = −0.0008</strong>, <strong>σ_A = 5%</strong>, <strong>σ_B = 8%</strong>. Calculate <strong>ρ_A,B</strong>.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>ρ_A,B = −0.0008 / (0.05 × 0.08) = −0.0008 / 0.004 = −0.2</strong></p>
+<p><strong>Answer:</strong> <strong>ρ_A,B = −0.2</strong></p>
+<hr />
+<h2>Spearman Correlation</h2>
+<h3>Question 6</h3>
+<p>Two analysts rank 5 stocks (1 = best, 5 = worst):</p>
+<table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>Analyst 1</th>
+<th>Analyst 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>R</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>S</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>T</td>
+<td>5</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Compute <strong>d_i = rank₁ − rank₂</strong> for each stock, <strong>Σ d_i²</strong>, and <strong>Spearman’s ρ</strong>.</p>
+<p><strong>Answer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>rank₁</th>
+<th>rank₂</th>
+<th>d_i</th>
+<th>d_i²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>2</td>
+<td>3</td>
+<td>−1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>S</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Σ d_i² = 2</strong>, <strong>n = 5</strong>.</p>
+<p><strong>ρ_Spearman = 1 − [6 × 2] / [5 × 24] = 1 − 12/120 = 1 − 0.1 = 0.9</strong></p>
+<p><strong>Answer:</strong> <strong>ρ_Spearman = 0.9</strong></p>
+<hr />
+<h3>Question 7</h3>
+<p><strong>X</strong> = {2, 4, 6, 8, 10}, <strong>Y</strong> = {1, 2, 3, 4, 5}. Ranks match perfectly. Verify <strong>Spearman’s ρ = 1</strong>.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>rank(X)</strong> = {1, 2, 3, 4, 5}, <strong>rank(Y)</strong> = {1, 2, 3, 4, 5} → <strong>d_i = 0</strong> for all i → <strong>Σ d_i² = 0</strong>.</p>
+<p><strong>ρ_Spearman = 1 − 0 / [5 × 24] = 1.</strong></p>
+<p><strong>Answer:</strong> <strong>ρ_Spearman = 1.</strong></p>
+<hr />
+<h2>Kendall’s Tau (Conceptual)</h2>
+<h3>Question 8</h3>
+<p>For a small dataset, <strong>C = 7</strong> concordant pairs and <strong>D = 2</strong> discordant pairs. Compute <strong>Kendall’s τ</strong>.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>τ = (C − D) / (C + D) = (7 − 2) / (7 + 2) = 5/9 ≈ 0.556</strong></p>
+<p><strong>Answer:</strong> <strong>τ ≈ 0.556</strong></p>
+<hr />
+<h3>Question 9</h3>
+<p><strong>τ = 0.85</strong> for two analysts’ stock rankings. Interpret.</p>
+<p><strong>Answer:</strong><br />
+Strong <strong>positive</strong> agreement: when one analyst ranks a stock higher, the other tends to as well. <strong>τ</strong> close to 1 indicates very similar <strong>ordering</strong> of stocks.</p>
+<hr />
+<h2>Diversification Benefit and Correlation Threshold</h2>
+<h3>Question 10</h3>
+<p><strong>w_A = 0.5</strong>, <strong>σ_A = 6%</strong>, <strong>σ_B = 10%</strong>. The diversification-benefit threshold for <strong>ρ</strong> (simplified two-asset form) is<br />
+<strong>ρ_threshold = [(1 − w_A²) σ_A² − (1 − w_A)² σ_B²] / [2 w_A (1 − w_A) σ_A σ_B]</strong>.</p>
+<p>Compute <strong>ρ_threshold</strong>. If <strong>ρ_A,B = 0.3</strong>, does the portfolio have a diversification benefit relative to this benchmark?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>1 − w_A² = 0.75</strong>, <strong>(1 − w_A)² = 0.25</strong>, <strong>2 w_A (1 − w_A) = 0.5</strong>.</p>
+<p><strong>Numerator</strong> = 0.75×0.0036 − 0.25×0.01 = 0.0027 − 0.0025 = 0.0002<br />
+<strong>Denominator</strong> = 0.5 × 0.06 × 0.10 = 0.003  </p>
+<p><strong>ρ_threshold = 0.0002 / 0.003 ≈ 0.067.</strong></p>
+<p><strong>ρ_A,B = 0.3 &gt; 0.067</strong> → <strong>No</strong> diversification benefit relative to this specific benchmark (we are <em>above</em> the threshold).<br />
+(Note: The exact interpretation depends on how the benchmark <strong>σ²_P</strong> is defined; the calculation shows the structure.)</p>
+<p><strong>Answer:</strong> <strong>ρ_threshold ≈ 0.067</strong>. For <strong>ρ = 0.3</strong>, no diversification benefit relative to this benchmark.</p>
+<hr />
+<h2>Conceptual</h2>
+<h3>Question 11</h3>
+<p>Why can <strong>Pearson</strong> correlation miss a strong <strong>Y = X³</strong> relationship, while <strong>Spearman</strong> can be 1?</p>
+<p><strong>Answer:</strong><br />
+Pearson measures <strong>linear</strong> association. <strong>Y = X³</strong> is <strong>non-linear</strong>, so Pearson &lt; 1. Spearman uses <strong>ranks</strong> and measures <strong>monotonic</strong> association; the <strong>order</strong> of X and Y matches perfectly, so <strong>Spearman = 1</strong>.</p>
+<hr />
+<h3>Question 12</h3>
+<p>For <strong>Y = X²</strong> with <strong>X</strong> symmetric around 0, both <strong>Pearson</strong> and <strong>Spearman</strong> can be 0. Why?</p>
+<p><strong>Answer:</strong><br />
+<strong>Y = X²</strong> is <strong>non-monotonic</strong> (Y falls then rises as X increases). Pearson looks for <strong>linear</strong> relationship; Spearman for <strong>monotonic</strong>. Neither is designed for U-shaped (or inverted-U) relationships, so both can be (near) zero.</p>
+<hr />
+<h3>Question 13</h3>
+<p>When is <strong>Kendall’s τ</strong> preferred over <strong>Spearman’s ρ</strong>?</p>
+<p><strong>Answer:</strong><br />
+When we have <strong>ordinal</strong> or <strong>ranked</strong> data, <strong>ties</strong>, or <strong>outliers</strong>. Kendall is <strong>non-parametric</strong>, robust, and has <strong>better statistical properties</strong> in many settings. It is often preferred for <strong>analyst rankings</strong>, <strong>surveys</strong>, or <strong>non-normal</strong> data.</p>
+<hr />
+<h2>Comprehensive</h2>
+<h3>Question 14</h3>
+<p><strong>r_A = 6%</strong>, <strong>r_B = 14%</strong>, <strong>σ_A = 5%</strong>, <strong>σ_B = 12%</strong>, <strong>w_A = w_B = 0.5</strong>, <strong>ρ = −0.6</strong>.</p>
+<ul>
+<li>(a) Portfolio return <strong>r_P</strong>  </li>
+<li>(b) Portfolio standard deviation <strong>σ_P</strong>  </li>
+<li>(c) Variance reduction vs <strong>ρ = 1</strong> (use <strong>(1 − ρ) × (2 w_A w_B σ_A σ_B)</strong>)</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<p><strong>(a)</strong> <strong>r_P = 0.5 × 6% + 0.5 × 14% = 10%</strong></p>
+<p><strong>(b)</strong><br />
+<strong>σ_P = √(0.25×0.0025 + 0.25×0.0144 + 2×(−0.6)×0.25×0.05×0.12)</strong><br />
+<strong>= √(0.000625 + 0.0036 − 0.0018) = √0.002425 ≈ 4.92%</strong></p>
+<p><strong>(c)</strong><br />
+<strong>2 w_A w_B σ_A σ_B = 2 × 0.25 × 0.05 × 0.12 = 0.003</strong><br />
+<strong>Variance reduction = (1 − (−0.6)) × 0.003 = 1.6 × 0.003 = 0.0048</strong></p>
+<p><strong>Answer:</strong><br />
+(a) <strong>r_P = 10%</strong><br />
+(b) <strong>σ_P ≈ 4.92%</strong><br />
+(c) <strong>Variance reduction = 0.0048</strong> (variance units).</p>
+<hr />
+<h3>Question 15</h3>
+<p>Briefly state <strong>one</strong> advantage of <strong>Spearman</strong> over <strong>Pearson</strong> and <strong>one</strong> limitation of <strong>Spearman</strong>.</p>
+<p><strong>Answer:</strong><br />
+<strong>Advantage:</strong> Spearman uses <strong>ranks</strong>, so it captures <strong>monotonic</strong> (not only linear) association and is <strong>robust</strong> to outliers and some <strong>non-normal</strong> distributions.<br />
+<strong>Limitation:</strong> It still requires <strong>monotonicity</strong>. For <strong>non-monotonic</strong> relationships (e.g. <strong>Y = X²</strong>), Spearman can be (near) zero even when a clear relationship exists.</p>

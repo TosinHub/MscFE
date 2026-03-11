@@ -1,0 +1,639 @@
+<p><strong>Given:</strong><br />
+- Nominal value (Face Value): $1,000,000<br />
+- Coupon rate: 4.50% (annual)<br />
+- Duration: 5 years<br />
+- Discount rate: 5.00%</p>
+<p><strong>Step-by-Step Cash Flow Table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Interest Payments</th>
+<th>Principal Repayment</th>
+<th>Cash Flows</th>
+<th>Discount Factor</th>
+<th>Present Value of Cash Flows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1</td>
+<td>$45,000.00</td>
+<td>$0.00</td>
+<td>$45,000.00</td>
+<td>0.9523809524</td>
+<td>$42,857.14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$45,000.00</td>
+<td>$0.00</td>
+<td>$45,000.00</td>
+<td>0.9070294785</td>
+<td>$40,816.33</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$45,000.00</td>
+<td>$0.00</td>
+<td>$45,000.00</td>
+<td>0.8638375985</td>
+<td>$38,872.69</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$45,000.00</td>
+<td>$0.00</td>
+<td>$45,000.00</td>
+<td>0.8227024748</td>
+<td>$37,021.61</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$45,000.00</td>
+<td>$1,000,000.00</td>
+<td>$1,045,000.00</td>
+<td>0.7835261665</td>
+<td>$818,784.84</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>$978,352.62</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Calculation Details:</strong><br />
+- Annual coupon payment = $1,000,000 × 4.5% = $45,000<br />
+- Discount factor for year t = 1 / (1.05)^t<br />
+- Present value = Cash flow × Discount factor<br />
+- <strong>Bond Price = Sum of all present values = $978,352.62</strong></p>
+<p><strong>Observation:</strong> The bond trades <strong>below par</strong> ($978,352.62 &lt; $1,000,000) because the coupon rate (4.5%) is less than the discount rate (5.0%).</p>
+<h3>Par / premium / discount intuition</h3>
+<ul>
+<li>If <code>c = y</code> → <strong>Price = F</strong> (trades at <strong>par</strong>)</li>
+<li>If <code>c &lt; y</code> → <strong>Price &lt; F</strong> (trades <strong>below par</strong>, “discount bond”)</li>
+<li>If <code>c &gt; y</code> → <strong>Price &gt; F</strong> (trades <strong>above par</strong>, “premium bond”)</li>
+</ul>
+<p>Key relationship:<br />
+<strong>Higher interest rates → lower bond prices</strong> (inverse price–yield relationship).</p>
+<hr />
+<h2>3) Implied Yield to Maturity (YTM)</h2>
+<h3>What YTM means</h3>
+<p><strong>YTM</strong> is the single interest rate (y) that makes the <strong>discounted value of the bond’s promised cash flows</strong> equal to its <strong>current market price</strong>, assuming:<br />
+- you hold the bond to maturity, and<br />
+- the bond does not default.</p>
+<h3>YTM equation (annual coupons)</h3>
+<p>If the market price is <code>P</code>, solve for <code>y</code> in:</p>
+<pre><code>P = Σ_{t=1..n} (F*c)/(1 + y)^t  +  F/(1 + y)^n
+</code></pre>
+<p>This equation is <strong>non-linear</strong> in <code>y</code>, so you typically solve it via:<br />
+- a spreadsheet (Goal Seek), or<br />
+- numerical root finding.</p>
+<h3>Example: Calculating Implied YTM</h3>
+<p><strong>Given:</strong><br />
+- Bond face value: $1,000<br />
+- Current bond price: $950<br />
+- Coupon rate: 4% (annual)<br />
+- Interest payment frequency: Annual<br />
+- Time to maturity: 4 years</p>
+<p><strong>Problem:</strong> Find the implied yield to maturity (YTM) that makes the present value of all cash flows equal to the current bond price of $950.</p>
+<p><strong>Step-by-Step YTM Calculation Table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Interest Payments</th>
+<th>Principal Repayments</th>
+<th>Cash Flows</th>
+<th>Discount Factors</th>
+<th>PV of Cash Flows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1</td>
+<td>$40</td>
+<td>$0</td>
+<td>$40</td>
+<td>0.948550859</td>
+<td>$37.94</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$40</td>
+<td>$0</td>
+<td>$40</td>
+<td>0.8997487321</td>
+<td>$35.99</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$40</td>
+<td>$0</td>
+<td>$40</td>
+<td>0.8534574327</td>
+<td>$34.14</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$40</td>
+<td>$1,000</td>
+<td>$1,040</td>
+<td>0.8095477809</td>
+<td>$841.93</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>$950.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Calculation Details:</strong><br />
+- Annual coupon payment = $1,000 × 4% = $40<br />
+- Discount factor for year t = 1 / (1 + y)^t, where y is the YTM<br />
+- Present value = Cash flow × Discount factor<br />
+- <strong>Sum of PVs = $950.00</strong> (matches the current bond price)</p>
+<p><strong>Finding the YTM:</strong><br />
+The YTM that satisfies this equation is <strong>5.4240%</strong>.</p>
+<p><strong>How to Solve:</strong><br />
+1. <strong>Trial and Error</strong>: Start with an initial guess (e.g., 5.4240%), calculate the sum of PVs, and adjust until it equals $950.<br />
+2. <strong>Goal Seek (Excel/Google Sheets)</strong>: Use the Goal Seek function to automatically find the YTM that makes the sum of PVs equal to $950.<br />
+3. <strong>Numerical Methods</strong>: Use root-finding algorithms (Newton-Raphson, bisection method) to solve the equation.</p>
+<p><strong>Key Observations:</strong><br />
+- The bond trades <strong>below par</strong> ($950 &lt; $1,000) because the YTM (5.424%) is <strong>higher</strong> than the coupon rate (4%).<br />
+- Investors require a higher yield (5.424%) than the coupon rate (4%) to compensate for the bond's lower price.<br />
+- The YTM represents the <strong>total return</strong> an investor would earn if they:<br />
+  - Buy the bond at $950 today<br />
+  - Hold it to maturity (4 years)<br />
+  - Receive all coupon payments ($40 per year)<br />
+  - Receive the face value ($1,000) at maturity</p>
+<p><strong>Verification:</strong><br />
+At YTM = 5.4240%, the present value of all cash flows equals $950, confirming this is the correct yield to maturity.</p>
+<hr />
+<h2>4) Semi-Annual Coupon Bonds (common in the U.S.)</h2>
+<p>If coupons are paid <strong>twice per year</strong>:<br />
+- number of coupon payments = <code>2n</code><br />
+- periodic discount rate = <code>y/2</code><br />
+- periodic coupon rate = <code>c/2</code></p>
+<p>Price formula:</p>
+<pre><code>P = Σ_{k=1..2n} (F*(c/2)) / (1 + y/2)^k  +  F/(1 + y/2)^(2n)
+</code></pre>
+<hr />
+<h2>5) Term Structure / Changing Discount Rates (general bond pricing)</h2>
+<p>In reality, the discount rate used to discount each cash flow can vary by maturity (a <strong>yield curve / term structure</strong>).</p>
+<p>General idea:<br />
+- discount the cash flow at time <code>t</code> using the <strong>appropriate rate for that maturity</strong>.</p>
+<p>A common way is to use <strong>zero-coupon (spot) rates</strong> (r_t) to build discount factors:</p>
+<pre><code>DF(t) = 1 / (1 + r_t)^t
+P = Σ CF_t * DF(t)
+</code></pre>
+<hr />
+<h2>6) Zero-Coupon Bonds (“Zeros”)</h2>
+<h3>Definition</h3>
+<p>A <strong>zero-coupon bond</strong> pays <strong>no coupons</strong>; you buy it at a discount and receive face value at maturity.</p>
+<h3>Yield of a zero</h3>
+<p>If price is <code>P0</code>, face value is <code>F</code>, maturity is <code>t</code>:</p>
+<pre><code>P0 = F / (1 + y)^t
+y = (F / P0)^(1/t) - 1
+</code></pre>
+<p><strong>Note</strong>: zeros can carry <strong>credit risk</strong> (issuer can default before paying anything).</p>
+<hr />
+<h2>7) Credit Risk and Bond Yields (risk-free vs risky)</h2>
+<h3>Bond buyer = lender</h3>
+<p>When you buy a bond, you give cash up front and expect:<br />
+- coupons, and<br />
+- principal at maturity.</p>
+<p>So credit risk is borne by the <strong>bondholder</strong>.</p>
+<h3>Risk-free rate intuition</h3>
+<p>Government bonds (for strong sovereigns) are often treated as <strong>default-free</strong> for modeling.<br />
+Their yields are often used as <strong>risk-free rates</strong>.</p>
+<h3>Why corporate yields are higher</h3>
+<p>A corporate issuer generally has a non-zero probability of default → investors demand <strong>extra yield</strong> (credit spread) as compensation.</p>
+<hr />
+<h2>8) Buy-Side vs Sell-Side</h2>
+<h3>Buy-side (managing other people’s money)</h3>
+<p>Institutions that invest on behalf of clients (pensions, funds, etc.):<br />
+- collect funds,<br />
+- invest according to risk tolerance and mandate,<br />
+- earn management fees (and sometimes performance fees).</p>
+<h3>Sell-side (market-making / intermediation)</h3>
+<p>Institutions (e.g., investment banks) that:<br />
+- provide liquidity,<br />
+- quote two-sided markets (buy and sell),<br />
+- make money via spreads and transaction economics.</p>
+<p>Key point: buy-side <strong>buys and sells</strong>, but "buy-side" refers to <strong>who they represent</strong> (clients), not a one-way action.</p>
+<h3>Example: Buy-Side vs Sell-Side Transaction</h3>
+<p><strong>Scenario:</strong><br />
+Fund PDQ (buy-side) wants to purchase 10,000 shares of risky bond XYZ for their pension fund clients.</p>
+<p><strong>Sell-Side Firm ABC's Quotes:</strong><br />
+- <strong>Bid Price</strong>: $100.50 (ABC is willing to buy at this price)<br />
+- <strong>Ask/Offer Price</strong>: $101.00 (ABC is willing to sell at this price)<br />
+- <strong>Bid-Ask Spread</strong>: $101.00 - $100.50 = $0.50 per share</p>
+<p><strong>Transaction:</strong><br />
+1. Fund PDQ contacts sell-side firm ABC<br />
+2. ABC offers to sell at $101.00 per share<br />
+3. PDQ agrees and purchases 10,000 shares<br />
+4. <strong>Total cost to PDQ</strong>: 10,000 × $101.00 = $1,010,000</p>
+<p><strong>Economics:</strong><br />
+- <strong>PDQ (Buy-Side)</strong>: Pays $1,010,000 to acquire bonds for their clients. They may hold these bonds or sell them later if market conditions change.<br />
+- <strong>ABC (Sell-Side)</strong>: Makes money from the spread. If ABC had acquired these bonds at $100.50, their profit per share is $0.50, or $5,000 total. They also may charge transaction fees.</p>
+<p><strong>Key Insights:</strong><br />
+- <strong>Buy-side acts on behalf of clients</strong> (pension holders, investors) - they're managing other people's money<br />
+- <strong>Sell-side makes markets</strong> - they're willing to both buy and sell, creating liquidity<br />
+- <strong>The spread compensates sell-side</strong> for providing this service, holding inventory, and taking risk<br />
+- <strong>Both sides can trade</strong> - buy-side can buy OR sell, but they're always representing clients</p>
+<p><strong>If PDQ wanted to sell instead:</strong><br />
+- ABC would buy from PDQ at $100.50 (the bid price)<br />
+- PDQ would receive: 10,000 × $100.50 = $1,005,000<br />
+- The $5,000 difference ($1,010,000 - $1,005,000) is the cost of the round-trip transaction</p>
+<hr />
+<h2>9) Bid-Ask Spread</h2>
+<h3>Definitions</h3>
+<ul>
+<li><strong>Bid</strong>: the price at which a dealer is willing to <strong>buy</strong>.</li>
+<li><strong>Ask/Offer</strong>: the price at which a dealer is willing to <strong>sell</strong>.</li>
+<li><strong>Bid-ask spread</strong> = ask − bid.</li>
+</ul>
+<h3>Why it exists</h3>
+<p>Market-makers provide immediacy and liquidity; the spread helps cover:<br />
+- inventory risk,<br />
+- operational costs,<br />
+- adverse selection,<br />
+- profits.</p>
+<p>Real-world analogy: airport FX kiosk buying currency cheap and selling it expensive.</p>
+<hr />
+<h2>10) Shorting (Selling What You Don’t Own)</h2>
+<h3>Core mechanics</h3>
+<p>Shorting is “sell high, then buy low”:<br />
+1. <strong>Borrow</strong> the security.<br />
+2. <strong>Sell</strong> it in the market.<br />
+3. <strong>Pay borrow fee</strong> (financing cost) while short is open.<br />
+4. <strong>Buy back</strong> later (cover).<br />
+5. <strong>Return</strong> the borrowed security.</p>
+<h3>Margin &amp; collateral (intuition)</h3>
+<p>Shorting typically requires a <strong>margin account</strong>:<br />
+- you must post collateral,<br />
+- broker may issue a margin call if the price rises,<br />
+- broker can force-close the position.</p>
+<h3>Total short P&amp;L intuition</h3>
+<p>Ignoring coupons/dividends for a moment:</p>
+<pre><code>P&amp;L ≈ (Sell price - Buy-to-cover price) * shares  -  Borrow cost  -  Fees
+</code></pre>
+<p>For bonds/stocks that pay income while you're short:<br />
+- you often must compensate the lender for those payments (e.g., coupons/dividends).</p>
+<h3>Example: Shorting MNQ Shares</h3>
+<p><strong>Scenario:</strong><br />
+- MNQ shares currently trading at <strong>$80/share</strong><br />
+- Fund ABC's analysts believe shares are overvalued and should fall to <strong>$60/share</strong><br />
+- Portfolio manager decides to short the shares</p>
+<p><strong>Setup:</strong><br />
+- Broker locates <strong>500,000 shares</strong> available to lend<br />
+- Annual interest rate for borrowing: <strong>5%</strong> (higher rate because shares are scarce)<br />
+- Shares sold short at <strong>$79.20/share</strong> (slightly below market due to bid-ask spread)</p>
+<p><strong>After 6 Months:</strong><br />
+- Shares trading at <strong>$72/share</strong> (fell, but not as much as hoped)<br />
+- Portfolio manager decides to unwind position<br />
+- Shares purchased back at <strong>$72.33/share</strong> (slightly above market due to bid-ask spread)</p>
+<p><strong>Calculate Fund ABC's Profit:</strong></p>
+<p><strong>Step 1: Proceeds from Short Sale</strong><br />
+- Shares sold: 500,000<br />
+- Sale price: $79.20/share<br />
+- <strong>Proceeds = 500,000 × $79.20 = $39,600,000</strong></p>
+<p><strong>Step 2: Cost to Buy Back Shares</strong><br />
+- Shares to buy: 500,000<br />
+- Purchase price: $72.33/share<br />
+- <strong>Cost = 500,000 × $72.33 = $36,165,000</strong></p>
+<p><strong>Step 3: Gross Profit from Price Movement</strong><br />
+- <strong>Gross profit = $39,600,000 - $36,165,000 = $3,435,000</strong></p>
+<p><strong>Step 4: Financing Cost (Borrow Fee)</strong><br />
+- Amount borrowed (value of shares): 500,000 × $79.20 = $39,600,000<br />
+- Annual interest rate: 5%<br />
+- Time period: 6 months = 0.5 years<br />
+- Using compound interest: <strong>Financing cost = $39,600,000 × [(1.05)^0.5 - 1]</strong><br />
+- Calculation: (1.05)^0.5 = 1.024695...<br />
+- <strong>Financing cost = $39,600,000 × 0.024695 = $977,922</strong></p>
+<p><strong>Step 5: Net Profit</strong><br />
+- <strong>Net profit = Gross profit - Financing cost</strong><br />
+- <strong>Net profit = $3,435,000 - $977,922 = $2,457,078</strong></p>
+<p><strong>Note:</strong> The exact profit may vary slightly based on rounding methods, but the key insight is that financing costs significantly impact short sale profitability.</p>
+<p><strong>Key Observations:</strong><br />
+- ✅ Short was profitable: shares fell from $79.20 to $72.33<br />
+- ⚠️ Price didn't fall as much as hoped ($60 target vs $72.33 actual)<br />
+- 💰 Still profitable due to large position size (500,000 shares)<br />
+- 📊 Financing cost ($978K) is significant - represents ~28% of gross profit<br />
+- 💡 Bid-ask spread impact: sold at $79.20 (below $80), bought at $72.33 (above $72)</p>
+<p><strong>Lessons:</strong><br />
+- Shorting requires price to fall enough to cover financing costs<br />
+- Large positions amplify both profits and costs<br />
+- Bid-ask spreads reduce profitability on both entry and exit<br />
+- Financing costs accumulate over time (compound interest)</p>
+<h3>Detailed Flow: How Shorting Works Step-by-Step</h3>
+<p><strong>Understanding the Mechanics:</strong></p>
+<p>Many students find shorting confusing because it involves borrowing something you don't own. Here's the complete flow:</p>
+<p><strong>Initial State (Day 0):</strong><br />
+- <strong>Original Owner</strong>: Holds 500,000 MNQ shares (e.g., another fund or institution)<br />
+- <strong>Fund ABC</strong>: Wants to profit from expected price decline<br />
+- <strong>Broker</strong>: Acts as intermediary to facilitate the transaction</p>
+<p><strong>Step 1: Broker "Locates" Shares</strong><br />
+- The broker finds someone willing to <strong>lend</strong> 500,000 MNQ shares<br />
+- The original owner agrees to lend their shares to Fund ABC<br />
+- Agreement terms: Fund ABC pays 5% annual interest to borrow</p>
+<p><strong>Step 2: Fund ABC Borrows Shares</strong></p>
+<pre><code>Original Owner ──lends──&gt; [500,000 shares] ──&gt; Fund ABC
+</code></pre>
+<ul>
+<li><strong>Original Owner</strong> → lends → <strong>500,000 shares</strong> → to <strong>Fund ABC</strong></li>
+<li>Fund ABC now <strong>has</strong> 500,000 borrowed shares (but doesn't <strong>own</strong> them)</li>
+<li>Fund ABC <strong>owes</strong> the original owner:</li>
+<li>Return of 500,000 shares later</li>
+<li>Interest payments (5% annual)</li>
+</ul>
+<p><strong>Step 3: Fund ABC Sells the Borrowed Shares</strong></p>
+<pre><code>Fund ABC ──sells──&gt; [500,000 shares] ──&gt; Market Buyer
+Market Buyer ──pays──&gt; [$39,600,000] ──&gt; Fund ABC
+</code></pre>
+<ul>
+<li>Fund ABC sells all 500,000 borrowed shares in the market at $79.20/share</li>
+<li><strong>Market Buyer</strong> (someone in the market) → pays → <strong>$39,600,000</strong> → to <strong>Fund ABC</strong></li>
+<li>Fund ABC receives cash but <strong>still owes</strong> 500,000 shares to the original owner</li>
+</ul>
+<p><strong>Current State After Sale:</strong><br />
+- <strong>Fund ABC</strong>: Has $39,600,000 cash, owes 500,000 shares<br />
+- <strong>Original Owner</strong>: No longer has shares (lent out), has an IOU from Fund ABC<br />
+- <strong>Market Buyer</strong>: Now owns 500,000 shares (bought from Fund ABC)</p>
+<p><strong>Step 4: Wait 6 Months</strong><br />
+- Fund ABC pays interest to the original owner (financing cost accumulates)<br />
+- Price falls to $72/share (as hoped, though not as much as the $60 target)<br />
+- Fund ABC decides to close the position</p>
+<p><strong>Step 5: Fund ABC Buys Shares to Return</strong></p>
+<pre><code>Fund ABC ──pays──&gt; [$36,165,000] ──&gt; Market Seller
+Market Seller ──gives──&gt; [500,000 shares] ──&gt; Fund ABC
+</code></pre>
+<ul>
+<li>Fund ABC buys 500,000 shares in the market at $72.33/share</li>
+<li><strong>Fund ABC</strong> → pays → <strong>$36,165,000</strong> → to <strong>Market Seller</strong></li>
+<li>Fund ABC now <strong>owns</strong> 500,000 shares (just bought them)</li>
+</ul>
+<p><strong>Step 6: Fund ABC Returns Shares</strong></p>
+<pre><code>Fund ABC ──returns──&gt; [500,000 shares] ──&gt; Original Owner
+</code></pre>
+<ul>
+<li><strong>Fund ABC</strong> → returns → <strong>500,000 shares</strong> → to <strong>Original Owner</strong></li>
+<li>Original Owner gets their shares back (or equivalent shares)</li>
+<li>Fund ABC's obligation is complete</li>
+</ul>
+<p><strong>Final State:</strong><br />
+- <strong>Original Owner</strong>: Has 500,000 shares back ✅<br />
+- <strong>Fund ABC</strong>: Has profit of $2,457,078 ✅<br />
+- <strong>Market Buyer</strong>: Still owns 500,000 shares (bought from Fund ABC)<br />
+- <strong>Market Seller</strong>: Received $36,165,000 (sold to Fund ABC)</p>
+<p><strong>Key Insights:</strong><br />
+1. <strong>Fund ABC never owned the shares initially</strong> - they borrowed them<br />
+2. <strong>The broker facilitates</strong> the loan but doesn't own the shares<br />
+3. <strong>"Buying back"</strong> means buying shares in the market to return to the lender<br />
+4. <strong>The original owner gets their shares back</strong> (or equivalent shares - shares are fungible)<br />
+5. <strong>Profit comes from selling high ($79.20) and buying low ($72.33)</strong></p>
+<p><strong>Why This Works:</strong><br />
+- Fund ABC believes price will fall<br />
+- They sell borrowed shares at high price<br />
+- Price falls as expected<br />
+- They buy shares at lower price to return<br />
+- Profit = (Sell price - Buy price) × Shares - Financing costs</p>
+<p><strong>Common Confusion:</strong><br />
+- ❌ "The broker borrowed shares to Fund ABC" → No, the broker <strong>located</strong> shares that Fund ABC could borrow<br />
+- ❌ "Fund ABC owns the shares" → No, Fund ABC <strong>borrowed</strong> them and must return them<br />
+- ✅ "Fund ABC borrowed shares, sold them, then bought shares to return them"</p>
+<hr />
+<h2>11) Financing Short Positions (two costs)</h2>
+<p>If you short an income-producing security (like a bond), you typically face:<br />
+1. <strong>Borrow/financing cost</strong> (fee/interest for borrowing the security)<br />
+2. <strong>Income replacement cost</strong> (you owe the coupon/dividend to the lender)</p>
+<p>Shorting only makes sense if the expected price drop is large enough to cover:<br />
+borrow costs + income replacement + transaction costs.</p>
+<hr />
+<h2>12) Short Squeezes</h2>
+<h3>What it is</h3>
+<p>A <strong>short squeeze</strong> occurs when:<br />
+- a stock is heavily shorted, and<br />
+- price rises quickly,<br />
+forcing short sellers to buy to cover, which increases demand and can push price even higher (feedback loop).</p>
+<h3>Short interest &amp; float</h3>
+<ul>
+<li><strong>Short interest</strong>: shares sold short and not yet covered.</li>
+<li>Often expressed as % of <strong>public float</strong> (shares available for trading).</li>
+</ul>
+<p>Short interest can exceed 100% of float due to rehypothecation/lending chains (share is lent, sold, bought, lent again, etc.).</p>
+<h3>Example: How Short Interest Can Exceed 100% of Shares Outstanding</h3>
+<p><strong>The Rehypothecation Chain:</strong></p>
+<p>This example shows how the same physical shares can be shorted multiple times, creating short interest greater than 100% of available shares.</p>
+<p><strong>Initial Setup:</strong><br />
+- Company ABC has <strong>100 shares outstanding</strong> (total shares available)<br />
+- Fund TTT owns <strong>50 shares</strong> and is willing to lend them</p>
+<p><strong>The Chain of Lending and Shorting:</strong></p>
+<p><strong>Round 1:</strong></p>
+<pre><code>Fund TTT (owns 50 shares)
+  └─lends──&gt; [50 shares] ──&gt; Fund XYZ (borrows)
+              └─shorts──&gt; [50 shares] ──&gt; Fund MNQ (buys)
+</code></pre>
+<ul>
+<li>Fund XYZ borrows 50 shares from Fund TTT</li>
+<li>Fund XYZ shorts them (sells them)</li>
+<li>Fund MNQ buys the 50 shares</li>
+<li><strong>Short interest so far: 50 shares</strong></li>
+</ul>
+<p><strong>Round 2:</strong></p>
+<pre><code>Fund MNQ (now owns 50 shares from Round 1)
+  └─lends──&gt; [50 shares] ──&gt; Fund DEF (borrows)
+              └─shorts──&gt; [50 shares] ──&gt; Fund KHL (buys)
+</code></pre>
+<ul>
+<li>Fund MNQ now owns the 50 shares (bought from XYZ's short sale)</li>
+<li>Fund MNQ lends them to Fund DEF</li>
+<li>Fund DEF shorts them (sells them)</li>
+<li>Fund KHL buys the 50 shares</li>
+<li><strong>Short interest now: 50 + 50 = 100 shares</strong></li>
+</ul>
+<p><strong>Round 3:</strong></p>
+<pre><code>Fund KHL (now owns 50 shares from Round 2)
+  └─lends──&gt; [50 shares] ──&gt; Fund RST (borrows)
+              └─shorts──&gt; [50 shares] ──&gt; [Another buyer]
+</code></pre>
+<ul>
+<li>Fund KHL now owns the 50 shares (bought from DEF's short sale)</li>
+<li>Fund KHL lends them to Fund RST</li>
+<li>Fund RST shorts them (sells them)</li>
+<li><strong>Short interest now: 50 + 50 + 50 = 150 shares</strong></li>
+</ul>
+<p><strong>The Math:</strong><br />
+- <strong>Shares outstanding</strong>: 100<br />
+- <strong>Total short interest</strong>: 150 shares<br />
+- <strong>Short interest as % of float</strong>: 150 / 100 = <strong>150%</strong></p>
+<p><strong>How This Is Possible:</strong><br />
+1. The same 50 shares are being used multiple times<br />
+2. Each time shares are bought after a short sale, the new owner can lend them again<br />
+3. This creates a "chain" where shares circulate: lend → short → buy → lend → short → buy...<br />
+4. Each link in the chain creates additional short interest</p>
+<p><strong>Visual Representation:</strong></p>
+<pre><code>Original 50 shares from Fund TTT:
+  TTT ──lend──&gt; XYZ ──short──&gt; MNQ ──lend──&gt; DEF ──short──&gt; KHL ──lend──&gt; RST ──short──&gt; [Buyer]
+
+Short positions created:
+  - XYZ owes 50 shares to TTT
+  - DEF owes 50 shares to MNQ  
+  - RST owes 50 shares to KHL
+  Total: 150 shares owed (but only 100 shares exist!)
+</code></pre>
+<p><strong>Why This Matters:</strong><br />
+- When a short squeeze happens, all these short sellers need to buy shares to cover<br />
+- If 150% of shares are shorted, but only 100 shares exist, there's a <strong>shortage</strong><br />
+- This creates intense buying pressure as short sellers compete for limited shares<br />
+- Prices can spike dramatically (as seen in GameStop)</p>
+<p><strong>Key Insight:</strong><br />
+Shares are <strong>fungible</strong> (interchangeable). When you buy shares, you can lend them even if they came from a short sale. This allows the same shares to be shorted multiple times, creating short interest greater than 100%.</p>
+<h3>Real-World Example: GameStop (GME) Short Squeeze of 2021</h3>
+<p><strong>The Setup:</strong><br />
+GameStop Corp. (GME) was heavily shorted by hedge funds who believed the company was overvalued. At one point, short interest reached <strong>140%</strong> of shares outstanding - meaning more shares were shorted than actually existed!</p>
+<p><strong>Timeline of Events:</strong></p>
+<p><strong>January 4, 2021:</strong><br />
+- GME stock closes at <strong>$17.25</strong><br />
+- High short interest already exists</p>
+<p><strong>January 11, 2021:</strong><br />
+- Activist investor Ryan Cohen (owns 10%+ of GME) joins board<br />
+- Other e-commerce specialists also join<br />
+- Market interprets this as bullish signal</p>
+<p><strong>January 13, 2021:</strong><br />
+- Stock jumps to <strong>$38.65</strong> (124% increase from Jan 4)<br />
+- Short sellers start feeling pressure</p>
+<p><strong>January 19-20, 2021:</strong><br />
+- Citron Research (well-known short seller) tweets that retail investors are "suckers"<br />
+- Hints stock will fall back to ~$20<br />
+- <strong>Short interest at 140%</strong> (critical level!)<br />
+- Citron cancels planned report due to backlash</p>
+<p><strong>January 22, 2021:</strong><br />
+- GME trades at <strong>$65.01</strong> (277% increase from Jan 4)<br />
+- Short sellers losing money rapidly</p>
+<p><strong>January 25, 2021:</strong><br />
+- Citadel invests <strong>$2.75 billion</strong> in Melvin Capital (hedge fund heavily short GME)<br />
+- This is a bailout to help cover losses<br />
+- GME trades at <strong>$76.79</strong></p>
+<p><strong>January 26, 2021:</strong><br />
+- Elon Musk tweets "Gamestonk!" with link to r/WallStreetBets<br />
+- Retail investors coordinate buying<br />
+- Stock closes at <strong>$147.98</strong> (757% increase from Jan 4!)<br />
+- Short sellers in panic mode</p>
+<p><strong>January 27, 2021:</strong><br />
+- <strong>Peak of the squeeze</strong><br />
+- Stock reaches <strong>$380</strong> intraday<br />
+- Closes at <strong>$347.51</strong> (1,915% increase from Jan 4!)<br />
+- Short sellers desperately trying to cover<br />
+- <strong>This is the short squeeze in action</strong></p>
+<p><strong>January 28, 2021:</strong><br />
+- Stock set to open at <strong>$500</strong><br />
+- <strong>Trading apps halt buying</strong> (Robinhood, etc.)<br />
+- Only selling allowed (controversial - seen as protecting short sellers)<br />
+- Stock closes at <strong>$193.60</strong><br />
+- Retail investors angry about trading restrictions</p>
+<p><strong>February 2, 2021:</strong><br />
+- US Treasury Secretary requests regulatory meeting<br />
+- Stock closes at <strong>$90</strong></p>
+<p><strong>February 4, 2021:</strong><br />
+- Robinhood removes trading restrictions<br />
+- Stock closes at <strong>$53.50</strong></p>
+<p><strong>February 18-19, 2021:</strong><br />
+- Congressional hearings on GME situation<br />
+- Stock falls to <strong>$50.31</strong>, then <strong>$40.59</strong></p>
+<p><strong>March 12, 2021:</strong><br />
+- Stock rebounds to <strong>$264.52</strong><br />
+- Volatility continues through 2023</p>
+<p><strong>The Devastating Impact on Short Sellers:</strong></p>
+<p><strong>Melvin Capital:</strong><br />
+- Lost <strong>30% of its value</strong> on January 28 alone<br />
+- Total losses reached <strong>53%</strong> on the GME position<br />
+- Required $2.75 billion bailout from Citadel</p>
+<p><strong>D1 Capital Partners:</strong><br />
+- Lost <strong>20% of capital</strong> (~$4 billion) during the squeeze<br />
+- Massive losses on short positions</p>
+<p><strong>What Happened (The Mechanics):</strong></p>
+<ol>
+<li><strong>High Short Interest (140%)</strong>: More shares shorted than available</li>
+<li><strong>Catalyst</strong>: Ryan Cohen joining board + retail coordination</li>
+<li><strong>Price Rises</strong>: From $17.25 to $380 (2,103% increase!)</li>
+<li><strong>Short Sellers Panic</strong>: Must cover positions to limit losses</li>
+<li><strong>Buying Frenzy</strong>: All short sellers trying to buy shares simultaneously</li>
+<li><strong>Shortage</strong>: Not enough shares available (140% short interest!)</li>
+<li><strong>Price Spikes</strong>: Competition for shares drives price even higher</li>
+<li><strong>Feedback Loop</strong>: Higher price → more panic → more buying → higher price</li>
+</ol>
+<p><strong>Why It Was So Severe:</strong></p>
+<ol>
+<li><strong>Short Interest &gt; 100%</strong>: Created artificial shortage of shares</li>
+<li><strong>Coordinated Buying</strong>: Retail investors on Reddit coordinated purchases</li>
+<li><strong>Social Media Amplification</strong>: Elon Musk tweet brought attention</li>
+<li><strong>Margin Calls</strong>: Short sellers forced to cover as prices rose</li>
+<li><strong>Liquidity Crisis</strong>: Not enough shares to cover all short positions</li>
+<li><strong>Borrowing Costs Spiked</strong>: Cost to borrow shares increased dramatically</li>
+</ol>
+<p><strong>Key Lessons:</strong><br />
+- Short squeezes are <strong>real and devastating</strong><br />
+- Short interest &gt; 100% creates dangerous situations<br />
+- Social media can amplify market movements<br />
+- Short sellers face <strong>unlimited loss potential</strong><br />
+- Regulatory interventions can be controversial<br />
+- The same shares can be shorted multiple times (rehypothecation)</p>
+<p><strong>The Aftermath:</strong><br />
+- GameStop became a symbol of retail vs. institutional trading<br />
+- Led to regulatory scrutiny and congressional hearings<br />
+- Changed how many view short selling and market manipulation<br />
+- Demonstrated the power of coordinated retail investors</p>
+<h3>Key risk</h3>
+<p>Shorting can have <strong>unlimited losses</strong> (price can rise without bound), especially during squeezes.</p>
+<hr />
+<h2>Key Takeaways</h2>
+<ol>
+<li><strong>Bond price = PV of cash flows</strong>.</li>
+<li><strong>Price–yield relationship is inverse</strong>: yields up → prices down.</li>
+<li><strong>YTM</strong> is the implied discount rate that matches the market price; it often requires numerical solving.</li>
+<li><strong>Semi-annual coupons</strong> change the pricing formula via “divide rates by 2, double payment count”.</li>
+<li><strong>Credit risk</strong> creates yield spreads over risk-free rates.</li>
+<li><strong>Sell-side</strong> provides liquidity via <strong>bid/ask</strong>; spread is compensation for market-making.</li>
+<li><strong>Shorting</strong> is a borrow–sell–buyback–return lifecycle with financing + income replacement costs.</li>
+<li><strong>Short squeezes</strong> are real and can be violent when short interest is high.</li>
+</ol>
+<hr />
+<h2>Formula Summary (High Signal)</h2>
+<h3>Discount factor</h3>
+<pre><code>DF(t) = 1 / (1 + r)^t
+</code></pre>
+<h3>Bond price (annual coupons)</h3>
+<pre><code>P = Σ_{t=1..n} (F*c)/(1 + y)^t  +  F/(1 + y)^n
+</code></pre>
+<h3>Bond price (semi-annual coupons)</h3>
+<pre><code>P = Σ_{k=1..2n} (F*(c/2))/(1 + y/2)^k  +  F/(1 + y/2)^(2n)
+</code></pre>
+<h3>Zero-coupon yield</h3>
+<pre><code>y = (F / P0)^(1/t) - 1
+</code></pre>

@@ -1,0 +1,166 @@
+<!-- Bond Calculator Component -->
+<div class="bond-calculator-container">
+    <h2>Interactive Bond Calculator</h2>
+    <p class="calculator-intro">Use these calculators to understand bond pricing and yield to maturity. Change any parameter to see real-time calculations.</p>
+
+    <div class="calculator-tabs">
+        <button class="tab-btn active" onclick="switchCalculatorTab('price')">Bond Price Calculator</button>
+        <button class="tab-btn" onclick="switchCalculatorTab('ytm')">Yield to Maturity (YTM) Calculator</button>
+    </div>
+
+    <!-- Bond Price Calculator -->
+    <div id="priceCalculator" class="calculator-panel active">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="faceValue">Face Value (Par Value) ($)</label>
+                <input type="number" id="faceValue" value="1000000" step="1000" min="0">
+            </div>
+            <div class="form-group">
+                <label for="couponRate">Coupon Rate (%)</label>
+                <input type="number" id="couponRate" value="4.5" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="discountRate">Discount Rate / Market Yield (%)</label>
+                <input type="number" id="discountRate" value="5.0" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="yearsToMaturity">Years to Maturity</label>
+                <input type="number" id="yearsToMaturity" value="5" step="1" min="1" max="100">
+            </div>
+            <div class="form-group">
+                <label for="paymentFrequency">Payment Frequency</label>
+                <select id="paymentFrequency">
+                    <option value="1">Annual</option>
+                    <option value="2">Semi-Annual</option>
+                    <option value="4">Quarterly</option>
+                    <option value="12">Monthly</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="bondCalculator.calculateBondPrice()">Calculate</button>
+                <button class="btn btn-outline" id="resetPriceCalc">Reset to Default</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Bond Price</div>
+                <div class="result-value" id="bondPriceResult">$0.00</div>
+                <div class="result-comparison" id="bondPriceComparison"></div>
+            </div>
+        </div>
+
+        <div class="cash-flow-table-container">
+            <h3>Cash Flow Breakdown</h3>
+            <div class="table-wrapper">
+                <table class="calculator-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Interest Payments</th>
+                            <th>Principal Repayment</th>
+                            <th>Cash Flows</th>
+                            <th>Discount Factor</th>
+                            <th>Present Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceCashFlowTable">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- YTM Calculator -->
+    <div id="ytmCalculator" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="ytmFaceValue">Face Value (Par Value) ($)</label>
+                <input type="number" id="ytmFaceValue" value="1000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="ytmBondPrice">Current Bond Price ($)</label>
+                <input type="number" id="ytmBondPrice" value="950" step="10" min="0">
+            </div>
+            <div class="form-group">
+                <label for="ytmCouponRate">Coupon Rate (%)</label>
+                <input type="number" id="ytmCouponRate" value="4" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="ytmYearsToMaturity">Years to Maturity</label>
+                <input type="number" id="ytmYearsToMaturity" value="4" step="1" min="1" max="100">
+            </div>
+            <div class="form-group">
+                <label for="ytmPaymentFrequency">Payment Frequency</label>
+                <select id="ytmPaymentFrequency">
+                    <option value="1">Annual</option>
+                    <option value="2">Semi-Annual</option>
+                    <option value="4">Quarterly</option>
+                    <option value="12">Monthly</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="bondCalculator.calculateYTM()">Calculate YTM</button>
+                <button class="btn btn-outline" id="resetYTMCalc">Reset to Default</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Yield to Maturity (YTM)</div>
+                <div class="result-value" id="ytmResult">0.00%</div>
+                <div class="result-comparison" id="ytmComparison"></div>
+            </div>
+        </div>
+
+        <div class="cash-flow-table-container">
+            <h3>Cash Flow Breakdown (at Calculated YTM)</h3>
+            <div class="table-wrapper">
+                <table class="calculator-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Interest Payments</th>
+                            <th>Principal Repayment</th>
+                            <th>Cash Flows</th>
+                            <th>Discount Factor</th>
+                            <th>Present Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ytmCashFlowTable">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function switchCalculatorTab(tab) {
+    // Hide all panels
+    document.querySelectorAll('.calculator-panel').forEach(panel => {
+        panel.classList.remove('active');
+    });
+    
+    // Remove active from all tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected panel
+    document.getElementById(tab === 'price' ? 'priceCalculator' : 'ytmCalculator').classList.add('active');
+    
+    // Activate selected tab
+    event.target.classList.add('active');
+    
+    // Recalculate if needed
+    if (tab === 'price') {
+        bondCalculator.calculateBondPrice();
+    } else {
+        bondCalculator.calculateYTM();
+    }
+}
+</script>
+

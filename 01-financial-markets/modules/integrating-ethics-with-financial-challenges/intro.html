@@ -1,0 +1,67 @@
+<p>This module builds on Modules 1–6 by connecting <strong>valuation</strong> and <strong>risk</strong> across bonds, stocks, options, and ETFs in both <strong>normal</strong> and <strong>stressed</strong> markets. You will work with <strong>duration</strong> and <strong>convexity</strong> for bonds, <strong>dividend discount models</strong> for stocks, <strong>option pricing</strong> and <strong>volatility</strong>, and <strong>portfolio/ETF</strong> return and risk, and see how these tools behave under stress (rate moves, heavy tails, underestimated volatility, sector shocks).</p>
+<h2>What You'll Learn</h2>
+<ol>
+<li>
+<p><strong>Lesson 1: Valuation in Normal and Stressed Markets</strong><br />
+   - Bond valuation (YTM, price from cash flows); <strong>dollar duration</strong> and <strong>dollar convexity</strong>; first- and second-order approximations for price change; <strong>modified duration</strong> and relative gain/loss<br />
+   - Stock valuation (dividend discount model: constant, constant growth); dividend yield; bonds vs stocks (maturity, cash flow certainty)<br />
+   - Option valuation (six inputs: stock price, strike, time to expiry, risk-free rate, dividend yield, <strong>volatility</strong>); historical volatility; pitfalls of underestimated volatility<br />
+   - ETF valuation (portfolio expected return as weighted average; <strong>covariance matrix</strong> for volatility)<br />
+   - <strong>Market stress:</strong> bond markets (central bank, rates); equity (heavy tails, kurtosis, 3-sigma events); options (volatility surge); sector risk and factor exposure; limitations of duration (parallel vs non-parallel yield curve moves)</p>
+</li>
+<li>
+<p><strong>Lesson 2: Key Concepts in Financial Markets</strong><br />
+   - Collateral and financing: long vs short; financing cost and dividends when borrowing securities<br />
+   - Credit risk: definition, expected loss (PD × LGD × EAD); PD and LGD correlation; toolkit (econometrics, derivatives, stochastic, ML, XVA)<br />
+   - Volatility: risk vs uncertainty; indifference to direction; <strong>semi-deviation</strong> (target/downside); types and measures; variance as diagonal of covariance matrix<br />
+   - Correlation: bounded, unitless; no direction; Pearson vs Spearman; causality vs correlation; multicollinearity; <strong>diversification</strong> (two-asset portfolio σ_p); correlation in stress; alternatives (copulas, co-integration)<br />
+   - Structured finance: tranches and default correlation (equity vs senior; low vs high correlation)</p>
+</li>
+<li>
+<p><strong>Lesson 3: Leverage, Non-Linearity, Liquidity, and Regulation</strong><br />
+   - <strong>Macaulay duration:</strong> weighted average time to cash flows; relation to modified duration; properties (coupon, maturity); parallel-shift assumption; duration as a “lever”<br />
+   - <strong>Leverage:</strong> as financing (borrow to increase size); real estate and futures examples; leverage through derivatives (options); leverage and credit risk (mortgage, double whammy, post-GFC); leverage and volatility (amplification, risk management)<br />
+   - <strong>Non-linearity:</strong> convexity and Dv01; options payoff (piecewise linear, OTM/ITM/ATM); option pricing and Greeks; variance not linear; market impact and slippage; learning functions; danger of assuming linearity<br />
+   - <strong>Liquidity:</strong> as solvency (40% mortgage rule, 40× rent rule); bid-ask spread; volume; fungibility; market impact; liquidity and credit risk; banking level<br />
+   - <strong>Regulation:</strong> at asset level (TRACE, OTC, transparency); individual/company (Sarbanes–Oxley, recording, fiduciary); exchange/sector (FTX vs established); global SIFIs (stress tests, “too big to fail,” free option); regulation and liquidity (stress tests, reserves, AML/KYC, mortgage standards)</p>
+</li>
+<li>
+<p><strong>Lesson 4: Financial Ethics</strong><br />
+   - <strong>Five categories of ethical dilemmas:</strong> (1) Taking things that aren’t yours (plagiarism, stealing code/client lists; who is harmed; LGD/default correlation analogy; binomial tree; AI tools); (2) Hiding things you shouldn’t hide (Leeson/Barings, Daiwa); (3) Lying to colleagues or customers (Kerviel/Société Générale, fiduciary duty); (4) Trades you shouldn’t do (insider trading—Martoma, Martha Stewart; spoofing—Sarao, Flash Crash); (5) Failure to disclose risks (Tourre, Jefferson County swaps, Lehman, Enron/Sarbanes–Oxley)<br />
+   - <strong>Reputation:</strong> Warren Buffett’s “newspaper test”; reputation as lasting and asymmetric; ethics as a program outcome<br />
+   - <strong>Conclusion:</strong> Unethical behaviour and credit risk, financing, volatility, correlation, leverage, non-linearity, liquidity; model failure and crises; broken trust</p>
+</li>
+</ol>
+<h2>Module Structure</h2>
+<ul>
+<li><strong>Lesson 1:</strong> Valuation in normal and stressed markets (bonds, stocks, options, ETFs; duration/convexity; stress and risk)</li>
+<li><strong>Lesson 2:</strong> Key concepts in financial markets (credit risk, financing, long/short; volatility and semi-deviation; correlation and diversification; expected loss; structured finance tranches)</li>
+<li><strong>Lesson 3:</strong> Leverage, non-linearity, liquidity, and regulation (Macaulay duration, leverage and credit/volatility, non-linearity and options/market impact, liquidity measures and solvency, regulation by level and SIFIs)</li>
+<li><strong>Lesson 4:</strong> Financial ethics (five categories of ethical dilemmas, reputation and newspaper test, link to model failure and crises)</li>
+</ul>
+<h2>Key Concepts</h2>
+<ul>
+<li><strong>Bond price:</strong> ( P_t(r) = \sum_{i=1}^{N} \frac{CF_i}{(1+r)^{t_i - t}} ); price and YTM determine each other</li>
+<li><strong>Dollar duration:</strong> ( P'_t(r) ); <strong>dollar convexity:</strong> ( P''_t(r) ); approximate price change: ( \Delta P \approx \text{\$-duration} \times dr + \frac{1}{2}\text{\$-convexity} \times (dr)^2 )</li>
+<li><strong>Modified duration (MD):</strong> relative/percentage price change ( \approx -MD \times dr )</li>
+<li><strong>Dividend discount model:</strong> constant or constant-growth dividends; dividend yield crucial for value stocks</li>
+<li><strong>Option valuation:</strong> six inputs; volatility is the hardest to observe; underestimation leads to underpricing</li>
+<li><strong>Portfolio return:</strong> weighted average of constituent returns; <strong>volatility</strong> via covariance matrix</li>
+<li><strong>Lesson 2:</strong> Expected loss = PD × LGD × EAD; semi-deviation (downside); Pearson vs Spearman; portfolio σ_p = f(weights, σ₁, σ₂, ρ); tranches and default correlation</li>
+<li><strong>Lesson 3:</strong> Macaulay duration (weighted average time); leverage ratio and return on equity; non-linearity (convexity, options, variance, market impact); liquidity (bid-ask, solvency rules); regulation (TRACE, SIFI, stress tests)</li>
+<li><strong>Lesson 4:</strong> Fiduciary responsibility; insider trading and spoofing; plagiarism and IP (code, client lists); hiding losses and lying (Leeson, Kerviel); failure to disclose risks; reputation and “newspaper test”</li>
+</ul>
+<h2>Prerequisites</h2>
+<ul>
+<li>Modules 1–6: balance sheet, options, REITs, fundamental/technical analysis, housing finance</li>
+</ul>
+<h2>Learning Objectives</h2>
+<p>By the end of this module, you should be able to:<br />
+- Value a bond from cash flows and YTM (and vice versa); interpret dollar duration and convexity; compute approximate bond price change (absolute and percentage) for small yield changes<br />
+- Compare bond and stock valuation (maturity, cash flow certainty); apply simple dividend discount models (constant, Gordon growth) and dividend yield<br />
+- List the six inputs for option valuation; explain why volatility is critical and how underestimation affects pricing and hedging<br />
+- Estimate ETF/portfolio expected return and volatility (weights, covariance matrix); describe how stress affects bonds, equities, options, and sectors<br />
+- Explain long vs short positions and financing cost (including dividends) when borrowing securities; define credit risk and compute expected loss (EL = PD × LGD × EAD); interpret volatility (risk vs uncertainty) and semi-deviation; explain correlation properties (bounded, no direction, Pearson vs Spearman) and how low correlation supports diversification (two-asset σ_p); describe tranche risk under low vs high default correlation<br />
+- Interpret Macaulay duration (weighted average time, relation to MD, impact of coupon and maturity) and its parallel-shift limitation; explain leverage as financing and through derivatives, and its interaction with credit risk and volatility; describe non-linearity (convexity, option payoff/Greeks, variance, market impact) and why assuming linearity can cause model failure; define liquidity (solvency, bid-ask, volume, fungibility, market impact) and apply simple solvency rules (e.g. 40% mortgage, 40× rent); outline regulation at asset, individual, exchange, and global (SIFI) levels, including stress tests and post-GFC mortgage standards<br />
+- Describe the five categories of ethical dilemmas (taking what isn’t yours, hiding what shouldn’t be hidden, lying to colleagues or customers, trades you shouldn’t do, failure to disclose risks) with examples (e.g. plagiarism, Leeson, Kerviel, Martoma, Martha Stewart, Sarao/Flash Crash, Tourre, Jefferson County, Lehman, Enron); explain fiduciary duty and the “newspaper test”; link unethical behaviour to credit risk, volatility, liquidity, and model failure/crises</p>
+<p>Let's begin with Lesson 1: Valuation in Normal and Stressed Markets.</p>

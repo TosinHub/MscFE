@@ -1,0 +1,398 @@
+<h1>Lesson 4: Modeling the Performance of Stocks and Cryptocurrencies - Practice Questions</h1>
+<h2>Distribution Analysis</h2>
+<h3>Question 1: Understanding Price vs. Return Distributions</h3>
+<p><strong>Question:</strong> Why can stock returns potentially follow a normal distribution, but stock prices cannot?</p>
+<p><strong>Answer:</strong><br />
+- <strong>Stock prices</strong> are bounded below at zero (they cannot be negative). A normal distribution allows for negative values, making it impossible for prices to be normally distributed.<br />
+- <strong>Stock returns</strong> can be positive or negative and are typically centered around zero. There is no lower bound constraint that prevents returns from being normally distributed (though in practice they often aren't).</p>
+<hr />
+<h2>Symmetry and Normal Distribution</h2>
+<h3>Question 2: Identifying Symmetry</h3>
+<p><strong>Question:</strong> For a standard normal distribution N(0, 1), what is the relationship between the mean and median?</p>
+<p><strong>Answer:</strong><br />
+For a symmetric (normal) distribution:<br />
+- <strong>Mean = Median = Mode</strong><br />
+- This equality is the definition of symmetry<br />
+- If you place a mirror at the mean (x = 0), the left and right sides are identical</p>
+<hr />
+<h3>Question 3: Empirical Rules Application</h3>
+<p><strong>Question:</strong> Suppose daily stock returns are normally distributed with a mean of 0.3% and a standard deviation of 1.2%. Using the 68-95-99.7 rule:<br />
+a) What percentage of days will have returns between -0.9% and 1.5%?<br />
+b) What percentage of days will have returns between -2.1% and 2.7%?<br />
+c) What percentage of days will have returns outside the range -3.3% to 3.9%?</p>
+<p><strong>Answer:</strong><br />
+<strong>Given:</strong> μ = 0.3%, σ = 1.2%</p>
+<p><strong>a) 68% of days: Returns between μ - σ and μ + σ</strong><br />
+- Lower bound: 0.3% - 1.2% = -0.9%<br />
+- Upper bound: 0.3% + 1.2% = 1.5%<br />
+- <strong>Answer: 68%</strong></p>
+<p><strong>b) 95.5% of days: Returns between μ - 2σ and μ + 2σ</strong><br />
+- Lower bound: 0.3% - 2(1.2%) = 0.3% - 2.4% = -2.1%<br />
+- Upper bound: 0.3% + 2(1.2%) = 0.3% + 2.4% = 2.7%<br />
+- <strong>Answer: 95.5%</strong></p>
+<p><strong>c) 99.7% of days: Returns between μ - 3σ and μ + 3σ</strong><br />
+- Lower bound: 0.3% - 3(1.2%) = 0.3% - 3.6% = -3.3%<br />
+- Upper bound: 0.3% + 3(1.2%) = 0.3% + 3.6% = 3.9%<br />
+- <strong>Returns outside this range: 100% - 99.7% = 0.3%</strong><br />
+- <strong>Answer: 0.3% of days</strong></p>
+<hr />
+<h2>Skewness</h2>
+<h3>Question 4: Pearson's Skewness Coefficient</h3>
+<p><strong>Question:</strong> A stock's daily returns have a mean of 0.4%, a median of 0.2%, and a standard deviation of 1.5%. Calculate Pearson's first skewness coefficient and interpret the result.</p>
+<p><strong>Answer:</strong><br />
+<strong>Formula:</strong> Skewness = 3 × (Mean - Median) / Standard Deviation</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>Skewness = 3 × (0.4% - 0.2%) / 1.5%
+Skewness = 3 × 0.2% / 1.5%
+Skewness = 0.6 / 1.5
+Skewness = 0.4
+</code></pre>
+<p><strong>Interpretation:</strong><br />
+- Positive skewness of 0.4 indicates a <strong>positively skewed distribution</strong><br />
+- The mean (0.4%) is greater than the median (0.2%)<br />
+- There is a longer tail to the right (more extreme positive returns)<br />
+- <strong>Risk implication:</strong> Standard deviation may not fully capture the risk of large positive gains, but also doesn't capture the full downside risk if the distribution has asymmetric tails</p>
+<hr />
+<h3>Question 5: Sample Skewness Calculation</h3>
+<p><strong>Question:</strong> Given the following daily returns: [0.5%, 1.2%, -0.8%, 0.3%, -1.5%, 0.7%, -0.2%, 1.0%], calculate the sample skewness.</p>
+<p><strong>Answer:</strong><br />
+<strong>Step 1: Calculate mean</strong></p>
+<pre><code>x̄ = (0.5 + 1.2 - 0.8 + 0.3 - 1.5 + 0.7 - 0.2 + 1.0) / 8
+x̄ = 2.2 / 8
+x̄ = 0.275%
+</code></pre>
+<p><strong>Step 2: Calculate deviations from mean</strong></p>
+<pre><code>x_i - x̄: [0.225, 0.925, -1.075, 0.025, -1.775, 0.425, -0.475, 0.725]
+</code></pre>
+<p><strong>Step 3: Calculate squared deviations</strong></p>
+<pre><code>(x_i - x̄)²: [0.0506, 0.8556, 1.1556, 0.0006, 3.1506, 0.1806, 0.2256, 0.5256]
+</code></pre>
+<p><strong>Step 4: Calculate sum of squared deviations</strong></p>
+<pre><code>Σ(x_i - x̄)² = 6.1448
+</code></pre>
+<p><strong>Step 5: Calculate cubed deviations</strong></p>
+<pre><code>(x_i - x̄)³: [0.0114, 0.7915, -1.2423, 0.0000156, -5.5921, 0.0768, -0.1071, 0.3811]
+</code></pre>
+<p><strong>Step 6: Calculate sum of cubed deviations</strong></p>
+<pre><code>Σ(x_i - x̄)³ = -4.68 (approximately)
+</code></pre>
+<p><strong>Step 7: Apply formula</strong></p>
+<pre><code>n = 8
+Skewness = [1/8 × (-4.68)] / [1/7 × 6.1448]^(3/2)
+Skewness = [-0.585] / [0.878]^(3/2)
+Skewness = -0.585 / 0.821
+Skewness ≈ -0.71
+</code></pre>
+<p><strong>Interpretation:</strong><br />
+- Negative skewness of -0.71 indicates <strong>negative skewness</strong> (left tail)<br />
+- More extreme negative returns than positive returns<br />
+- <strong>Risk implication:</strong> Higher probability of large losses</p>
+<hr />
+<h3>Question 6: Skewness and Risk</h3>
+<p><strong>Question:</strong> Why is standard deviation not an acceptable measure of risk for negatively skewed distributions?</p>
+<p><strong>Answer:</strong><br />
+- <strong>Standard deviation treats positive and negative deviations equally</strong> - It doesn't distinguish between gains and losses<br />
+- <strong>Negative skewness means</strong> there's a longer left tail (more extreme negative returns) than right tail<br />
+- <strong>Risk is asymmetric</strong> - Large losses are more concerning than large gains<br />
+- <strong>Standard deviation underestimates downside risk</strong> - It doesn't capture the full probability of extreme losses<br />
+- <strong>Alternative measures needed</strong> - Semi-variance (only negative deviations), tail risk metrics, or Value at Risk (VaR) provide better risk assessment for skewed distributions</p>
+<hr />
+<h2>Kurtosis and Excess Kurtosis</h2>
+<h3>Question 7: Excess Kurtosis Calculation</h3>
+<p><strong>Question:</strong> A sample of stock returns has a calculated kurtosis of 5.8. Calculate the excess kurtosis and interpret the result.</p>
+<p><strong>Answer:</strong><br />
+<strong>Formula:</strong> Excess Kurtosis = Kurtosis - 3</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>Excess Kurtosis = 5.8 - 3
+Excess Kurtosis = 2.8
+</code></pre>
+<p><strong>Interpretation:</strong><br />
+- <strong>Positive excess kurtosis</strong> of 2.8 indicates a <strong>leptokurtic distribution</strong> (heavy tails)<br />
+- Tails are <strong>heavier than normal distribution</strong><br />
+- <strong>Higher probability of extreme outcomes</strong> (both large gains and large losses)<br />
+- <strong>Risk implication:</strong> Standard deviation <strong>underestimates</strong> the risk of extreme events<br />
+- <strong>Normality assumption:</strong> Likely <strong>violated</strong> - The distribution is not normal</p>
+<hr />
+<h3>Question 8: Sample Kurtosis Formula Application</h3>
+<p><strong>Question:</strong> Explain what the kurtosis formula measures and how it relates to tail behavior.</p>
+<p><strong>Answer:</strong><br />
+<strong>Formula:</strong> Kurtosis = [1/n × Σ(x_i - x̄)⁴] / [1/(n-1) × Σ(x_i - x̄)²]²</p>
+<p><strong>What it measures:</strong><br />
+- Kurtosis measures the <strong>fourth moment</strong> of the distribution<br />
+- It captures how much of the distribution is in the <strong>tails</strong> vs. the <strong>center</strong><br />
+- Specifically measures <strong>tailedness</strong> (peakedness/flatness)</p>
+<p><strong>Relationship to tails:</strong><br />
+- <strong>High kurtosis</strong> → More probability in tails → <strong>Heavy tails</strong> (leptokurtic)<br />
+- <strong>Low kurtosis</strong> → Less probability in tails → <strong>Light tails</strong> (platykurtic)<br />
+- <strong>Normal distribution</strong> → Kurtosis = 3 → Excess kurtosis = 0</p>
+<p><strong>Why it matters:</strong><br />
+- Heavy tails mean <strong>more extreme outcomes</strong> than normal distribution predicts<br />
+- Critical for risk management - Extreme losses are more likely than standard deviation suggests</p>
+<hr />
+<h3>Question 9: Excess Kurtosis Interpretation</h3>
+<p><strong>Question:</strong> What does an excess kurtosis of approximately 10 indicate about a return distribution, and what are the implications for volatility measurement?</p>
+<p><strong>Answer:</strong><br />
+<strong>Interpretation:</strong><br />
+- <strong>Excess kurtosis ≈ 10</strong> indicates <strong>very heavy tails</strong> (highly leptokurtic)<br />
+- Distribution is <strong>significantly non-normal</strong><br />
+- <strong>Much higher probability of extreme events</strong> than a normal distribution</p>
+<p><strong>Implications:</strong><br />
+1. <strong>Volatility measurement:</strong> Standard deviation is <strong>not reliable</strong> for estimating percentiles<br />
+2. <strong>Variance uncertainty:</strong> There is effectively <strong>"variance to the variance"</strong> - The variance itself is uncertain<br />
+3. <strong>Volatility of volatility:</strong> This will be called <strong>"vol of vol"</strong> in options pricing models<br />
+4. <strong>Risk underestimation:</strong> Standard risk measures <strong>underestimate</strong> extreme tail risk<br />
+5. <strong>Model selection:</strong> Normal distribution models are <strong>inappropriate</strong> - Need distributions with heavy tails (e.g., Student's t-distribution)</p>
+<hr />
+<h2>Normal Distribution Assumptions</h2>
+<h3>Question 10: Central Limit Theorem and Finance</h3>
+<p><strong>Question:</strong> Why doesn't the Central Limit Theorem apply to financial returns?</p>
+<p><strong>Answer:</strong><br />
+<strong>Central Limit Theorem (CLT) Requirements:</strong><br />
+- Random variables must be <strong>independent and identically distributed (i.i.d.)</strong><br />
+- Their sum approaches a normal distribution</p>
+<p><strong>Why CLT Doesn't Apply to Finance:</strong></p>
+<ol>
+<li>
+<p><strong>Not Independent:</strong><br />
+   - Market events are interconnected<br />
+   - News on one day affects subsequent days<br />
+   - Investor sentiment and behavior persist</p>
+</li>
+<li>
+<p><strong>Not Identically Distributed:</strong><br />
+   - Market conditions change over time<br />
+   - Volatility varies (sometimes high, sometimes low)<br />
+   - Economic cycles affect distribution properties</p>
+</li>
+<li>
+<p><strong>Dynamic Nature:</strong><br />
+   - Market participants learn and adapt<br />
+   - Behavior changes based on past experiences<br />
+   - Models that worked before may not work now</p>
+</li>
+</ol>
+<p><strong>Conclusion:</strong><br />
+Trading days are generally <strong>NOT</strong> i.i.d., so we cannot assume returns are normally distributed based on CLT. We must <strong>test assumptions</strong> by measuring skewness, kurtosis, and other properties.</p>
+<hr />
+<h3>Question 11: Detecting Non-Normality</h3>
+<p><strong>Question:</strong> How can excess kurtosis be used as a "quality check" on the normality assumption?</p>
+<p><strong>Answer:</strong><br />
+<strong>Excess Kurtosis as Diagnostic Tool:</strong></p>
+<ol>
+<li>
+<p><strong>Normal Distribution Baseline:</strong><br />
+   - Normal distribution has kurtosis = 3<br />
+   - Therefore, excess kurtosis = 0</p>
+</li>
+<li>
+<p><strong>Detection Criterion:</strong><br />
+   - <strong>Excess kurtosis significantly &gt; 0</strong> → Normality assumption <strong>violated</strong><br />
+   - Suggests distribution did NOT come from a normal distribution</p>
+</li>
+<li>
+<p><strong>Practical Application:</strong><br />
+   - Calculate excess kurtosis from sample data<br />
+   - If excess kurtosis &gt;&gt; 0 (e.g., &gt; 1), normality is likely violated<br />
+   - Example: Excess kurtosis ≈ 10 indicates strong non-normality</p>
+</li>
+<li>
+<p><strong>Implications:</strong><br />
+   - Standard deviation may not be reliable<br />
+   - Percentile estimates will be wrong<br />
+   - Need alternative distributions (t-distribution, mixture models, etc.)</p>
+</li>
+</ol>
+<hr />
+<h2>Volatility of Volatility</h2>
+<h3>Question 12: Mixture of Normals</h3>
+<p><strong>Question:</strong> A return distribution is a mixture of:<br />
+- 80% of the time: Normal(0, 1) - Mean = 0, Std Dev = 1<br />
+- 20% of the time: Normal(0, 4) - Mean = 0, Std Dev = 4</p>
+<p>a) Why does this create non-constant volatility?<br />
+b) What would you expect the excess kurtosis to be?<br />
+c) What does this imply about volatility measurement?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Non-Constant Volatility:</strong><br />
+- The volatility <strong>changes over time</strong> - Sometimes σ = 1 (calm periods), sometimes σ = 4 (volatile periods)<br />
+- Volatility itself is <strong>not constant</strong> - It varies between two states<br />
+- This creates <strong>"volatility of volatility"</strong> or <strong>"vol of vol"</strong></p>
+<p><strong>b) Excess Kurtosis:</strong><br />
+- A mixture of normal distributions typically has <strong>excess kurtosis ≈ 7-10</strong><br />
+- This indicates the distribution is <strong>non-Gaussian</strong> despite being composed of Gaussian components<br />
+- The mixing creates heavier tails than either component alone</p>
+<p><strong>c) Volatility Measurement Implications:</strong><br />
+- <strong>Standard deviation gives a single number</strong> (e.g., ≈ 2), but this doesn't capture the variability<br />
+- There is <strong>uncertainty about the variance</strong> - The variance itself varies<br />
+- <strong>Standard risk measures are inadequate</strong> - Need models that account for changing volatility<br />
+- <strong>Options pricing</strong> requires models that incorporate "vol of vol"</p>
+<hr />
+<h2>Student's t-Distribution</h2>
+<h3>Question 13: Degrees of Freedom and Tails</h3>
+<p><strong>Question:</strong> How does the degrees of freedom parameter in a Student's t-distribution relate to kurtosis and tail behavior?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Relationship:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Degrees of Freedom (df)</th>
+<th>Excess Kurtosis</th>
+<th>Tail Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Small (df = 4)</strong></td>
+<td><strong>High excess kurtosis</strong></td>
+<td><strong>Very fat tails</strong></td>
+</tr>
+<tr>
+<td><strong>Medium (df = 10)</strong></td>
+<td>Moderate excess kurtosis</td>
+<td>Fat tails</td>
+</tr>
+<tr>
+<td><strong>Large (df = 30)</strong></td>
+<td>Low excess kurtosis</td>
+<td>Closer to normal</td>
+</tr>
+<tr>
+<td><strong>df → ∞</strong></td>
+<td>Excess kurtosis → 0</td>
+<td><strong>Approaches normal distribution</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practical Implication:</strong><br />
+- Use <strong>small df</strong> when data shows heavy tails (high excess kurtosis)<br />
+- Use <strong>large df</strong> when data is closer to normal<br />
+- Adjust <strong>df based on observed excess kurtosis</strong> to match the distribution</p>
+<p><strong>Application:</strong><br />
+- Student's t-distribution is useful when returns exhibit:<br />
+  - Heavy tails (positive excess kurtosis)<br />
+  - More extreme events than normal predicts<br />
+  - Need for more conservative risk estimates</p>
+<hr />
+<h2>Distribution Selection</h2>
+<h3>Question 14: Choosing Appropriate Distributions</h3>
+<p><strong>Question:</strong> A financial analyst observes that stock returns show:<br />
+- Negative skewness<br />
+- Positive excess kurtosis of 4.5<br />
+- Non-constant volatility</p>
+<p>What type of distribution should be used for modeling, and why?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Distribution Properties:</strong><br />
+- <strong>Negative skewness</strong> - Long left tail (large losses)<br />
+- <strong>Positive excess kurtosis (4.5)</strong> - Heavy tails (extreme events)<br />
+- <strong>Non-constant volatility</strong> - Volatility changes over time</p>
+<p><strong>Appropriate Distributions:</strong></p>
+<ol>
+<li>
+<p><strong>Student's t-distribution with skewness adjustment:</strong><br />
+   - Can handle heavy tails (excess kurtosis)<br />
+   - Can be adjusted for skewness<br />
+   - Simpler than some alternatives</p>
+</li>
+<li>
+<p><strong>Skewed t-distribution:</strong><br />
+   - Handles both skewness and kurtosis<br />
+   - Common in financial modeling<br />
+   - Matches observed properties</p>
+</li>
+<li>
+<p><strong>Mixture of normals:</strong><br />
+   - Can capture non-constant volatility<br />
+   - Can create heavy tails<br />
+   - More complex but flexible</p>
+</li>
+<li>
+<p><strong>GARCH models (for volatility):</strong><br />
+   - Specifically designed for non-constant volatility<br />
+   - Accounts for volatility clustering<br />
+   - Often combined with non-normal distributions</p>
+</li>
+</ol>
+<p><strong>Why Not Normal Distribution:</strong><br />
+- Normal distribution cannot capture:<br />
+  - Skewness (it's always symmetric)<br />
+  - Excess kurtosis (always has excess kurtosis = 0)<br />
+  - Non-constant volatility (assumes constant)</p>
+<p><strong>Conclusion:</strong><br />
+Use distributions that <strong>match the observed properties</strong> (skewness, kurtosis, volatility dynamics) rather than forcing data into a normal distribution.</p>
+<hr />
+<h2>Comprehensive Analysis</h2>
+<h3>Question 15: Real-World Application</h3>
+<p><strong>Question:</strong> A portfolio manager analyzes daily returns of a technology stock and finds:<br />
+- Mean: 0.15%<br />
+- Median: 0.05%<br />
+- Standard deviation: 2.1%<br />
+- Sample kurtosis: 6.8</p>
+<p>a) Calculate Pearson's skewness coefficient<br />
+b) Calculate excess kurtosis<br />
+c) Assess whether normal distribution is appropriate<br />
+d) Discuss implications for risk measurement</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Pearson's Skewness:</strong></p>
+<pre><code>Skewness = 3 × (Mean - Median) / Standard Deviation
+Skewness = 3 × (0.15% - 0.05%) / 2.1%
+Skewness = 3 × 0.10% / 2.1%
+Skewness = 0.30 / 2.1
+Skewness = 0.143
+</code></pre>
+<p><strong>b) Excess Kurtosis:</strong></p>
+<pre><code>Excess Kurtosis = Kurtosis - 3
+Excess Kurtosis = 6.8 - 3
+Excess Kurtosis = 3.8
+</code></pre>
+<p><strong>c) Normality Assessment:</strong></p>
+<p><strong>Skewness Analysis:</strong><br />
+- Skewness = 0.143 (positive but small)<br />
+- Slightly positive skewness<br />
+- Not perfectly symmetric</p>
+<p><strong>Kurtosis Analysis:</strong><br />
+- Excess kurtosis = 3.8 (significantly &gt; 0)<br />
+- Indicates heavy tails (leptokurtic)<br />
+- <strong>Normality assumption likely violated</strong></p>
+<p><strong>Conclusion:</strong><br />
+- <strong>Normal distribution is NOT appropriate</strong><br />
+- Distribution shows asymmetry (skewness) and heavy tails (excess kurtosis)<br />
+- Need alternative distribution (t-distribution, skew-t, etc.)</p>
+<p><strong>d) Risk Measurement Implications:</strong></p>
+<ol>
+<li>
+<p><strong>Standard Deviation Limitations:</strong><br />
+   - Standard deviation (2.1%) <strong>underestimates tail risk</strong><br />
+   - Heavy tails mean extreme losses more likely than normal suggests<br />
+   - Skewness means losses may be more extreme than gains</p>
+</li>
+<li>
+<p><strong>Risk Measures Needed:</strong><br />
+   - <strong>Value at Risk (VaR)</strong> - Using appropriate distribution (not normal)<br />
+   - <strong>Conditional VaR (CVaR)</strong> - Expected loss given tail event<br />
+   - <strong>Semi-variance</strong> - Focusing on downside risk<br />
+   - <strong>Tail risk metrics</strong> - Capturing extreme outcomes</p>
+</li>
+<li>
+<p><strong>Portfolio Implications:</strong><br />
+   - Diversification strategies must account for tail risk<br />
+   - Risk budgets should be more conservative<br />
+   - Stress testing with heavy-tailed distributions<br />
+   - Consider hedging against extreme events</p>
+</li>
+<li>
+<p><strong>Model Selection:</strong><br />
+   - Use distributions that match observed properties<br />
+   - Consider GARCH models for volatility dynamics<br />
+   - Implement robust risk measures that don't rely on normality</p>
+</li>
+</ol>
+<hr />
+<h2>Key Insights Summary</h2>
+<ol>
+<li><strong>Always test normality</strong> - Don't assume, measure (excess kurtosis, skewness)</li>
+<li><strong>Understand distribution properties</strong> - Symmetry, tail behavior, volatility dynamics</li>
+<li><strong>Choose appropriate models</strong> - Match distributions to observed characteristics</li>
+<li><strong>Risk measures must account for non-normality</strong> - Standard deviation isn't enough for skewed/heavy-tailed distributions</li>
+<li><strong>False assumptions lead to disaster</strong> - Wrong risk estimates create false confidence</li>
+</ol>
+<hr />
+<p><strong>End of Practice Questions</strong></p>

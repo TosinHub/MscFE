@@ -1,0 +1,196 @@
+<h1>Lesson 3: Buying and Selling Short — Practice Questions &amp; Solutions</h1>
+<p><strong>Purpose</strong>: Deepen understanding through applied bond pricing + market microstructure + shorting scenarios<br />
+<strong>Difficulty</strong>: Beginner (★), Intermediate (★★), Advanced (★★★)</p>
+<hr />
+<h2>Section 1 — Discounting &amp; Present Value</h2>
+<h3>Q1.1 (★) Single cash flow PV</h3>
+<p>You will receive <strong>$10,000</strong> in <strong>3 years</strong>. Discount rate is <strong>5%</strong> (annual compounding). What is the present value?</p>
+<p><strong>Solution</strong></p>
+<pre><code>PV = 10,000 / (1.05)^3 = 10,000 / 1.157625 = 8,638.38
+</code></pre>
+<p><strong>Answer</strong>: <strong>$8,638.38</strong></p>
+<hr />
+<h3>Q1.2 (★★) Multiple cash flows PV</h3>
+<p>Discount rate is <strong>6%</strong>. What is the PV of receiving:<br />
+- $1,000 in 1 year<br />
+- $1,000 in 2 years<br />
+- $1,000 in 3 years</p>
+<p><strong>Solution</strong></p>
+<pre><code>PV = 1000/1.06 + 1000/(1.06)^2 + 1000/(1.06)^3
+   = 943.40 + 890.00 + 839.62
+   = 2,673.02
+</code></pre>
+<p><strong>Answer</strong>: <strong>$2,673.02</strong></p>
+<hr />
+<h2>Section 2 — Bond Pricing (Annual Coupons)</h2>
+<h3>Q2.1 (★) Coupon cash flow schedule</h3>
+<p>A bond has face value <strong>$1,000</strong>, coupon rate <strong>4%</strong>, annual coupons, maturity <strong>3 years</strong>.<br />
+- List the cash flows by year.</p>
+<p><strong>Solution / Answer</strong><br />
+- Year 1: $40<br />
+- Year 2: $40<br />
+- Year 3: $40 + $1,000 = $1,040</p>
+<hr />
+<h3>Q2.2 (★★) Price a bond (annual coupons)</h3>
+<p>Face value <code>F = 1,000</code>, coupon rate <code>c = 4%</code>, maturity <code>n = 3</code>, market yield <code>y = 5%</code>. Price the bond.</p>
+<p><strong>Solution</strong></p>
+<pre><code>P = 40/1.05 + 40/(1.05)^2 + 1040/(1.05)^3
+  = 38.0952 + 36.2812 + 898.1490
+  = 972.5254
+</code></pre>
+<p><strong>Answer</strong>: <strong>$972.53</strong> (below par because coupon &lt; yield)</p>
+<hr />
+<h3>Q2.3 (★★) Par / premium / discount reasoning</h3>
+<p>Same bond as Q2.2, but now <code>y = 4%</code>. What is the price relative to par and why?</p>
+<p><strong>Solution</strong><br />
+If <code>y = c</code>, the bond trades at par (in an idealized setting).</p>
+<p><strong>Answer</strong>: <strong>At/near $1,000 (par)</strong> because <strong>coupon rate equals discount rate</strong>.</p>
+<hr />
+<h2>Section 3 — YTM (Implied Yield to Maturity)</h2>
+<h3>Q3.1 (★★) Interpret YTM</h3>
+<p>In one sentence: what does YTM represent?</p>
+<p><strong>Answer</strong><br />
+<strong>The single discount rate that makes the PV of a bond’s promised cash flows equal its current market price (assuming hold-to-maturity and no default).</strong></p>
+<hr />
+<h3>Q3.2 (★★★) Solve an implied YTM (by trial)</h3>
+<p>Bond: <code>F = 1,000</code>, <code>c = 4%</code> annual, <code>n = 4</code>. Market price is <strong>$950</strong>.<br />
+Use trial (or a quick spreadsheet) to approximate <code>y</code> to 2 decimals.</p>
+<p><strong>Solution (trial)</strong><br />
+We solve:</p>
+<pre><code>950 = 40/(1+y) + 40/(1+y)^2 + 40/(1+y)^3 + 1040/(1+y)^4
+</code></pre>
+<p>Try <code>y = 5%</code>:</p>
+<pre><code>P(5%) = 40/1.05 + 40/1.05^2 + 40/1.05^3 + 1040/1.05^4
+      = 38.095 + 36.281 + 34.554 + 855.745
+      = 964.675
+</code></pre>
+<p>Price too high → yield must be higher.</p>
+<p>Try <code>y = 5.5%</code>:</p>
+<pre><code>P(5.5%) = 40/1.055 + 40/1.055^2 + 40/1.055^3 + 1040/1.055^4
+        = 37.915 + 35.939 + 34.070 + 838.000
+        = 945.924
+</code></pre>
+<p>Now too low → yield is slightly lower than 5.5%.</p>
+<p>Interpolate between 5.0% (964.675) and 5.5% (945.924):<br />
+- Need to drop from 964.675 to 950: drop 14.675<br />
+- Total drop across interval: 18.751<br />
+- Fraction: 14.675 / 18.751 ≈ 0.7827<br />
+- Yield ≈ 5.0% + 0.7827 * 0.5% ≈ 5.39%</p>
+<p><strong>Answer</strong>: <strong>~5.39%</strong> (close to the lesson’s 5.424% depending on rounding)</p>
+<hr />
+<h2>Section 4 — Semi-Annual Coupon Pricing</h2>
+<h3>Q4.1 (★★) Price a semi-annual coupon bond</h3>
+<p>Face value <code>F = 1,000</code>, annual coupon rate <code>c = 6%</code>, maturity <code>n = 2 years</code>, yield <code>y = 5%</code>, coupons paid semi-annually.</p>
+<p><strong>Solution</strong><br />
+Semiannual coupon = <code>F * (c/2) = 1,000 * 0.03 = 30</code><br />
+Number of periods = <code>2n = 4</code><br />
+Periodic yield = <code>y/2 = 0.025</code></p>
+<pre><code>P = 30/1.025 + 30/1.025^2 + 30/1.025^3 + 1030/1.025^4
+  = 29.268 + 28.556 + 27.859 + 934.573
+  = 1,020.256
+</code></pre>
+<p><strong>Answer</strong>: <strong>$1,020.26</strong> (premium because coupon &gt; yield)</p>
+<hr />
+<h2>Section 5 — Credit Risk &amp; Spreads (Conceptual)</h2>
+<h3>Q5.1 (★★) Why do corporates yield more?</h3>
+<p>Two 2-year bonds:<br />
+- U.S. Treasury yields 3%<br />
+- Company XYZ yields 4%<br />
+Why might XYZ have a higher yield?</p>
+<p><strong>Answer</strong><br />
+Because XYZ has <strong>credit risk</strong> (non-zero default probability), investors demand an <strong>extra yield (credit spread)</strong> as compensation.</p>
+<hr />
+<h2>Section 6 — Buy-side, Sell-side, Bid/Ask</h2>
+<h3>Q6.1 (★) Define bid and ask</h3>
+<p>Define <strong>bid</strong> and <strong>ask</strong> in one sentence each.</p>
+<p><strong>Answer</strong><br />
+- <strong>Bid</strong>: price at which a dealer is willing to <strong>buy</strong>.<br />
+- <strong>Ask</strong>: price at which a dealer is willing to <strong>sell</strong>.</p>
+<hr />
+<h3>Q6.2 (★★) Compute the spread cost</h3>
+<p>A dealer quotes:<br />
+- Bid = $100.50<br />
+- Ask = $101.00</p>
+<p>a) What is the bid-ask spread?<br />
+b) If you buy at ask and immediately sell at bid, what is your loss per bond?</p>
+<p><strong>Solution</strong><br />
+a) Spread = 101.00 − 100.50 = 0.50<br />
+b) Buy 101.00, sell 100.50 → loss = 0.50</p>
+<p><strong>Answer</strong><br />
+a) <strong>$0.50</strong><br />
+b) <strong>$0.50 per bond</strong> (ignoring other fees)</p>
+<hr />
+<h2>Section 7 — Shorting Mechanics &amp; P&amp;L</h2>
+<h3>Q7.1 (★★) Basic short P&amp;L (no borrow fee)</h3>
+<p>You short 200 shares at $50 and cover at $44. What is gross profit?</p>
+<p><strong>Solution</strong></p>
+<pre><code>Profit = (50 - 44) * 200 = 6 * 200 = 1,200
+</code></pre>
+<p><strong>Answer</strong>: <strong>$1,200</strong></p>
+<hr />
+<h3>Q7.2 (★★★) Short with borrow fee</h3>
+<p>You short 200 shares at $50 and cover at $44 after <strong>6 months</strong>. Borrow fee is <strong>8% annual</strong> on the value of the borrowed shares (assume simple interest for borrow cost). Ignore interest earned on short-sale proceeds.</p>
+<p>Compute net profit.</p>
+<p><strong>Solution</strong><br />
+Gross trading profit:</p>
+<pre><code>(50 - 44) * 200 = 1,200
+</code></pre>
+<p>Borrowed value (approx based on initial short notional):</p>
+<pre><code>Notional = 50 * 200 = 10,000
+Borrow cost = 10,000 * 0.08 * 0.5 = 400
+</code></pre>
+<p>Net:</p>
+<pre><code>1,200 - 400 = 800
+</code></pre>
+<p><strong>Answer</strong>: <strong>$800</strong> net profit</p>
+<hr />
+<h3>Q7.3 (★★★) Bond short: financing + coupon replacement</h3>
+<p>You short <strong>$100,000 face</strong> of a bond at <strong>102</strong> (price per 100 of par). The bond pays an <strong>annual coupon of 6%</strong>, and you cover at <strong>99</strong> after <strong>6 months</strong>.<br />
+Borrow/financing rate is <strong>4% annual</strong> on the market value of the borrowed bond (assume simple interest).</p>
+<p>Compute approximate net P&amp;L (ignore transaction fees; assume coupon accrues linearly and one coupon payment occurs at the 6-month mark).</p>
+<p><strong>Solution</strong><br />
+1) Short-sale proceeds (sell high):</p>
+<pre><code>Proceeds = 102% * 100,000 = 102,000
+</code></pre>
+<p>2) Cost to cover (buy back):</p>
+<pre><code>Cover cost = 99% * 100,000 = 99,000
+</code></pre>
+<p>3) Price P&amp;L:</p>
+<pre><code>Price P&amp;L = 102,000 - 99,000 = 3,000
+</code></pre>
+<p>4) Coupon replacement cost (you owe coupon to lender):<br />
+Annual coupon = 6% of 100,000 = 6,000<br />
+At 6 months, coupon paid is typically half-year: 3,000</p>
+<pre><code>Coupon cost = 3,000
+</code></pre>
+<p>5) Financing cost (borrow fee on market value; approximate with initial notional):</p>
+<pre><code>Financing cost = 102,000 * 0.04 * 0.5 = 2,040
+</code></pre>
+<p>6) Net:</p>
+<pre><code>Net P&amp;L = 3,000 - 3,000 - 2,040 = -2,040
+</code></pre>
+<p><strong>Answer</strong>: <strong>≈ -$2,040</strong> (the price drop wasn’t enough to cover coupon + financing)</p>
+<hr />
+<h2>Section 8 — Short Interest &amp; Short Squeezes</h2>
+<h3>Q8.1 (★★) How can short interest exceed 100%?</h3>
+<p>Explain (briefly) how short interest can exceed 100% of float.</p>
+<p><strong>Answer</strong><br />
+Through a lending chain: one holder lends shares → short seller sells → buyer can lend those same shares again → another short seller shorts again, etc., so the same shares support multiple short positions.</p>
+<hr />
+<h3>Q8.2 (★★★) Compute short interest percentage (toy model)</h3>
+<p>Company has 100 shares outstanding (assume float = 100).<br />
+50 shares are lent and shorted, sold to a buyer who lends them again and they are shorted again, then repeated one more time (3 short cycles total).</p>
+<p>a) Total shares shorted<br />
+b) Short interest as % of float</p>
+<p><strong>Solution</strong><br />
+a) 50 + 50 + 50 = 150<br />
+b) 150 / 100 = 150%</p>
+<p><strong>Answer</strong><br />
+a) <strong>150 shares</strong><br />
+b) <strong>150%</strong></p>
+<hr />
+<h2>Quick Drill (answers only)</h2>
+<p>1) PV of $5,000 in 2 years at 7%: <strong>$4,366.01</strong><br />
+2) Bond price: F=1,000, c=5%, n=2, y=5%: <strong>$1,000</strong><br />
+3) Bid/Ask 99.8 / 100.2 spread: <strong>0.4</strong><br />
+4) Short 100 shares: sell 30, cover 35 → gross P&amp;L: <strong>-$500</strong></p>

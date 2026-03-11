@@ -1,0 +1,905 @@
+{
+  "module": "model-failure-and-crises",
+  "course": "01-financial-markets",
+  "title": "Model Failure and Crises - Quiz Questions",
+  "description": "Quiz questions for Module 6: Lesson 1 (balance sheet, equity multiplier, recourse/non-recourse, options); Lesson 2 (rent vs own, developer financing, REIT, ROE); Lesson 3 (housing finance, REIT/REOC, HMF); Lesson 4 (fundamental, technical, behavioral, sentiment analysis, momentum, EMH)",
+  "version": "1.3",
+  "questions": [
+    {
+      "id": "m6-001",
+      "question": "The fundamental accounting equation is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Assets = Liabilities + Equity", "correct": true},
+        {"key": "B", "text": "Assets = Liabilities − Equity"},
+        {"key": "C", "text": "Equity = Liabilities + Assets"},
+        {"key": "D", "text": "Liabilities = Assets × Equity"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Assets = Liabilities + Equity; equivalently Equity = Assets − Liabilities.",
+      "concepts": ["balance sheet", "fundamental equation"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-002",
+      "question": "Your only assets are home €495,000 and cash €5,000. Your only liabilities are mortgage €400,000 and HEL €90,000. How much equity do you have?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "€10,000", "correct": true},
+        {"key": "B", "text": "€105,000"},
+        {"key": "C", "text": "€195,000"},
+        {"key": "D", "text": "€505,000"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Assets = 500,000; Liabilities = 490,000; Equity = 10,000.",
+      "concepts": ["personal balance sheet", "equity"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-003",
+      "question": "On a bank balance sheet, deposits are classified as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Asset"},
+        {"key": "B", "text": "Liability", "correct": true},
+        {"key": "C", "text": "Equity"},
+        {"key": "D", "text": "Contra-asset"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Deposits are funds the bank owes to depositors; they are liabilities.",
+      "concepts": ["bank balance sheet", "liabilities"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-004",
+      "question": "Reserves for bad loans on a bank balance sheet are:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Part of equity"},
+        {"key": "B", "text": "A liability"},
+        {"key": "C", "text": "An asset (contra-account against loans)", "correct": true},
+        {"key": "D", "text": "Neither asset nor liability"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Reserves for bad loans are an allowance against loans and sit on the asset side as a contra-asset.",
+      "concepts": ["bank balance sheet", "reserves"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-005",
+      "question": "Bank has Cash £5M, Securities £60M, Loans £290M, Reserves for bad loans £10M, Deposits £260M, Borrowings £74M. What is equity?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "£365M"},
+        {"key": "B", "text": "£334M"},
+        {"key": "C", "text": "£31M", "correct": true},
+        {"key": "D", "text": "£355M"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Assets = 5+60+290+10 = 365; Liabilities = 260+74 = 334; Equity = 365−334 = 31.",
+      "concepts": ["bank balance sheet", "equity"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-006",
+      "question": "The equity multiplier is defined as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Equity / Assets"},
+        {"key": "B", "text": "Assets / Equity", "correct": true},
+        {"key": "C", "text": "Liabilities / Assets"},
+        {"key": "D", "text": "Equity / Liabilities"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Equity multiplier = Assets / Equity; it measures leverage.",
+      "concepts": ["equity multiplier", "leverage"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-007",
+      "question": "A homeowner has Assets €500,000 and Equity €10,000. What is the equity multiplier?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "10"},
+        {"key": "B", "text": "50", "correct": true},
+        {"key": "C", "text": "0.02"},
+        {"key": "D", "text": "1"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Equity multiplier = 500,000 / 10,000 = 50 (50× leveraged).",
+      "concepts": ["equity multiplier", "leverage"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-008",
+      "question": "When is an entity 'not leveraged' in terms of the equity multiplier?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "When equity multiplier is 0"},
+        {"key": "B", "text": "When equity multiplier is 1", "correct": true},
+        {"key": "C", "text": "When equity multiplier is 2"},
+        {"key": "D", "text": "When liabilities are positive"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Equity multiplier = 1 when Assets = Equity, i.e. no liabilities (no leverage).",
+      "concepts": ["equity multiplier", "leverage"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-009",
+      "question": "The borrower's position in a non-recourse mortgage can be viewed as:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A short call on the house"},
+        {"key": "B", "text": "A long call on the value of the house", "correct": true},
+        {"key": "C", "text": "A short put on the house"},
+        {"key": "D", "text": "Neither call nor put"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Borrower has limited downside and large upside (house appreciation), like a long call.",
+      "concepts": ["mortgage", "options", "default"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-010",
+      "question": "In a non-recourse mortgage, if the borrower defaults (walks away), the lender:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Can pursue the borrower for any shortfall"},
+        {"key": "B", "text": "Can only claim the collateral (the house); cannot pursue the borrower for the shortfall", "correct": true},
+        {"key": "C", "text": "Can seize all of the borrower's assets"},
+        {"key": "D", "text": "Has no claim on the house"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Non-recourse limits the lender's claim to the collateral.",
+      "concepts": ["non-recourse", "default"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-011",
+      "question": "In a recourse mortgage, the lender can:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only take the house"},
+        {"key": "B", "text": "Sell the house and still seek the shortfall from the borrower", "correct": true},
+        {"key": "C", "text": "Neither take the house nor sue the borrower"},
+        {"key": "D", "text": "Only sue for interest due"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Recourse allows the lender to pursue the borrower for any shortfall after selling the collateral.",
+      "concepts": ["recourse", "default"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-012",
+      "question": "Why are default models (e.g. options-based) important for MBS valuation?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "They eliminate prepayment risk"},
+        {"key": "B", "text": "Default probability and timing drive MBS cash flows; models help value MBS and assess credit risk", "correct": true},
+        {"key": "C", "text": "They replace the need for credit ratings"},
+        {"key": "D", "text": "They only apply to equity tranches"}
+      ],
+      "correct_answer": "B",
+      "explanation": "MBS cash flows depend on default behaviour; models that predict default are used for valuation and risk.",
+      "concepts": ["MBS", "default", "valuation"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-013",
+      "question": "A rent vs own decision framework should include:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only monthly rent and mortgage payments"},
+        {"key": "B", "text": "Costs, savings, and intangibles (e.g. stability, flexibility)", "correct": true},
+        {"key": "C", "text": "Only tangible assets"},
+        {"key": "D", "text": "Only data from one country"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Framework should include expenses, savings, and intangibles; inputs depend on the individual.",
+      "concepts": ["rent vs own", "intangibles"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-014",
+      "question": "How does a landlord primarily profit compared with a developer?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Landlord creates real estate; developer possesses it"},
+        {"key": "B", "text": "Landlord profits by possessing real estate; developer profits by creating real estate", "correct": true},
+        {"key": "C", "text": "Both only profit from construction"},
+        {"key": "D", "text": "They are the same"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Landlord = possessing (rent, price gains); developer = creating (building, redeveloping).",
+      "concepts": ["landlord", "developer"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-015",
+      "question": "To increase assets, a developer must:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only increase equity"},
+        {"key": "B", "text": "Only increase debt"},
+        {"key": "C", "text": "Increase equity, increase debt, or both", "correct": true},
+        {"key": "D", "text": "Reduce liabilities"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Assets = Liabilities + Equity; so more assets require more debt and/or more equity.",
+      "concepts": ["balance sheet", "developer financing"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-016",
+      "question": "Compared with bonds, bank loans for developers are typically:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "More liquid and cheaper"},
+        {"key": "B", "text": "Less liquid and often more expensive and restrictive", "correct": true},
+        {"key": "C", "text": "Always longer tenor"},
+        {"key": "D", "text": "Part of equity"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Bank loans are less liquid (harder to trade) and can be more expensive and restrictive.",
+      "concepts": ["bonds", "bank loans", "debt financing"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-017",
+      "question": "Selling an equity stake to an REIT is an example of:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Debt financing"},
+        {"key": "B", "text": "Public equity"},
+        {"key": "C", "text": "Private equity (when not listed)", "correct": true},
+        {"key": "D", "text": "Cooperative development only"}
+      ],
+      "correct_answer": "C",
+      "explanation": "REIT stake is often a private transaction; stock on an exchange is public equity.",
+      "concepts": ["REIT", "equity financing", "private equity"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-018",
+      "question": "A main advantage of equity financing over debt for a developer is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Higher interest tax shield"},
+        {"key": "B", "text": "No debt service; capital is typically permanent", "correct": true},
+        {"key": "C", "text": "No profit sharing"},
+        {"key": "D", "text": "Easier to refinance"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Equity has no interest obligation and no maturity; disadvantage is sharing risk and profit.",
+      "concepts": ["equity financing", "debt service"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-019",
+      "question": "In cooperative development, the developer often:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Increases only its own debt on the balance sheet"},
+        {"key": "B", "text": "Partners with another firm; may not directly increase own A/L/E; profit-sharing is like selling equity in the project", "correct": true},
+        {"key": "C", "text": "Issues bonds only"},
+        {"key": "D", "text": "Avoids all equity"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Cooperative development reduces cost via partners; profit-sharing = project-level equity, not necessarily company balance sheet change.",
+      "concepts": ["cooperative development", "profit-sharing"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-020",
+      "question": "When ROA is fixed and interest rate is below ROA, higher Debt/Assets usually:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Lowers ROE"},
+        {"key": "B", "text": "Magnifies ROE (leverage effect) but also increases risk", "correct": true},
+        {"key": "C", "text": "Leaves ROE unchanged"},
+        {"key": "D", "text": "Eliminates default risk"}
+      ],
+      "correct_answer": "B",
+      "explanation": "More debt can amplify ROE when return exceeds cost of debt; it also amplifies risk.",
+      "concepts": ["ROE", "leverage", "capital structure"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-021",
+      "question": "This lesson focuses on financing housing when:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Mortgages are widely available everywhere"},
+        {"key": "B", "text": "Mortgages are absent or scarce; alternative arrangements are needed", "correct": true},
+        {"key": "C", "text": "Only REITs exist"},
+        {"key": "D", "text": "Only governments provide finance"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Lesson 3 explores financing housing in the absence of mortgages via HMF, CSH, bonds, MLFs, partnerships, REITs/REOCs.",
+      "concepts": ["housing finance", "alternatives to mortgages"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-022",
+      "question": "In parts of Africa and MENA, mortgage loans as a percentage of GDP are:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Higher than in most developed countries"},
+        {"key": "B", "text": "Less than 1%, far below many other developing regions", "correct": true},
+        {"key": "C", "text": "Exactly 10%"},
+        {"key": "D", "text": "Only relevant for REOCs"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Mortgage penetration is very low in these regions; alternatives or market growth are needed.",
+      "concepts": ["mortgage", "GDP", "Africa", "housing finance"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-023",
+      "question": "Financialization, in the context of housing, refers to:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Only the construction of new homes"},
+        {"key": "B", "text": "The increasing dominance of financial actors, markets, and practices in economies and in housing", "correct": true},
+        {"key": "C", "text": "The end of REITs"},
+        {"key": "D", "text": "Government-only financing"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Financialization means a larger role for financial motives, markets, and institutions (e.g. REITs, REOCs) in housing.",
+      "concepts": ["financialization"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-024",
+      "question": "A key difference between a REIT and an REOC is:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "REITs only own commercial property"},
+        {"key": "B", "text": "REITs typically pass through profits as dividends (shareholders pay tax); REOCs pay corporate tax and reinvest more easily", "correct": true},
+        {"key": "C", "text": "REOCs are never listed"},
+        {"key": "D", "text": "REITs cannot own residential real estate"}
+      ],
+      "correct_answer": "B",
+      "explanation": "REIT = pass-through, dividends to shareholders; REOC = ordinary corporation, corporate tax, reinvestment.",
+      "concepts": ["REIT", "REOC", "tax", "dividends"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-025",
+      "question": "After the Great Financial Crisis, REITs and REOCs became major landlords because:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Governments mandated it"},
+        {"key": "B", "text": "They acquired many real estate portfolios when the mortgage market collapsed", "correct": true},
+        {"key": "C", "text": "They stopped paying dividends"},
+        {"key": "D", "text": "Mortgage rates fell to zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Collapse of the mortgage market led to sales of portfolios; REITs and REOCs were major buyers.",
+      "concepts": ["GFC", "REIT", "REOC", "landlord"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-026",
+      "question": "Which of the following is a factor in REIT pricing or risk analysis?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Only the REIT's country of incorporation"},
+        {"key": "B", "text": "Proximity to major employers, regulation (e.g. rent control), and litigation risk", "correct": true},
+        {"key": "C", "text": "Only dividend yield"},
+        {"key": "D", "text": "Only the number of properties"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Employers affect local demand; regulation affects profits; litigation can cause large losses.",
+      "concepts": ["REIT", "risk", "pricing"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-027",
+      "question": "Fuller's three ways REITs and financialization may benefit the housing market are:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Tax, dividends, and listing"},
+        {"key": "B", "text": "Incentives, transparency, and alignment of interests", "correct": true},
+        {"key": "C", "text": "Mortgages, bonds, and equity"},
+        {"key": "D", "text": "Rent control, regulation, and litigation"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Fuller argues benefits through incentives, transparency, and alignment of interests.",
+      "concepts": ["REIT", "Fuller", "financialization"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-028",
+      "question": "Contractual savings for housing (CSH) and housing microfinance (HMF) are examples of:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Standard mortgage products only"},
+        {"key": "B", "text": "Alternative housing finance mechanisms when mortgages are scarce", "correct": true},
+        {"key": "C", "text": "Types of REOCs"},
+        {"key": "D", "text": "Government bonds only"}
+      ],
+      "correct_answer": "B",
+      "explanation": "CSH and HMF are among the alternatives to traditional mortgages discussed for expanding access.",
+      "concepts": ["CSH", "HMF", "housing finance"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-029",
+      "question": "Fundamental analysis incorporates which of the following?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only past price and volume"},
+        {"key": "B", "text": "Macroeconomic and microeconomic information affecting intrinsic value", "correct": true},
+        {"key": "C", "text": "Only sentiment indicators"},
+        {"key": "D", "text": "Only technical patterns"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Fundamental analysis uses macro and micro factors (economics, demographics, financial statements) that affect fundamental or intrinsic value.",
+      "concepts": ["fundamental analysis", "intrinsic value"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-030",
+      "question": "According to the Roy reading correction, a _____ P/E ratio may make a stock look like a good buy.",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "high"},
+        {"key": "B", "text": "low", "correct": true},
+        {"key": "C", "text": "negative"},
+        {"key": "D", "text": "zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The correction states that a low (not high) P/E may make a stock look like a good buy.",
+      "concepts": ["P/E", "relative valuation", "Roy"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-031",
+      "question": "The correct formula for PEG is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "PEG = P/E ratio × 4 ÷ Annual EPS growth"},
+        {"key": "B", "text": "PEG = P/E ratio ÷ Annual EPS growth", "correct": true},
+        {"key": "C", "text": "PEG = Annual EPS growth ÷ P/E ratio"},
+        {"key": "D", "text": "PEG = Book value per share ÷ P/E ratio"}
+      ],
+      "correct_answer": "B",
+      "explanation": "PEG = P/E ratio ÷ Annual EPS growth (the erroneous '4' in the reading should be omitted).",
+      "concepts": ["PEG", "relative valuation"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-032",
+      "question": "Price-to-book (P/B) ratio is correctly defined as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Earnings per share ÷ Market price"},
+        {"key": "B", "text": "Market price per share ÷ Book value per share", "correct": true},
+        {"key": "C", "text": "Book value ÷ Number of shares"},
+        {"key": "D", "text": "Market price ÷ Earnings per share"}
+      ],
+      "correct_answer": "B",
+      "explanation": "P/B = Market price per share ÷ Book value per share (the reading wrongly labelled this as P/E).",
+      "concepts": ["P/B", "book value per share"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-033",
+      "question": "A bullish breakout in technical analysis occurs when:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Price falls below support"},
+        {"key": "B", "text": "Price rises above resistance", "correct": true},
+        {"key": "C", "text": "Volume drops to zero"},
+        {"key": "D", "text": "The 26-day moving average crosses below the 12-day"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A bullish breakout is when price breaks above resistance, signalling potential further gains (buy signal).",
+      "concepts": ["technical analysis", "resistance", "buy signal"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-034",
+      "question": "Momentum in technical analysis is calculated as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Current price + Price x periods ago"},
+        {"key": "B", "text": "Current price − Price x periods ago", "correct": true},
+        {"key": "C", "text": "Trading volume ÷ Price"},
+        {"key": "D", "text": "Resistance level − Support level"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Momentum = Current price − Price x periods ago (velocity of price change).",
+      "concepts": ["momentum", "technical analysis"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-035",
+      "question": "Under MACD, a sell signal occurs when:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The 12-day moving average rises above the 26-day"},
+        {"key": "B", "text": "The 12-day moving average falls below the 26-day", "correct": true},
+        {"key": "C", "text": "Price crosses above resistance"},
+        {"key": "D", "text": "Momentum equals zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Sell signal: shorter (e.g. 12-day) moving average falls below the longer (e.g. 26-day).",
+      "concepts": ["MACD", "technical analysis", "sell signal"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-036",
+      "question": "A bubble is best described as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "When price equals intrinsic value"},
+        {"key": "B", "text": "When price significantly exceeds fundamental value, driven by speculation", "correct": true},
+        {"key": "C", "text": "When support and resistance levels coincide"},
+        {"key": "D", "text": "When P/E ratio is low"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A bubble exists when asset price far exceeds fundamental value, with demand driven by speculation and herd behavior.",
+      "concepts": ["bubble", "behavioral analysis"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-037",
+      "question": "Which of the following is one of Madaan's psychological biases in financial markets?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Momentum effect"},
+        {"key": "B", "text": "Disposition effect", "correct": true},
+        {"key": "C", "text": "MACD divergence"},
+        {"key": "D", "text": "PEG ratio"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Madaan cites overconfidence, anchoring, disposition effect (sell winners early, hold losers), and herding bias.",
+      "concepts": ["behavioral analysis", "Madaan", "disposition effect"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-038",
+      "question": "Under semi-strong market efficiency:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Technical analysis can consistently beat the market"},
+        {"key": "B", "text": "Prices reflect all public information; technical and fundamental analysis cannot help", "correct": true},
+        {"key": "C", "text": "Only past prices are reflected"},
+        {"key": "D", "text": "Insider information is illegal and irrelevant"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Semi-strong efficiency: prices reflect all public information, so neither technical nor fundamental analysis can help; only non-public information might.",
+      "concepts": ["market efficiency", "semi-strong"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-039",
+      "question": "Sentiment analysis (Arratia) typically uses which of the following?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only balance sheet items"},
+        {"key": "B", "text": "Filters and transformations (e.g. moving averages) on sentiment data to build indicators", "correct": true},
+        {"key": "C", "text": "Only intrinsic value from DCF"},
+        {"key": "D", "text": "Only P/B ratio"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Sentiment analysts apply filters (moving averages, exponential smoothers, etc.) to sentiment data to concoct indicators related to price or returns.",
+      "concepts": ["sentiment analysis", "Arratia"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-040",
+      "question": "Why might we combine fundamental, technical, behavioral, and sentiment analysis?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Because only one of them is correct"},
+        {"key": "B", "text": "To obtain more confident price forecasts or risk calculations; no single method is sufficient", "correct": true},
+        {"key": "C", "text": "Because strong market efficiency makes all of them useless"},
+        {"key": "D", "text": "To replace DCF with technical signals only"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Combining approaches uses different information (value, patterns, psychology, sentiment) for more confident views; fundamental complements technical; sentiment should consider intrinsic value.",
+      "concepts": ["fundamental analysis", "technical analysis", "combining analyses"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-041",
+      "question": "According to 'Landlords Are Not Developers (and Vice Versa)', what complex relationship does the article reveal between housing scarcity and different real estate market participants?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "While scarcity benefits property owners and landlords, it can be detrimental to developers, especially small-scale ones", "correct": true},
+        {"key": "B", "text": "Developers always benefit the most from housing scarcity"},
+        {"key": "C", "text": "Scarcity uniformly benefits all real estate market participants"},
+        {"key": "D", "text": "Housing scarcity has no impact on real estate market dynamics"}
+      ],
+      "correct_answer": "A",
+      "explanation": "The article explains that scarcity benefits owners and landlords but can hurt developers, especially small-scale ones.",
+      "concepts": ["landlords", "developers", "housing scarcity"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-042",
+      "question": "Calculate the home equity for a house worth €300,000 with a mortgage balance of €250,000 and a home equity loan of €30,000.",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "€20,000", "correct": true},
+        {"key": "B", "text": "€0"},
+        {"key": "C", "text": "-€30,000"},
+        {"key": "D", "text": "€50,000"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Home equity = House value − Mortgage − HEL = 300,000 − 250,000 − 30,000 = €20,000.",
+      "concepts": ["home equity", "personal balance sheet"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-043",
+      "question": "What is a potential disadvantage of using sentiment analysis or NLP in finance?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Difficulty in accurately interpreting nuanced or sarcastic language", "correct": true},
+        {"key": "B", "text": "Faster processing than traditional methods"},
+        {"key": "C", "text": "Lower data requirements"},
+        {"key": "D", "text": "Higher cost of fundamental data"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Sentiment and NLP can struggle with nuance, sarcasm, and context in financial text.",
+      "concepts": ["sentiment analysis", "NLP"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-044",
+      "question": "What outcome might result from tech-led urban development and housing investment?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Increased supply and quality of housing for median-income knowledge workers while potentially displacing lower-income residents", "correct": true},
+        {"key": "B", "text": "Uniformly lower rents for all income groups"},
+        {"key": "C", "text": "No impact on existing residents"},
+        {"key": "D", "text": "Elimination of housing scarcity"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Tech-led development often improves supply for knowledge workers but can displace lower-income residents.",
+      "concepts": ["urbanization", "housing development"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-045",
+      "question": "As leverage increases, what happens to equity relative to assets?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Equity increases relative to assets"},
+        {"key": "B", "text": "As leverage increases, equity decreases relative to assets", "correct": true},
+        {"key": "C", "text": "Equity stays constant"},
+        {"key": "D", "text": "Assets decrease"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Higher leverage means more debt relative to equity, so equity falls as a share of assets.",
+      "concepts": ["leverage", "equity multiplier"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-046",
+      "question": "When a stock's price breaks above its resistance level, this is typically interpreted as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "A potential sell signal"},
+        {"key": "B", "text": "A potential buy signal", "correct": true},
+        {"key": "C", "text": "No meaningful signal"},
+        {"key": "D", "text": "A bearish breakout"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Price breaking above resistance is a bullish breakout, often interpreted as a buy signal.",
+      "concepts": ["technical analysis", "resistance", "buy signal"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-047",
+      "question": "What is a potential disadvantage of using short-term bonds for real estate development financing?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Less flexibility in repayment schedules"},
+        {"key": "B", "text": "Increased regulatory scrutiny"},
+        {"key": "C", "text": "The need to repay or refinance the principal soon", "correct": true},
+        {"key": "D", "text": "Higher interest rates"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Short-term bonds require repayment or refinancing of principal soon, which can create refinancing risk.",
+      "concepts": ["developer financing", "debt", "bonds"],
+      "lesson": 2
+    },
+    {
+      "id": "m6-048",
+      "question": "What is the equity multiplier for a company with total assets of €1,000,000 and liabilities of €800,000?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "0.2x"},
+        {"key": "B", "text": "5x", "correct": true},
+        {"key": "C", "text": "1.2x"},
+        {"key": "D", "text": "800x"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Equity = 1,000,000 − 800,000 = 200,000; Equity multiplier = Assets / Equity = 1,000,000 / 200,000 = 5x.",
+      "concepts": ["equity multiplier", "leverage"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-049",
+      "question": "How might an investor combine fundamental and technical analysis for a more comprehensive investment strategy?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Rely solely on fundamental analysis for all investment decisions"},
+        {"key": "B", "text": "Use only technical analysis and ignore company fundamentals"},
+        {"key": "C", "text": "Use fundamental analysis for stock selection and technical analysis for timing entry/exit points", "correct": true},
+        {"key": "D", "text": "Alternate between fundamental and technical analysis on a weekly basis"}
+      ],
+      "correct_answer": "C",
+      "explanation": "A common approach is to use fundamental analysis to select stocks and technical analysis to time entries and exits.",
+      "concepts": ["fundamental analysis", "technical analysis", "combining analyses"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-050",
+      "question": "How might statutory rent controls impact the profitability of residential REITs?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "By requiring more frequent property renovations"},
+        {"key": "B", "text": "By potentially limiting the amount of rent that can be charged", "correct": true},
+        {"key": "C", "text": "By increasing property taxes"},
+        {"key": "D", "text": "By attracting more high-income tenants"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Rent controls cap or limit rents, which can reduce REIT revenue and profitability.",
+      "concepts": ["REIT", "rent control", "regulation"],
+      "lesson": 3
+    },
+    {
+      "id": "m6-051",
+      "question": "According to 'Mortgage-Default Research and the Recent Foreclosure Crisis', which of the following statements about strategic default is most accurate?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "It can coexist with non-strategic defaults in optimizing models", "correct": true},
+        {"key": "B", "text": "It accounts for the majority of defaults during housing crises"},
+        {"key": "C", "text": "It is rare among borrowers with high levels of negative equity"},
+        {"key": "D", "text": "It is easily identifiable using credit bureau data"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Strategic default can be modeled alongside non-strategic defaults in optimizing frameworks; it is not easily identifiable from credit data.",
+      "concepts": ["strategic default", "mortgage default", "foreclosure"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-052",
+      "question": "If a stock's current price is $60, its price 30 days ago was $55, and its price 60 days ago was $50, what is the difference between its 30-day and 60-day momentum?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$10"},
+        {"key": "B", "text": "$0"},
+        {"key": "C", "text": "$5", "correct": true},
+        {"key": "D", "text": "$15"}
+      ],
+      "correct_answer": "C",
+      "explanation": "30-day momentum = 60 − 55 = $5; 60-day momentum = 60 − 50 = $10; difference = 10 − 5 = $5.",
+      "concepts": ["momentum", "technical analysis"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-053",
+      "question": "Which of the following is typically irrelevant when valuing a house as collateral for a mortgage?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The color of the house", "correct": true},
+        {"key": "B", "text": "Location"},
+        {"key": "C", "text": "Market value"},
+        {"key": "D", "text": "Condition of the property"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Color does not affect loan-to-value or collateral value; location, market value, and condition do.",
+      "concepts": ["collateral", "mortgage", "valuation"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-054",
+      "question": "A bank has total assets of €450 million and total liabilities of €350 million. What is its equity?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "€800 million"},
+        {"key": "B", "text": "€100 million", "correct": true},
+        {"key": "C", "text": "€350 million"},
+        {"key": "D", "text": "€450 million"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Equity = Assets − Liabilities = 450 − 350 = €100 million.",
+      "concepts": ["bank balance sheet", "equity"],
+      "lesson": 1
+    },
+    {
+      "id": "m6-055",
+      "question": "According to 'A Review of Fundamental and Technical Stock Analysis Techniques', which of the following best describes the relationship between fundamental analysis and the Efficient Market Hypothesis?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The Efficient Market Hypothesis is a tool used in fundamental analysis to predict future stock prices"},
+        {"key": "B", "text": "Fundamental analysis and the Efficient Market Hypothesis both assume markets are always efficient"},
+        {"key": "C", "text": "Fundamental analysis relies on the Efficient Market Hypothesis to determine intrinsic value"},
+        {"key": "D", "text": "Fundamental analysis assumes the market does not fully reflect a stock's real value while the Efficient Market Hypothesis suggests it does", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Fundamental analysis looks for mispricing; EMH holds that prices already reflect available information.",
+      "concepts": ["fundamental analysis", "Efficient Market Hypothesis"],
+      "lesson": 4
+    },
+    {
+      "id": "m6-056",
+      "question": "How might a microfinance institution benefit from providing Housing Microfinance (HMF)?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Diversification of its loan portfolio", "correct": true},
+        {"key": "B", "text": "Increased government subsidies"},
+        {"key": "C", "text": "Lower interest rates on loans"},
+        {"key": "D", "text": "Elimination of credit risk"}
+      ],
+      "correct_answer": "A",
+      "explanation": "HMF allows the institution to diversify beyond traditional microfinance loans.",
+      "concepts": ["HMF", "housing finance", "microfinance"],
+      "lesson": 3
+    }
+  ]
+}

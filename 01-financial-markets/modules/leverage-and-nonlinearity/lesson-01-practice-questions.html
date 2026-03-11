@@ -1,0 +1,271 @@
+<h1>Lesson 1: Derivatives, with an Emphasis on Options – Practice Questions</h1>
+<h2>Derivatives and Expiration</h2>
+<h3>Question 1</h3>
+<p>State the key difference between derivatives, bonds, and equities/ETFs regarding "end dates." What are the two possible outcomes for a derivative at expiration?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Derivatives</strong> have an <strong>expiration date</strong>; at expiration they are either converted to a security or cash flow, or expire worthless.</li>
+<li><strong>Bonds</strong> (fixed-income) have a <strong>maturity date</strong>; principal is repaid on a specific date.</li>
+<li><strong>Equities or ETFs</strong> have <strong>no end date</strong>; they do not repay principal on a specific date.</li>
+</ul>
+<p><strong>At expiration, a derivative either:</strong><br />
+1. Is <strong>converted</strong> to a security or cash flow equivalent, or<br />
+2. <strong>Expires worthless</strong>.</p>
+<hr />
+<h3>Question 2</h3>
+<p>Name the four main types of derivatives. Which one is deferred to a later course in this module?</p>
+<p><strong>Answer:</strong></p>
+<p>The four main types are: <strong>Futures</strong>, <strong>Forwards</strong>, <strong>Swaps</strong>, and <strong>Options</strong>.</p>
+<p><strong>Swaps</strong> are deferred to a later course. This module introduces futures, forwards, and options.</p>
+<hr />
+<h2>Futures</h2>
+<h3>Question 3</h3>
+<p>A trader buys 2 gold futures contracts. Each contract is for 100 oz. Entry price is $2,400 per oz; at settlement the price is $2,450 per oz. Calculate the trader’s total P&amp;L. Is the trader long or short?</p>
+<p><strong>Answer:</strong></p>
+<p>The trader <strong>bought</strong> futures, so they are <strong>long</strong>.</p>
+<p><strong>Formula (long):</strong> P&amp;L = (Settlement price − Entry price) × Contract size × Number of contracts</p>
+<pre><code>P&amp;L = ($2,450 − $2,400) × 100 × 2
+P&amp;L = $50 × 200
+P&amp;L = $10,000
+</code></pre>
+<p><strong>Answer:</strong> The trader is long; total P&amp;L = <strong>$10,000</strong> profit.</p>
+<hr />
+<h3>Question 4</h3>
+<p>A trader is <strong>short</strong> 3 crude oil futures. Contract size is 1,000 barrels. Entry price is $78 per barrel; exit price is $75 per barrel. Calculate total P&amp;L.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Formula (short):</strong> P&amp;L = (Entry price − Exit price) × Contract size × Number of contracts</p>
+<pre><code>P&amp;L = ($78 − $75) × 1,000 × 3
+P&amp;L = $3 × 3,000
+P&amp;L = $9,000
+</code></pre>
+<p><strong>Answer:</strong> Total P&amp;L = <strong>$9,000</strong> profit (short benefits from price decline).</p>
+<hr />
+<h3>Question 5</h3>
+<p>Trader A buys 3 December gold futures. Contract size: 100 oz. Initial gold futures price: $2,370/oz. Initial margin: $300,000. On Day 1 the closing price is $2,350/oz; on Day 2 the closing price is $2,380/oz. Calculate:<br />
+a) Day 1 P&amp;L and margin balance after Day 1.<br />
+b) Day 2 P&amp;L and margin balance after Day 2.<br />
+c) How much excess margin (if any) can Trader A withdraw after Day 2?</p>
+<p><strong>Answer:</strong></p>
+<p>Total position = 3 × 100 = <strong>300 oz</strong>.</p>
+<p><strong>a) Day 1</strong></p>
+<pre><code>Day 1 P&amp;L = 300 × ($2,370 − $2,350) = 300 × $20 = $6,000 loss
+Margin balance after Day 1 = $300,000 − $6,000 = $294,000
+</code></pre>
+<p><strong>b) Day 2</strong> (use previous close $2,350 as reference)</p>
+<pre><code>Day 2 P&amp;L = 300 × ($2,380 − $2,350) = 300 × $30 = $9,000 gain
+Margin balance after Day 2 = $294,000 + $9,000 = $303,000
+</code></pre>
+<p><strong>c) Excess margin</strong></p>
+<pre><code>Excess = $303,000 − $300,000 = $3,000
+</code></pre>
+<p>Trader A may withdraw <strong>$3,000</strong>.</p>
+<p><strong>Answer:</strong><br />
+a) Day 1: P&amp;L = −$6,000, margin balance = $294,000<br />
+b) Day 2: P&amp;L = +$9,000, margin balance = $303,000<br />
+c) Withdrawable excess = <strong>$3,000</strong></p>
+<hr />
+<h2>Forwards and Currency Hedging</h2>
+<h3>Question 6</h3>
+<p>Company PQM (U.S.) will receive 40 million EUR in 4 months. Current spot: 1 EUR = 1.08 USD. PQM enters a forward to <strong>sell</strong> 40 million EUR at 1.077 USD per 1 EUR. Calculate:<br />
+a) Unhedged USD value at current spot.<br />
+b) Hedged (locked-in) USD value using the forward.<br />
+c) If at settlement the spot is 1.00 USD per EUR, what is the unhedged value? Which is better for PQM, hedged or unhedged?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Unhedged at current spot</strong></p>
+<pre><code>40,000,000 EUR × 1.08 USD/EUR = 43,200,000 USD
+</code></pre>
+<p><strong>b) Hedged (locked-in)</strong></p>
+<pre><code>40,000,000 EUR × 1.077 USD/EUR = 43,080,000 USD
+</code></pre>
+<p><strong>c) If spot at settlement = 1.00 USD/EUR</strong></p>
+<pre><code>Unhedged value = 40,000,000 × 1.00 = 40,000,000 USD
+Hedged value   = 43,080,000 USD (unchanged)
+</code></pre>
+<p><strong>Hedged is better</strong> for PQM: they receive 43,080,000 USD instead of 40,000,000 USD. The forward protected against EUR depreciation.</p>
+<p><strong>Answer:</strong><br />
+a) Unhedged at current spot: <strong>43,200,000 USD</strong><br />
+b) Hedged: <strong>43,080,000 USD</strong><br />
+c) At 1.00 USD/EUR, unhedged = 40,000,000 USD; <strong>hedged is better</strong> (43,080,000 USD).</p>
+<hr />
+<h2>Option Payoffs (European Call and Put)</h2>
+<h3>Question 7</h3>
+<p>A European call option has strike K = 100. At expiration, the stock price S_T is 112. Calculate the call payoff. Is the option in the money, at the money, or out of the money?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Call payoff = max{S_T − K, 0} = max{112 − 100, 0} = 12</strong></p>
+<p>S_T (112) &gt; K (100), so the call is <strong>in the money (ITM)</strong>.</p>
+<p><strong>Answer:</strong> Payoff = <strong>$12</strong>; option is <strong>in the money</strong>.</p>
+<hr />
+<h3>Question 8</h3>
+<p>A European put option has strike K = 100. At expiration, S_T = 87. Calculate the put payoff and state whether it is ITM, ATM, or OTM.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Put payoff = max{K − S_T, 0} = max{100 − 87, 0} = 13</strong></p>
+<p>K (100) &gt; S_T (87), so the put is <strong>in the money (ITM)</strong>.</p>
+<p><strong>Answer:</strong> Payoff = <strong>$13</strong>; option is <strong>in the money</strong>.</p>
+<hr />
+<h3>Question 9</h3>
+<p>You hold two European calls on the same stock with the same expiration. One has K = 110, the other K = 120. At expiration S_T = 118. Calculate the payoff for each option. Which expires worthless?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Call K = 110:</strong> payoff = max{118 − 110, 0} = <strong>8</strong> (ITM)<br />
+<strong>Call K = 120:</strong> payoff = max{118 − 120, 0} = <strong>0</strong> (OTM; 118 &lt; 120)</p>
+<p><strong>Answer:</strong> K = 110 payoff = <strong>$8</strong>; K = 120 payoff = <strong>$0</strong> (expires worthless).</p>
+<hr />
+<h2>Option P&amp;L (Premium Included)</h2>
+<h3>Question 10</h3>
+<p>A long European call has K = 100, premium = 6, and at expiration S_T = 108. Calculate:<br />
+a) Payoff<br />
+b) P&amp;L<br />
+c) Break-even stock price at expiration (for the long call buyer)</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Payoff</strong></p>
+<pre><code>Payoff = max{S_T − K, 0} = max{108 − 100, 0} = 8
+</code></pre>
+<p><strong>b) P&amp;L</strong></p>
+<pre><code>Long call P&amp;L = Payoff − premium = 8 − 6 = 2
+</code></pre>
+<p><strong>c) Break-even</strong></p>
+<pre><code>Break-even: S_T = K + premium = 100 + 6 = 106
+</code></pre>
+<p>At S_T = 106, payoff = 6, so P&amp;L = 0.</p>
+<p><strong>Answer:</strong> a) Payoff = <strong>$8</strong>; b) P&amp;L = <strong>$2</strong> profit; c) Break-even S_T = <strong>$106</strong>.</p>
+<hr />
+<h3>Question 11</h3>
+<p>A long European put has K = 100, premium = 5. At expiration S_T = 92. Calculate payoff and P&amp;L. What is the break-even stock price for the long put buyer?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Payoff = max{K − S_T, 0} = max{100 − 92, 0} = 8</strong></p>
+<p><strong>P&amp;L = Payoff − premium = 8 − 5 = 3</strong></p>
+<p><strong>Break-even:</strong> S_T = K − premium = 100 − 5 = <strong>95</strong>. At S_T = 95, payoff = 5, P&amp;L = 0.</p>
+<p><strong>Answer:</strong> Payoff = <strong>$8</strong>, P&amp;L = <strong>$3</strong> profit; break-even S_T = <strong>$95</strong>.</p>
+<hr />
+<h3>Question 12</h3>
+<p>A <strong>short</strong> call has K = 100, premium received = 5. At expiration S_T = 107. Calculate the short call’s payoff and P&amp;L.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Short call payoff = −max{S_T − K, 0} = −max{7, 0} = −7</strong></p>
+<p><strong>Short call P&amp;L = −Payoff + premium = −7 + 5 = −2</strong></p>
+<p><strong>Answer:</strong> Payoff = <strong>−$7</strong>; P&amp;L = <strong>−$2</strong> (loss of $2).</p>
+<hr />
+<h2>Intrinsic Value and Moneyness</h2>
+<h3>Question 13</h3>
+<p>For each case, classify the option as ITM, ATM, or OTM and compute intrinsic value (assume the option could be exercised immediately).<br />
+a) Call: S = 105, K = 100<br />
+b) Put: S = 94, K = 100<br />
+c) Call: S = 99, K = 100</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Call, S = 105, K = 100</strong><br />
+S &gt; K → <strong>ITM</strong>. Intrinsic value = max{S − K, 0} = 105 − 100 = <strong>5</strong>.</p>
+<p><strong>b) Put, S = 94, K = 100</strong><br />
+K &gt; S → <strong>ITM</strong>. Intrinsic value = max{K − S, 0} = 100 − 94 = <strong>6</strong>.</p>
+<p><strong>c) Call, S = 99, K = 100</strong><br />
+S &lt; K → <strong>OTM</strong>. Intrinsic value = max{S − K, 0} = <strong>0</strong>.</p>
+<p><strong>Answer:</strong><br />
+a) ITM, intrinsic = <strong>5</strong><br />
+b) ITM, intrinsic = <strong>6</strong><br />
+c) OTM, intrinsic = <strong>0</strong></p>
+<hr />
+<h2>Premium Decomposition</h2>
+<h3>Question 14</h3>
+<p>A call option has premium = 7 and intrinsic value = 3. What is the time value? If the option is deep out of the money, what can you say about intrinsic value and time value?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Premium = Intrinsic Value + Time Value</strong><br />
+7 = 3 + Time Value → <strong>Time Value = 4</strong></p>
+<p>For a <strong>deep OTM</strong> option, intrinsic value is <strong>0</strong> (S ≤ K for a call). So <strong>all</strong> of the premium is <strong>time value</strong>. The option’s value comes entirely from the possibility that S may exceed K before expiration.</p>
+<p><strong>Answer:</strong> Time value = <strong>4</strong>. For deep OTM: intrinsic = 0, all premium is time value.</p>
+<hr />
+<h2>Shares vs Options + Savings</h2>
+<h3>Question 15</h3>
+<p>An investor wants exposure to 100 shares of FGH, currently $100 per share, for 1 year. A 1-year call on FGH (100 shares) costs $11 per share.<br />
+a) What is the cost of buying 100 shares outright?<br />
+b) What is the cost of buying one call (100 shares)?<br />
+c) If the investor buys the call and deposits the rest in a savings account at 4% per year, how much interest is earned in one year?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Shares outright</strong></p>
+<pre><code>100 × $100 = $10,000
+</code></pre>
+<p><strong>b) One call</strong></p>
+<pre><code>100 × $11 = $1,100
+</code></pre>
+<p><strong>c) Remainder and interest</strong></p>
+<pre><code>Remainder = $10,000 − $1,100 = $8,900
+Interest = $8,900 × 4% = $356
+</code></pre>
+<p><strong>Answer:</strong> a) <strong>$10,000</strong>; b) <strong>$1,100</strong>; c) Interest = <strong>$356</strong>.</p>
+<hr />
+<h2>Exercise and Cash Settlement</h2>
+<h3>Question 16</h3>
+<p>You own a European call to buy 100 shares of MNQ at $60 per share. The option expires today; MNQ is trading at $68. You exercise and immediately sell the 100 shares at $68. Ignoring commissions:<br />
+a) What is your cost to acquire the 100 shares (via exercise)?<br />
+b) What are your proceeds from selling at $68?<br />
+c) What is your profit from the exercise-and-sell?<br />
+d) If you had paid a premium of $800 for the call, what is your net P&amp;L (including premium)?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Cost to acquire (exercise)</strong><br />
+100 × $60 = <strong>$6,000</strong></p>
+<p><strong>b) Proceeds from sale</strong><br />
+100 × $68 = <strong>$6,800</strong></p>
+<p><strong>c) Profit from exercise-and-sell</strong><br />
+$6,800 − $6,000 = <strong>$800</strong></p>
+<p><strong>d) Net P&amp;L including premium</strong><br />
+$800 − $800 = <strong>$0</strong> (break-even on the round trip including premium).</p>
+<p><strong>Answer:</strong> a) $6,000; b) $6,800; c) $800; d) Net P&amp;L = <strong>$0</strong>.</p>
+<hr />
+<h3>Question 17</h3>
+<p>A cash-settled call pays $8 per share at expiration. The contract covers 100 shares. Fees are $15. What is the net cash the holder receives?</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Gross cash = $8 × 100 = $800
+Net cash   = $800 − $15 = $785
+</code></pre>
+<p><strong>Answer:</strong> Net cash received = <strong>$785</strong>.</p>
+<hr />
+<h2>Option Dependencies (Conceptual)</h2>
+<h3>Question 18</h3>
+<p>For each change, state whether a European <strong>call</strong> option’s value typically <strong>increases</strong> or <strong>decreases</strong> (all else equal):<br />
+a) Stock price S increases<br />
+b) Strike K increases<br />
+c) Time to expiration increases<br />
+d) Risk-free rate r increases<br />
+e) Dividend yield q increases<br />
+f) Volatility of the underlying increases  </p>
+<p><strong>Answer:</strong></p>
+<p>a) <strong>Increases</strong> (call payoff rises with S_T)<br />
+b) <strong>Decreases</strong> (higher K makes ITM harder)<br />
+c) <strong>Increases</strong> (more time → more optionality)<br />
+d) <strong>Increases</strong> (calls benefit from higher r)<br />
+e) <strong>Decreases</strong> (dividends reduce call value)<br />
+f) <strong>Increases</strong> (higher volatility increases option value; volatility is “agnostic” to direction)</p>
+<p><strong>Answer:</strong> a) Increases; b) Decreases; c) Increases; d) Increases; e) Decreases; f) Increases.</p>
+<hr />
+<h2>Comprehensive</h2>
+<h3>Question 19</h3>
+<p>A long put has K = 50, premium = 4. At expiration S_T = 42. Calculate payoff, P&amp;L, and break-even S_T. What is the maximum loss for the long put buyer, and when does it occur?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Payoff = max{K − S_T, 0} = max{50 − 42, 0} = 8</strong></p>
+<p><strong>P&amp;L = 8 − 4 = 4</strong> (profit)</p>
+<p><strong>Break-even:</strong> S_T = K − premium = 50 − 4 = <strong>46</strong></p>
+<p><strong>Maximum loss</strong> for the long put buyer is the <strong>premium</strong>, <strong>4</strong>. It occurs when the put expires <strong>OTM</strong> (S_T ≥ K), so payoff = 0 and P&amp;L = −premium.</p>
+<p><strong>Answer:</strong> Payoff = <strong>$8</strong>, P&amp;L = <strong>$4</strong> profit, break-even S_T = <strong>$46</strong>. Max loss = <strong>$4</strong> (premium), when S_T ≥ 50.</p>
+<hr />
+<h3>Question 20</h3>
+<p>Futures and forwards both commit the parties to trade at a set price. List two key differences between them (trading venue and credit risk).</p>
+<p><strong>Answer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Futures</th>
+<th>Forwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trading</strong></td>
+<td>Exchange-traded</td>
+<td>OTC (over-the-counter)</td>
+</tr>
+<tr>
+<td><strong>Credit risk</strong></td>
+<td>Mitigated by margin/clearing</td>
+<td>Counterparty risk</td>
+</tr>
+</tbody>
+</table>
+<p>Futures are standardized and cleared; the exchange requires margin and marks to market. Forwards are custom contracts between two parties with no exchange margin, so each party bears the other’s default risk.</p>
+<p><strong>Answer:</strong> (1) Futures trade on an exchange; forwards trade OTC. (2) Futures have reduced credit risk due to margin and clearing; forwards have counterparty risk.</p>

@@ -1,0 +1,399 @@
+<p>Previous modules covered <strong>spot instruments</strong> such as bonds, stocks, and ETFs. This lesson shifts focus to <strong>derivatives</strong>, with an emphasis on <strong>options</strong>. A derivative is a security whose value depends on the value of another security (or another measurable quantity). Options offer the holder a <strong>right, but not an obligation</strong>, to trade at a fixed price by a set time. We will cover the basics of derivative types, then futures, forwards, and option payoffs and P&amp;L.</p>
+<p><strong>Reference:</strong> Read Chapter 12 of Saylor for additional depth on futures.</p>
+<hr />
+<h2>1. Derivatives as a Whole</h2>
+<h3>1.1 Definition</h3>
+<ul>
+<li><strong>Spot securities</strong> are bought or sold for immediate (or near-immediate) delivery.</li>
+<li>A <strong>derivative</strong> is a security whose value <strong>depends on</strong> the value of another security; its value is <strong>derived from</strong> the prices of another security or quantity.</li>
+</ul>
+<p>Pricing derivatives involves the mathematics of stochastic processes and the art of hedging and replication. The value is known precisely at <strong>creation</strong> or at <strong>expiration</strong>.</p>
+<h3>1.2 Expiration Date</h3>
+<ul>
+<li><strong>All derivatives have an expiration date.</strong> This is a key difference from:</li>
+<li><strong>Fixed-income:</strong> bonds have a <strong>maturity date</strong> (principal repaid on a specific date).</li>
+<li><strong>Equities or ETFs:</strong> they have <strong>no end date</strong> and do not repay principal on a specific date.</li>
+</ul>
+<p><strong>At expiration</strong>, a derivative either:<br />
+1. Is <strong>converted</strong> to a security or cash flow equivalent, or<br />
+2. <strong>Expires worthless</strong>.</p>
+<h3>1.3 Types of Derivatives</h3>
+<p>The four main types are:<br />
+- <strong>Futures</strong><br />
+- <strong>Forwards</strong><br />
+- <strong>Swaps</strong><br />
+- <strong>Options</strong></p>
+<p><strong>Module scope:</strong> This module introduces <strong>futures</strong>, <strong>forwards</strong>, and <strong>options</strong>. Swaps are covered in a later course.</p>
+<hr />
+<h2>2. Futures &amp; Forwards</h2>
+<h3>2.1 Stock Settlement</h3>
+<p>When you buy stock, <strong>settlement</strong> occurs a few business days after the trade date.</p>
+<ul>
+<li>In the <strong>U.S.</strong>, as of <strong>May 28, 2024</strong>, settlement for stock purchases is <strong>T+1</strong> (trade date plus one business day), previously T+2.</li>
+<li>Settlement date matters for when cash and shares actually change hands.</li>
+</ul>
+<h3>2.2 Futures Contract – Definition</h3>
+<p>A <strong>futures contract</strong> is an agreement between two parties to <strong>buy or sell an asset</strong> at a <strong>specific time in the future</strong> for a <strong>predetermined price</strong>.</p>
+<ul>
+<li>Futures trade on <strong>exchanges</strong>.</li>
+<li><strong>CME Group</strong> (merger of Chicago Board of Trade (CBOT) and Chicago Mercantile Exchange (CME)) is one of the largest.</li>
+<li>Others include <strong>Eurex</strong>, <strong>InterContinental Exchange (ICE)</strong>, and <strong>Tokyo Financial Exchange (TFX)</strong>.</li>
+</ul>
+<h3>2.3 Futures – Standardized Elements</h3>
+<p>The exchange standardizes the contract. Key elements include:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Characteristic of the asset</strong></td>
+<td>For commodities: grade/specification; for financials, less ambiguous.</td>
+</tr>
+<tr>
+<td><strong>Contract size</strong></td>
+<td>Exact quantity to be delivered. Too large excludes small investors; too small increases transaction costs.</td>
+</tr>
+<tr>
+<td><strong>Delivery arrangements</strong></td>
+<td>Where delivery occurs (important for perishables and transport cost).</td>
+</tr>
+<tr>
+<td><strong>Delivery months</strong></td>
+<td>When delivery can occur.</td>
+</tr>
+<tr>
+<td><strong>Price quotes</strong></td>
+<td>How prices are quoted; daily price limits may apply.</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Futures as a Derivative</h3>
+<p>A futures contract is a <strong>derivative</strong> because its value is based on an <strong>underlying asset</strong>.</p>
+<h3>2.5 Settlement: Stock vs Futures</h3>
+<ul>
+<li><strong>Stock:</strong> In the U.S., position settles on <strong>T+1</strong> (one business day after trade).</li>
+<li><strong>Futures:</strong> Settlement/delivery can be <strong>far in the future</strong> (e.g., 3 months, 6 months, or longer).</li>
+</ul>
+<h3>2.6 Obligatory Nature</h3>
+<p>A futures contract <strong>obligates</strong> both parties:<br />
+- The <strong>buyer</strong> must purchase the underlying at the agreed terms.<br />
+- The <strong>seller</strong> must sell the underlying at the agreed terms.</p>
+<p>It is a <strong>legally binding</strong> commitment; both must perform even if market prices move against one side.</p>
+<p><strong>Example – Aluminum:</strong> A buyer agrees to purchase 1,000 kg of aluminum at 3,200 euros for delivery in three months. Whether the spot price later falls to 2,500 or rises to 4,000 euros, both parties must honor 3,200 euros. Only a <strong>small amount of money</strong> (initial margin, fees, variation margin) is committed upfront, illustrating <strong>leverage</strong>.</p>
+<hr />
+<h2>3. Forwards vs Futures</h2>
+<h3>3.1 Forwards</h3>
+<ul>
+<li><strong>Forward contracts</strong> are <strong>similar to futures</strong> but <strong>not exchange-traded</strong>.</li>
+<li>They trade <strong>over-the-counter (OTC)</strong>.</li>
+<li>They have <strong>custom dates and notional amounts</strong> and are <strong>legal agreements between two counterparties</strong>.</li>
+</ul>
+<h3>3.2 Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Futures</th>
+<th>Forwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trading</td>
+<td>Exchange-traded</td>
+<td>OTC</td>
+</tr>
+<tr>
+<td>Counterparty</td>
+<td>Exchange (clearing)</td>
+<td>Direct counterparty</td>
+</tr>
+<tr>
+<td>Credit risk</td>
+<td>Mitigated by margin and clearing</td>
+<td><strong>Counterparty risk</strong> (no exchange margin)</td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>Standardized</td>
+<td>Custom</td>
+</tr>
+</tbody>
+</table>
+<p>The exchange requires <strong>margin</strong> and monitors positions, which helps <strong>eliminate</strong> (or greatly reduce) credit risk for futures. Forwards <strong>carry counterparty risk</strong> because there are no exchange-mandated margin calls.</p>
+<h3>3.3 Example: Currency Hedging with a Forward</h3>
+<p><strong>Scenario:</strong> Company <strong>PQM</strong>, a U.S. firm, expects to receive <strong>40 million EUR</strong> in 4 months from European sales.</p>
+<ul>
+<li><strong>Current rate:</strong> 1 EUR = 1.08 USD.</li>
+<li><strong>Unhedged:</strong> 40,000,000 EUR × 1.08 = <strong>43,200,000 USD</strong>.</li>
+<li><strong>Risk:</strong> If EUR depreciates (e.g., to 1 USD per EUR), PQM would receive only <strong>40,000,000 USD</strong>.</li>
+<li><strong>Hedging:</strong> PQM enters a <strong>forward</strong> to <strong>sell</strong> 40,000,000 EUR at <strong>1.077 USD per 1 EUR</strong>, locking in the converted amount.</li>
+</ul>
+<p><strong>Trade-off:</strong> Hedging protects against downside but caps upside; if EUR appreciates (e.g., to 1.10 USD/EUR), PQM does not benefit from that move. PQM prioritizes mitigating depreciation risk.</p>
+<hr />
+<h2>4. Options – Definitions</h2>
+<h3>4.1 Option</h3>
+<p>An <strong>option</strong> is a derivative that gives the holder the <strong>right, but not the obligation</strong>, to trade a security in the future at a <strong>specific price</strong> within a <strong>limited timeframe</strong>.</p>
+<h3>4.2 Call and Put</h3>
+<ul>
+<li><strong>Call option:</strong> Right to <strong>purchase</strong> (or “call in”) the underlying at a <strong>fixed price</strong>.</li>
+<li><strong>Put option:</strong> Right to <strong>sell</strong> (or “put”) the underlying at a <strong>fixed price</strong>.</li>
+</ul>
+<h3>4.3 Strike Price</h3>
+<p>The fixed price at which the underlying can be bought (call) or sold (put) is the <strong>strike price</strong>, <strong>strike level</strong>, or <strong>strike</strong>, usually denoted <strong>K</strong>.</p>
+<h3>4.4 Trading and Payoff Types</h3>
+<ul>
+<li>Options are mainly traded on <strong>options exchanges</strong>.</li>
+<li><strong>Vanilla option:</strong> Standard payoff structure (e.g., plain European call/put).</li>
+<li><strong>Exotic option:</strong> Payoff structure that differs from standard vanilla.</li>
+</ul>
+<hr />
+<h2>5. Premium and Payoff</h2>
+<h3>5.1 Premium</h3>
+<p>The <strong>premium</strong> is the <strong>price paid to buy</strong> the option (call or put). Once the premium is paid, the buyer <strong>owns</strong> the option.</p>
+<ul>
+<li>The buyer <strong>never loses more than the premium</strong>.</li>
+<li>Options <strong>cannot</strong> be bought on margin; the full premium is paid upfront.</li>
+<li>Options offer <strong>significant leverage</strong> (to be explored further in the module).</li>
+</ul>
+<p>Prices for calls and puts with the same expiration, strike, and underlying are <strong>generally not the same</strong>.</p>
+<h3>5.2 European-Style Options</h3>
+<p>We focus on <strong>European-style</strong> options, which can <strong>only be exercised at expiration</strong>.</p>
+<h3>5.3 European Call Payoff</h3>
+<p>At expiration (time <strong>T</strong>), the <strong>payoff</strong> of a European call is:</p>
+<p><strong>Call payoff = max{S_T − K, 0}</strong></p>
+<p>Where:<br />
+- <strong>T</strong> = time at expiration<br />
+- <strong>S_T</strong> = price of the underlying at time T (final stock price)<br />
+- <strong>K</strong> = strike price  </p>
+<p>So the call pays <strong>S_T − K</strong> if <strong>S_T &gt; K</strong>, and <strong>0</strong> otherwise.</p>
+<h3>5.4 European Put Payoff</h3>
+<p><strong>Put payoff = max{K − S_T, 0}</strong></p>
+<p>So the put pays <strong>K − S_T</strong> if <strong>K &gt; S_T</strong>, and <strong>0</strong> otherwise.</p>
+<hr />
+<h2>6. Option Writer’s Perspective and Zero-Sum Game</h2>
+<h3>6.1 Long vs Short</h3>
+<ul>
+<li><strong>Long</strong> = buyer (holder).  </li>
+<li><strong>Short</strong> = writer (seller).</li>
+</ul>
+<p>The <strong>writer</strong> is “short” the option.</p>
+<h3>6.2 Payoff Formulae (Calls)</h3>
+<ul>
+<li><strong>Long call payoff:</strong> max{S_T − K, 0}  </li>
+<li><strong>Short call payoff:</strong> −max{S_T − K, 0}</li>
+</ul>
+<p>The sum of long and short payoffs is <strong>zero</strong>.</p>
+<h3>6.3 Payoff Formulae (Puts)</h3>
+<ul>
+<li><strong>Long put payoff:</strong> max{K − S_T, 0}  </li>
+<li><strong>Short put payoff:</strong> −max{K − S_T, 0}</li>
+</ul>
+<p>Again, long + short = <strong>0</strong>.</p>
+<h3>6.4 Zero-Sum Game</h3>
+<p>Options are a <strong>zero-sum game</strong>: one counterparty’s gain is the other’s loss. The contract is between two parties; no company or third party is directly involved in the P&amp;L of the option itself.</p>
+<h3>6.5 P&amp;L Formulae (Including Premium)</h3>
+<ul>
+<li><strong>Long call P&amp;L:</strong> max{S_T − K, 0} − premium  </li>
+<li>
+<p><strong>Short call P&amp;L:</strong> −max{S_T − K, 0} + premium  </p>
+</li>
+<li>
+<p><strong>Long put P&amp;L:</strong> max{K − S_T, 0} − premium  </p>
+</li>
+<li><strong>Short put P&amp;L:</strong> −max{K − S_T, 0} + premium  </li>
+</ul>
+<p>The <strong>payoff</strong> is determined only at <strong>expiration</strong>. The <strong>max{ }</strong> function ensures payoffs are <strong>non-negative</strong> for the holder, but <strong>P&amp;L can be negative</strong> because of the premium paid or received.</p>
+<p><strong>Break-even (long call):</strong> S_T = K + premium.<br />
+<strong>Break-even (long put):</strong> S_T = K − premium.</p>
+<hr />
+<h2>7. Intrinsic Value and Premium Decomposition</h2>
+<h3>7.1 Intrinsic Value</h3>
+<p><strong>Intrinsic value</strong> is the option’s <strong>payoff if it could be exercised immediately</strong> (i.e., max{S − K, 0} for a call and max{K − S, 0} for a put with current price S).</p>
+<h3>7.2 Moneyness</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Call</th>
+<th>Put</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In the money (ITM)</strong></td>
+<td>S &gt; K</td>
+<td>K &gt; S</td>
+</tr>
+<tr>
+<td><strong>At the money (ATM)</strong></td>
+<td>S = K</td>
+<td>S = K</td>
+</tr>
+<tr>
+<td><strong>Out of the money (OTM)</strong></td>
+<td>S &lt; K</td>
+<td>S &gt; K</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>ITM:</strong> Positive intrinsic value.  </li>
+<li><strong>ATM:</strong> Strike equals stock price; intrinsic value 0.  </li>
+<li><strong>OTM:</strong> On the “flat” part of the payoff diagram; intrinsic value 0.</li>
+</ul>
+<h3>7.3 Premium vs Payoff</h3>
+<ul>
+<li><strong>Premium:</strong> Price paid for the option <strong>before</strong> expiration.  </li>
+<li>
+<p><strong>Payoff:</strong> Value <strong>at expiration only</strong>.</p>
+</li>
+<li>
+<p><strong>Call writer:</strong> Premium is income; if the option expires ITM, they make less than the premium (or incur a loss). They can face large losses if the stock rises a lot.  </p>
+</li>
+<li><strong>Call buyer:</strong> Premium is a fixed cost; if the option expires OTM, they lose the entire premium.</li>
+</ul>
+<h3>7.4 Premium Formula</h3>
+<p><strong>Premium = Intrinsic Value + Time Value</strong></p>
+<ul>
+<li>Premium should always be <strong>positive</strong>.  </li>
+<li>A zero or negative premium would imply arbitrage (“free lottery ticket”).  </li>
+<li>For a <strong>deep OTM</strong> option, intrinsic value is 0 and <strong>all</strong> of the premium is <strong>time value</strong>.</li>
+</ul>
+<hr />
+<h2>8. Option Dependencies</h2>
+<p>An option’s value depends on several inputs. Below we list them and their directional impact (calls vs puts).</p>
+<h3>8.1 Underlying Price (S or S_T)</h3>
+<ul>
+<li><strong>Call:</strong> As S_T increases, call value and payoff <strong>increase</strong> (payoff = S_T − K when S_T &gt; K).  </li>
+<li><strong>Put:</strong> As S_T increases, put value and payoff <strong>decrease</strong> (payoff = K − S_T when K &gt; S_T).</li>
+</ul>
+<h3>8.2 Strike Price (K)</h3>
+<ul>
+<li><strong>Call:</strong> Higher K → <strong>lower</strong> call value (harder to finish in the money).  </li>
+<li>
+<p><strong>Put:</strong> Lower K → <strong>lower</strong> put value.</p>
+</li>
+<li>
+<p><strong>Call payoff</strong> max{S_T − K, 0} is <strong>maximized</strong> for the <strong>lowest</strong> K.  </p>
+</li>
+<li><strong>Put payoff</strong> max{K − S_T, 0} is <strong>maximized</strong> for the <strong>highest</strong> K.</li>
+</ul>
+<p><strong>Example:</strong> You buy two calls: K = 110 and K = 120. If S_T = 118:<br />
+- Call K = 110: payoff = 118 − 110 = <strong>$8</strong> (ITM).<br />
+- Call K = 120: 118 &lt; 120 → <strong>expires worthless</strong> (OTM).<br />
+So a higher strike call is <strong>cheaper</strong> because it is harder to produce a payoff.</p>
+<h3>8.3 Expiration Time (T)</h3>
+<ul>
+<li>Payoff is determined <strong>only at expiration</strong> by S_T.  </li>
+<li><strong>More time to expiration</strong> → <strong>more valuable</strong> option (more “optionality”).  </li>
+<li><strong>Time decay:</strong> As expiration approaches, <strong>all else equal</strong>, the option tends to lose time value and is worth less.  </li>
+<li>Without an expiration, options would be very hard to price (unlimited uncertainty).  </li>
+<li>If the option expires <strong>ITM</strong>, the holder exercises; if <strong>OTM</strong>, payoff is 0 and the option expires worthless.</li>
+</ul>
+<h3>8.4 Risk-Free Rate (r) and Dividend Yield (q)</h3>
+<ul>
+<li><strong>r</strong> = interest rate over the option’s life.  </li>
+<li><strong>q</strong> = dividend yield of the underlying.</li>
+</ul>
+<p><strong>Directional effects (stated here; full derivation in later courses):</strong></p>
+<ul>
+<li><strong>Calls:</strong> Value <strong>increases</strong> if r <strong>increases</strong> or q <strong>decreases</strong>.  </li>
+<li><strong>Puts:</strong> Value <strong>decreases</strong> if r <strong>increases</strong> or q <strong>decreases</strong>.</li>
+</ul>
+<p>These effects can seem counterintuitive (e.g., why a higher risk-free rate raises call value).</p>
+<h3>8.5 Volatility</h3>
+<ul>
+<li><strong>Volatility</strong> is one of the <strong>most important</strong> inputs to an option’s price.  </li>
+<li>The option’s value depends on more than just S, K, T, r, and q; <strong>volatility</strong> (of the underlying) is crucial.  </li>
+<li><strong>Higher volatility</strong> → <strong>higher</strong> option value (more chance of extreme outcomes; volatility is “agnostic” to direction).  </li>
+<li>Why this is so will be explored in the next lesson.</li>
+</ul>
+<hr />
+<h2>9. Example: Shares vs Call Option Strategy</h2>
+<p><strong>Scenario:</strong> You want exposure to 100 shares of <strong>FGH</strong>, trading at <strong>$100</strong> per share, for 1 year. A 1-year American-style call on FGH costs <strong>$11 per share</strong> (contract = 100 shares).</p>
+<p><strong>Method 1 – Direct purchase:</strong><br />
+Buy 100 shares → Cost = 100 × $100 = <strong>$10,000</strong>.</p>
+<p><strong>Method 2 – Call strategy:</strong><br />
+- Buy 1 call (100 shares) → Cost = 100 × $11 = <strong>$1,100</strong>.<br />
+- Deposit remainder: $10,000 − $1,100 = <strong>$8,900</strong> in a savings account.<br />
+- If savings rate is <strong>4%</strong>, interest = $8,900 × 4% = <strong>$356</strong> per year.</p>
+<p>This illustrates <strong>leverage</strong>: smaller upfront commitment for exposure to 100 shares, with the rest earning interest. (Outcome at expiration depends on S_T and whether the call is exercised.)</p>
+<hr />
+<h2>10. How Options Are Exercised</h2>
+<h3>10.1 European Call Example</h3>
+<p>You own a <strong>European call</strong> to buy <strong>100 shares of MNQ</strong> at <strong>$60</strong> per share. The stock trades at <strong>$68</strong> and the option <strong>expires today</strong> → it is <strong>in the money</strong>.</p>
+<h3>10.2 Process</h3>
+<ul>
+<li><strong>Options Clearing Corporation (OCC)</strong> oversees exercise and assignment.  </li>
+<li>You <strong>instruct your broker</strong> to exercise. (Brokers often require approval and offer platforms with usability and support.)  </li>
+<li>The broker submits the exercise to the OCC.  </li>
+<li>The OCC <strong>assigns</strong> a firm that is short the MNQ June 60 call (e.g., randomly or “first in, first out”).  </li>
+<li>That firm must <strong>deliver 100 shares of MNQ at $60</strong> to you.  </li>
+<li>You may: <strong>keep</strong> the shares (pay cash or margin), <strong>sell</strong> them in the market (e.g., at $68 for profit), or, with a margin account, sell immediately. Holding shares exposes you to market risk; if price falls below $60, selling later could realize a loss.</li>
+</ul>
+<h3>10.3 Physical vs Cash Settlement</h3>
+<ul>
+<li><strong>Physical settlement:</strong> The <strong>underlying asset</strong> (e.g., 100 shares) is delivered. Most common for single-name options.  </li>
+<li><strong>Cash settlement:</strong> <strong>Cash</strong> is exchanged instead of the asset.  </li>
+<li>Example: $8 per share → $800 per 100-share contract (minus fees).  </li>
+<li>Used for <strong>indices</strong> (index not deliverable) or to avoid delivery/storage (e.g., some commodities).</li>
+</ul>
+<hr />
+<h2>11. Futures Margin and Daily Settlement</h2>
+<h3>11.1 Role of Margin</h3>
+<p>Margin is used to <strong>mitigate credit risk</strong> so that counterparties can meet their obligations at delivery.</p>
+<h3>11.2 Initial Margin</h3>
+<p>To open a futures position, the broker requires an <strong>initial margin</strong> deposit in a margin account.</p>
+<h3>11.3 Daily Settlement (Marking to Market)</h3>
+<p>Futures are <strong>marked to market</strong> daily:<br />
+- Each day, gains/losses are computed from the <strong>change in the futures price</strong>.<br />
+- The margin account balance is <strong>adjusted</strong> by that day’s P&amp;L.<br />
+- If the balance exceeds the initial margin, the trader may <strong>withdraw the excess</strong>.<br />
+- If the balance falls below the <strong>maintenance margin</strong>, the trader gets a <strong>variation margin call</strong> and must deposit enough to restore the initial margin; otherwise the broker can close the position.</p>
+<h3>11.4 Worked Example – Gold Futures</h3>
+<p><strong>Setup:</strong><br />
+- <strong>Trader A</strong> buys <strong>3 December gold futures</strong>.<br />
+- Gold price: <strong>$2,370</strong> per ounce.<br />
+- Contract size: <strong>100 oz</strong> → 300 oz total.<br />
+- Notional: 300 × $2,370 = <strong>$711,000</strong>.<br />
+- <strong>Initial margin:</strong> $300,000 (assumed) deposited on June 30.</p>
+<p><strong>Day 1 (July 1):</strong> Futures price <strong>$2,350</strong>/oz.<br />
+- Loss = 300 × (2,370 − 2,350) = <strong>$6,000</strong>.<br />
+- Margin balance = $300,000 − $6,000 = <strong>$294,000</strong>.</p>
+<p><strong>Day 2 (July 2):</strong> Futures price <strong>$2,380</strong>/oz (from previous close $2,350).<br />
+- Gain = 300 × (2,380 − 2,350) = <strong>$9,000</strong>.<br />
+- Margin balance = $294,000 + $9,000 = <strong>$303,000</strong>.<br />
+- <strong>Excess</strong> = $303,000 − $300,000 = <strong>$3,000</strong> → Trader A may withdraw $3,000.</p>
+<p>If the balance had fallen below the <strong>maintenance margin</strong>, a <strong>variation margin call</strong> would require topping up to the initial margin level.</p>
+<hr />
+<h2>12. Payoff and P&amp;L Diagrams</h2>
+<p>Just as with payoffs, <strong>option P&amp;L</strong> is a zero-sum game: the long side’s gain (loss) is the short side’s loss (gain). This applies to <strong>P&amp;L</strong> and to its components (<strong>payoffs</strong> and <strong>premiums</strong>).</p>
+<ul>
+<li><strong>Long call:</strong> Flat P&amp;L (at −premium) until S_T &gt; K, then P&amp;L rises with slope +1; break-even at S_T = K + premium.  </li>
+<li><strong>Long put:</strong> Flat P&amp;L (at −premium) until S_T &lt; K, then P&amp;L rises as S_T falls; break-even at S_T = K − premium.  </li>
+<li><strong>Short call:</strong> Mirror of long call (max gain = premium, unbounded loss if S_T ↑).  </li>
+<li><strong>Short put:</strong> Mirror of long put (max gain = premium, large loss if S_T ↓).</li>
+</ul>
+<p>The <strong>shape</strong> of these profiles (e.g., “hockey stick” for long options, inverse for short) illustrates <strong>nonlinearity</strong> and <strong>leverage</strong>: small premium can lead to large gains or losses.</p>
+<hr />
+<h2>Key Takeaways</h2>
+<ol>
+<li><strong>Derivatives</strong> have an <strong>expiration date</strong>; at expiration they convert to a security/cash flow or expire worthless.  </li>
+<li><strong>Futures</strong> are <strong>obligatory</strong>, exchange-traded, standardized, and use <strong>margin</strong> and <strong>daily settlement</strong>.  </li>
+<li><strong>Forwards</strong> are <strong>OTC</strong>, custom, and carry <strong>counterparty risk</strong>.  </li>
+<li><strong>Options</strong> grant the <strong>right, not the obligation</strong>; strike <strong>K</strong>; European payoffs <strong>max{S_T − K, 0}</strong> (call) and <strong>max{K − S_T, 0}</strong> (put).  </li>
+<li><strong>Long/short</strong> payoffs and P&amp;L are <strong>zero-sum</strong>; premium shifts P&amp;L (break-even, max loss).  </li>
+<li><strong>Premium = Intrinsic Value + Time Value</strong>; moneyness is ITM/ATM/OTM.  </li>
+<li>Option value depends on <strong>S, K, T, r, q</strong>, and <strong>volatility</strong>; volatility is especially important.  </li>
+<li><strong>Exercise</strong> is instructed via the broker; OCC handles assignment; settlement can be <strong>physical</strong> or <strong>cash</strong>.  </li>
+<li><strong>Futures margin</strong> and <strong>marking to market</strong> manage credit risk and produce daily P&amp;L.  </li>
+<li>Option payoffs and P&amp;L are <strong>nonlinear</strong> in the underlying price, illustrating <strong>leverage and nonlinearity</strong>.</li>
+</ol>
+<hr />
+<h2>Next Lesson</h2>
+<p>The next lesson will go deeper into <strong>leverage and nonlinearity</strong> in payoffs and option valuation.</p>

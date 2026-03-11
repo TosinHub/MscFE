@@ -1,0 +1,119 @@
+<p>Lesson 1 covered how securities are priced in normal markets and how stress can disrupt those methods. This lesson (and the next) reviews the <strong>first sets of key financial concepts</strong>: <strong>collateral</strong>, <strong>statistical</strong>, <strong>magnifying</strong>, <strong>frictional</strong>, and <strong>failure</strong>. These concepts influence the data used, the models built, and the decisions made in pricing, hedging, and allocating funds. The lesson reviews them in pairs and includes examples that combine several concepts.</p>
+<hr />
+<h2>1. Collateral-Related Concepts: Credit Risk and Financing</h2>
+<h3>1.1 Long Trades vs Short Trades</h3>
+<ul>
+<li><strong>Going long:</strong> Buying a security. The investor expects the price to rise and aims to “buy low, then sell high.”</li>
+<li><strong>Going short:</strong> Borrowing a security one does not own and selling it. The investor expects the price to fall and aims to “sell high, then buy back” (cover) at a lower price, return the security to the lender, and profit from the difference. Financing is involved: the borrower pays a <strong>financing fee</strong> to the lender and must pass through any <strong>dividends</strong> to the lender.</li>
+</ul>
+<h3>1.2 Financing for Long and Short Positions</h3>
+<ul>
+<li><strong>Long positions</strong> require <strong>funds</strong>. If the investor has insufficient cash, they can <strong>finance by borrowing</strong> (leverage), paying interest on the borrowed portion.</li>
+<li><strong>Short positions</strong> require <strong>borrowing the security</strong>. The <strong>lender</strong> (owner) receives a <strong>financing fee</strong> as income. The <strong>true cost of borrowing</strong> includes this fee plus any dividends the borrower must pay to the lender. Example: borrowing Meta shares at 20 bps annualized; if the stock pays a dividend, the borrower pays that dividend to the lender in addition to the fee.</li>
+<li><strong>Black–Scholes</strong> assumes financing cost is zero; models such as Avellaneda’s “Option Pricing for Stocks that are Hard-to-Borrow” treat financing cost as a Brownian motion driven by supply and demand for the stock, giving more realistic option prices.</li>
+</ul>
+<hr />
+<h2>2. Credit Risk</h2>
+<h3>2.1 Definition and Examples</h3>
+<ul>
+<li><strong>Credit risk:</strong> The lender receives <strong>less</strong> than was lent or expected.</li>
+<li><strong>Examples:</strong> FTX (investor funds from brokerage accounts lent out and not returned), mortgages, credit cards. Lenders monitor <strong>counterparty credit risk</strong>.</li>
+<li><strong>Mitigation:</strong> Collateral, regulation, insurance (e.g. FDIC). When collateral is in place, the focus expands to <strong>financing</strong> and <strong>market risk</strong> of that collateral.</li>
+</ul>
+<h3>2.2 Measuring and Using Credit Risk</h3>
+<ul>
+<li><strong>Probability of default (PD)</strong> can be measured via stocks, credit default swaps (CDS), credit ratings, and capital structure (e.g. modeling equity as an option on assets, Module 4).</li>
+<li><strong>Impact of stress:</strong> Higher PD or lower recovery (higher loss given default) → higher funding costs, higher debt-to-equity (Module 5), more collateral for unexpected losses, harder for the firm to be profitable.</li>
+<li><strong>Variable-rate mortgage example:</strong> Rising rates → higher mortgage payments (affordability) and often lower house prices (collateral value) → both <strong>default probability</strong> and <strong>loss given default (LGD)</strong> can worsen.</li>
+</ul>
+<h3>2.3 Expected Loss</h3>
+<ul>
+<li><strong>Expected loss (EL)</strong> = <strong>Probability of default (PD)</strong> × <strong>Loss given default (LGD)</strong> × <strong>Exposure at default (EAD)</strong>.  </li>
+<li><strong>PD</strong> and <strong>LGD</strong> are <strong>positively correlated</strong>: in bad states, default is more likely and recovery is often lower. Misestimating one tends to misestimate the other, leading to <strong>understatement of expected loss</strong>.</li>
+</ul>
+<h3>2.4 Building the Credit Risk Toolkit</h3>
+<ul>
+<li>Credit risk is addressed across the curriculum: <strong>econometrics</strong> (e.g. logistic regression, Poisson for default), <strong>derivative pricing</strong> (default as option out-of-the-money, CDS), <strong>stochastic models</strong> (calibration to CDS, Markov credit transition matrices), <strong>machine learning</strong> (default prediction), <strong>deep learning</strong> (e.g. first-to-default baskets), <strong>portfolio management</strong> (e.g. copulas for joint defaults), <strong>risk management</strong> (e.g. Bayesian networks). Post-GFC, even simple swap pricing requires <strong>XVA adjustments</strong> (CVA, DVA, etc.) for counterparty credit.</li>
+</ul>
+<hr />
+<h2>3. Financing</h2>
+<ul>
+<li><strong>Financing</strong> = cost of borrowing. It is related to credit risk.</li>
+<li><strong>Lending rates</strong> depend on: <strong>term</strong> of the loan (short vs long), <strong>creditworthiness</strong> of the borrower, and <strong>type of securitization</strong> (securitized loans often have lower rates than unsecured). Example: mortgage rates lower than credit card rates because the home is collateral; credit card debt often has no tangible recourse.</li>
+</ul>
+<hr />
+<h2>4. Curriculum Motivation</h2>
+<ul>
+<li>The program teaches <strong>skills</strong> (econometrics, derivative pricing, stochastic models, machine learning, etc.) that apply to credit risk, volatility, and other problems—similar to a carpenter’s tools. The aim is to understand <em>how</em> to model, measure, and justify methods, not only technicalities.</li>
+</ul>
+<hr />
+<h2>5. Statistical Factor 1: Volatility</h2>
+<h3>5.1 Volatility as Risk or Uncertainty</h3>
+<ul>
+<li><strong>Volatility</strong> = uncertainty around an expected value; the “expected difference” when actual returns, payoffs, or cash flows deviate from expectations.</li>
+<li><strong>Risk:</strong> Outcomes, distributions, and probabilities are <strong>known</strong> (e.g. coin flips → long-run Gaussian). Characterized by metrics such as <strong>Z-scores</strong> (standard deviations).</li>
+<li><strong>Uncertainty:</strong> Distribution, outcomes, or probabilities are <strong>unknown</strong>; parameters or shapes may be unstable (e.g. Bitcoin returns). Less consensus on the correct model.</li>
+<li><strong>Value-at-Risk (VaR):</strong> Parametric VaR assumes a distribution, then reports a percentile (e.g. losses do not exceed X with 99% confidence). <strong>Mixture of normals</strong> (two or more normals with different means/variances and mixing weights) can capture more realistic return shapes.</li>
+</ul>
+<h3>5.2 Volatility Is Indifferent to Direction; Semi-Deviation</h3>
+<ul>
+<li><strong>Standard deviation</strong> treats upside and downside moves of the same magnitude <strong>equally</strong>; it is indifferent to direction. Volatility measures <strong>size</strong> of move, not <strong>sign</strong>.</li>
+<li>For <strong>risk</strong> we often care more about <strong>downside</strong>. <strong>Semi-deviation</strong> (e.g. <strong>downside</strong> or <strong>target semi-deviation</strong>) measures dispersion of returns <strong>below a target return</strong> ( B ).</li>
+<li><strong>Sample target semi-deviation</strong> ( s_B ):<br />
+  [<br />
+  s_B = \sqrt{\frac{\sum_{r_i \leq B} (r_i - B)^2}{N - 1}}<br />
+  ]<br />
+  where the sum is over returns ( r_i \leq B ), and ( N ) is the <strong>total</strong> number of observations in the sample. Only returns at or below ( B ) enter the squared differences; the divisor remains ( N-1 ) (sample size).</li>
+<li><strong>Example (Fund MNO):</strong> Returns over 10 years: 4.5%, 6.0%, 2.2%, −2.0%, 0.0%, 5.2%, 4.1%, 2.5%, 5.5%, 4.3%. Standard deviation ≈ 2.57%. For target ( B = 2\% ), only −2.0% and 0.0% are ≤ B; ( s_B = \sqrt{(1/9)[(-2.0-2)^2 + (0-2)^2]} \approx 1.49\% ).</li>
+</ul>
+<h3>5.3–5.5 Properties of Volatility</h3>
+<ul>
+<li><strong>Non-linear:</strong> Combining volatilities of two securities is <strong>not</strong> a simple weighted average; <strong>correlation</strong> matters for portfolio volatility.</li>
+<li><strong>Types:</strong> Historical, realized, implied, local, stochastic—depending on data and model.</li>
+<li><strong>Ways to measure:</strong> Variance, semi-variance, inter-quartile range; from <strong>prices</strong> → e.g. <strong>price range</strong> (high − low); from <strong>returns</strong> → variances.</li>
+</ul>
+<h3>5.6–5.11 Further Volatility Properties</h3>
+<ul>
+<li><strong>Securitized portfolios</strong> (e.g. MBS) require underlying securities with <strong>similar</strong> risk characteristics (maturity, rate, type) for tractable prepayment modeling.</li>
+<li><strong>Volatilities change over time:</strong> GARCH and stochastic volatility models relax the constant-volatility assumption.</li>
+<li><strong>Volatilities do not necessarily scale with time:</strong> Frequency of measurement matters (e.g. daily vs high-frequency); 1-minute volatility is not simply annual volatility scaled down.</li>
+<li><strong>Implied volatility:</strong> Option and volatility-derivative prices (vanilla options, variance swaps, vol swaps) embed market expectations of future volatility; calibration extracts <strong>implied</strong> volatilities.</li>
+<li><strong>Volatilities affect other variables:</strong> e.g. higher volatility can reduce liquidity; lower liquidity can amplify volatility.</li>
+<li><strong>Variances</strong> are the <strong>diagonal</strong> of the <strong>covariance matrix</strong>; the <strong>correlation matrix</strong> is a scaled (normalized) version of the covariance matrix.</li>
+</ul>
+<hr />
+<h2>6. Statistical Factor 2: Correlation</h2>
+<h3>6.1–6.5 Basic Properties</h3>
+<ul>
+<li><strong>Bounded, unitless:</strong> Correlation lies between −1 and +1. Most asset correlations in practice are positive; perfect ±1 is rare.</li>
+<li><strong>No direction:</strong> Correlation of A with B equals correlation of B with A (symmetric). <strong>Regression</strong> is directional (e.g. Y on X ≠ X on Y).</li>
+<li><strong>Measures of association:</strong> <strong>Pearson</strong> = linear association; <strong>Spearman</strong> = monotonic (rank) association. For a convex bond price–yield relationship, Pearson ≠ −1 because of curvature; <strong>Spearman</strong> can be −1 (ranks move in opposite direction).</li>
+<li><strong>Types:</strong> Equity, yield, default, asset correlations—depending on the variables.</li>
+<li><strong>Ways to measure:</strong> Pearson, Spearman, Kendall; <strong>autocorrelation</strong> (variable with its past); <strong>partial correlation</strong> (between two variables controlling for others).</li>
+</ul>
+<h3>6.6–6.8 Correlation and Causality; Regression; Diversification</h3>
+<ul>
+<li><strong>Correlation does not imply causation.</strong> Confounding variables (e.g. age in “shoe size vs reading score”) can drive both. In economics, cause and effect are hard to establish.</li>
+<li><strong>Good regressions</strong> have <strong>low correlation between predictors</strong> (avoid multicollinearity). Principal components can create uncorrelated factors.</li>
+<li><strong>Low correlation enhances diversification.</strong> With <strong>perfect correlation +1</strong>, there is no diversification benefit. As correlation falls toward −1, portfolio volatility falls (for a two-asset portfolio, ( \sigma_p = \sqrt{w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1 w_2 \sigma_1\sigma_2\rho} ); lower ( \rho ) → lower ( \sigma_p )).</li>
+</ul>
+<h3>6.9–6.11 Correlation and Other Variables; Alternatives; Failure in Stress</h3>
+<ul>
+<li><strong>Correlation affects other variables:</strong> In expected loss, PD and LGD are positively correlated; errors in one tend to reinforce errors in the other → <strong>understated loss</strong>.</li>
+<li><strong>Alternatives:</strong> <strong>Co-integrating</strong> variables in non-stationary settings; <strong>copulas</strong> for joint distributions (correlation may still be an input, but the joint structure is modeled via the copula). Financial engineering extends the toolkit (econometrics, stochastic models, ML).</li>
+<li><strong>Correlation fails in stress:</strong> Joint dependency is often mis-specified. <strong>SIFIs</strong> face <strong>stress tests</strong> (liquidity, solvency under high correlation, market crash, GDP shock). Correlation is bounded, but even small increases can materially affect portfolio risk.</li>
+</ul>
+<hr />
+<h2>7. Statistical Factors Combined: Structured Finance Tranches</h2>
+<ul>
+<li><strong>Tranches</strong> (e.g. <strong>mezzanine</strong>, <strong>junior</strong>, <strong>senior</strong>) absorb portfolio losses in a <strong>sequence</strong>. Example: mezzanine first 15%, junior next 10%, senior final 5%.</li>
+<li><strong>Default correlation</strong> changes risk across tranches:</li>
+<li><strong>Low default correlation:</strong> Defaults are relatively independent. <strong>Equity/mezzanine</strong> can be wiped out by a few defaults; <strong>senior</strong> benefits because subordinates absorb first losses. Senior can be rated AAA; equity often unrated.</li>
+<li><strong>High default correlation</strong> (e.g. 1: all default or none): <strong>Equity</strong> benefits (if no one defaults, equity gets higher return; if all default, same as senior). <strong>Senior</strong> suffers: it bears the same “all or nothing” risk but paid for perceived safety.</li>
+<li>Default correlation plays a role analogous to <strong>volatility</strong> in payoffs; tranches can be interpreted as <strong>option-like</strong> positions on portfolio loss (Group Work topic).</li>
+</ul>
+<hr />
+<h2>8. Conclusion</h2>
+<ul>
+<li>This lesson covered <strong>credit risk</strong>, <strong>financing</strong>, <strong>volatility</strong>, and <strong>correlation</strong>—key concepts that affect data, models, and decisions in pricing, hedging, and allocation. The <strong>next lesson</strong> will focus on <strong>leverage and non-linearity</strong>, <strong>liquidity and regulation</strong>, and <strong>model failure and crises</strong>.</li>
+</ul>

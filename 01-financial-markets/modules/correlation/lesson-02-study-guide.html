@@ -1,0 +1,312 @@
+<p>In Lesson 1, we examined portfolio returns and standard deviations and saw how correlation between two securities affects portfolio volatility. In this lesson, we <strong>examine the correlation value up close</strong> and assess its impact on the portfolio’s volatility. We also introduce correlation measures that work when the association between variables is <strong>not linear</strong>: Spearman’s rank correlation and Kendall’s tau.</p>
+<hr />
+<h2>1. Diversification by Lowering Correlation</h2>
+<h3>1.1 What Is Diversification?</h3>
+<p><strong>Diversification</strong> is the absence of perfect correlation. It is an investing strategy used to manage risk by spreading investments across companies, industries, sectors, or asset classes rather than concentrating capital in a few holdings.</p>
+<p><strong>Important:</strong> Diversification is <strong>not</strong> aimed at maximizing returns. Concentrated bets can sometimes outperform in the short term. Over time, however, a diversified portfolio <strong>generally outperforms</strong> the majority of more focused ones.</p>
+<h3>1.2 Core Idea</h3>
+<p>A key element of diversification is owning investments that <strong>behave differently</strong> in similar market conditions.</p>
+<p><strong>Example:</strong> Stocks and bonds are often <strong>negatively correlated</strong>: when stock prices rise, bond yields tend to fall. The goal is to select assets that <strong>do not move in lockstep</strong> with one another.</p>
+<h3>1.3 Perfect Correlation Lacks Diversification</h3>
+<p>Think of a team of 10 movie critics with <strong>perfectly correlated</strong> opinions. If one critic rates a movie, the other nine would give the same rating. Their additional input adds nothing—there is <strong>no difference of opinion</strong>. Similarly, <strong>perfect correlation</strong> between assets offers <strong>no diversification</strong>.</p>
+<h3>1.4 Correlation as a Statistical Measure</h3>
+<ul>
+<li>Correlation is a statistical measure that ranges from <strong>−1 to 1</strong>.</li>
+<li>If correlation equals <strong>1</strong>, there is <strong>no diversification</strong>.</li>
+<li><strong>Whenever correlation is less than 1—by any amount—you have diversification.</strong></li>
+<li>Even a small deviation from 1 (e.g. 0.99) provides a diversification benefit, though it may be small.</li>
+</ul>
+<hr />
+<h2>2. Negative Correlations</h2>
+<h3>2.1 Effect of Correlation on Portfolio Risk</h3>
+<p>As correlation <strong>decreases</strong>, diversification benefits <strong>increase</strong>. They are largest when correlation is <strong>−1</strong> (perfect negative correlation).</p>
+<h3>2.2 Worked Example: Portfolio σ for Different ρ</h3>
+<p>Consider an <strong>equally weighted</strong> portfolio of Asset A and Asset B:</p>
+<ul>
+<li><strong>r_A = 5%</strong>, <strong>r_B = 11%</strong></li>
+<li><strong>σ_A = 3%</strong> (0.03), <strong>σ_B = 8%</strong> (0.08)</li>
+<li><strong>w_A = w_B = 0.50</strong></li>
+</ul>
+<p><strong>Portfolio standard deviation formula:</strong></p>
+<pre><code>σ_P = √(w_A² σ_A² + w_B² σ_B² + 2 ρ_A,B w_A w_B σ_A σ_B)
+</code></pre>
+<p><strong>Question:</strong> What is the portfolio standard deviation for each correlation below?</p>
+<table>
+<thead>
+<tr>
+<th>ρ_A,B</th>
+<th>Calculation</th>
+<th>σ_P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1.0</strong></td>
+<td>√(0.25×0.0009 + 0.25×0.0064 + 2×1×0.25×0.0024)</td>
+<td><strong>5.50%</strong></td>
+</tr>
+<tr>
+<td><strong>0.5</strong></td>
+<td>√(0.25×0.0009 + 0.25×0.0064 + 2×0.5×0.25×0.0024)</td>
+<td><strong>4.92%</strong></td>
+</tr>
+<tr>
+<td><strong>0</strong></td>
+<td>√(0.25×0.0009 + 0.25×0.0064 + 0)</td>
+<td><strong>4.27%</strong></td>
+</tr>
+<tr>
+<td><strong>−0.5</strong></td>
+<td>√(0.25×0.0009 + 0.25×0.0064 − 2×0.5×0.25×0.0024)</td>
+<td><strong>3.50%</strong></td>
+</tr>
+<tr>
+<td><strong>−1</strong></td>
+<td>√(0.25×0.0009 + 0.25×0.0064 − 2×1×0.25×0.0024)</td>
+<td><strong>2.50%</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Interpretation</h3>
+<ul>
+<li><strong>ρ = 1:</strong> σ_P = 5.50% — weighted average of volatilities; <strong>no diversification</strong>.</li>
+<li><strong>ρ = 0.5, 0, −0.5:</strong> σ_P falls as ρ falls — <strong>increasing diversification</strong>.</li>
+<li><strong>ρ = −1:</strong> σ_P = 2.50% — <strong>perfect negative correlation</strong> (“perfect hedge”); <strong>minimum variance</strong> for this two-asset, long-only setup.</li>
+</ul>
+<h3>2.4 Real-World Note</h3>
+<p>Finding real-world assets with correlation <strong>exactly</strong> −1 or +1 is <strong>extremely difficult</strong>. The example shows the <em>direction</em> of the effect: lower correlation ⇒ lower portfolio risk, all else equal.</p>
+<hr />
+<h2>3. A More Elegant Look at the Diversification Benefit</h2>
+<h3>3.1 Non-Linear Effect and the Efficient Frontier</h3>
+<p>The effect of correlation on portfolio standard deviation is <strong>not linear</strong>. Between ρ = −1 and ρ = 1, the relationship is a <strong>curve</strong>. Portfolios that maximize return for a given level of risk (or minimize risk for a given return) lie along the <strong>Efficient Frontier</strong>. In a Portfolio Management course, you will see how to construct optimal portfolios along this curve (e.g. via a “Shiny” or similar interactive tool).</p>
+<h3>3.2 Variance Reduction Versus ρ = 1</h3>
+<p>Define <strong>variance reduction</strong> as the drop in portfolio variance when we move from <strong>perfect correlation</strong> (ρ = 1) to some <strong>actual correlation</strong> ρ_A,B.</p>
+<p><strong>Expanded form:</strong></p>
+<pre><code>Variance reduction = [w_A² σ_A² + w_B² σ_B² + 2 w_A w_B σ_A σ_B]
+                    − [w_A² σ_A² + w_B² σ_B² + 2 ρ_A,B w_A w_B σ_A σ_B]
+</code></pre>
+<p><strong>Simplified form:</strong></p>
+<pre><code>Variance reduction = (1 − ρ_A,B) × (2 w_A w_B σ_A σ_B)
+</code></pre>
+<h3>3.3 How Correlation Affects Diversification</h3>
+<ul>
+<li><strong>ρ = 1:</strong> Variance reduction = 0 → <strong>no diversification benefit</strong>.</li>
+<li><strong>ρ &lt; 1:</strong> Any decrease in ρ increases variance reduction → <strong>diversification benefit</strong>.</li>
+<li><strong>ρ = 0:</strong> Substantial reduction.</li>
+<li><strong>ρ &lt; 0:</strong> <strong>Largest</strong> reduction in variance.</li>
+</ul>
+<p>So <strong>lower correlation</strong> ⇒ <strong>larger diversification benefit</strong>.</p>
+<h3>3.4 Numerical Example</h3>
+<p>Same setup: <strong>w_A = w_B = 0.50</strong>, <strong>σ_A = 3%</strong>, <strong>σ_B = 8%</strong>.</p>
+<ul>
+<li><strong>ρ = 1:</strong> σ_P = 5.50%.</li>
+<li><strong>ρ = 0:</strong> σ_P = 4.27% (diversification lowers risk).</li>
+<li><strong>ρ &lt; 0:</strong> σ_P can fall further (e.g. to 2.50% when ρ = −1).</li>
+</ul>
+<hr />
+<h2>4. Correlation as Linear Association</h2>
+<p>We can measure correlation in several ways. Three common measures are:</p>
+<ol>
+<li><strong>Pearson correlation</strong></li>
+<li><strong>Kendall correlation</strong></li>
+<li><strong>Spearman correlation</strong></li>
+</ol>
+<h3>4.1 Pearson Correlation</h3>
+<p><strong>Definition:</strong> Pearson correlation measures the strength of <strong>linear</strong> association between two random variables.</p>
+<p><strong>Formula:</strong></p>
+<pre><code>ρ_A,B = σ_A,B / (σ_A × σ_B)
+</code></pre>
+<p>Where:</p>
+<ul>
+<li><strong>ρ_A,B</strong> = Pearson correlation between A and B  </li>
+<li><strong>σ_A,B</strong> = covariance between A and B  </li>
+<li><strong>σ_A</strong>, <strong>σ_B</strong> = standard deviations of A and B  </li>
+</ul>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li>Plot (X, Y). Fit a regression line.</li>
+<li>Points along an <strong>upward-sloping</strong> line → <strong>perfect positive</strong> correlation.</li>
+<li>Points along a <strong>downward-sloping</strong> line → <strong>perfect negative</strong> correlation.</li>
+<li>A loose “cloud” with no clear slope → correlation near <strong>0</strong>.</li>
+<li>Correlation uses the line as a reference and measures how tightly the points cluster around it.</li>
+</ul>
+<p><strong>Assumptions:</strong></p>
+<ul>
+<li>Pairs (X_i, Y_i) are <strong>independent</strong>.</li>
+<li>Data are <strong>normally distributed</strong> (or at least well-behaved).</li>
+<li><strong>No strong outliers.</strong></li>
+</ul>
+<p><strong>Note:</strong> Pearson is <strong>parametric</strong> (relies on distributional assumptions). If data are <strong>bivariate normal</strong>, ρ ∈ [−1, 1]. Under other distributions (e.g. bivariate log-normal, or one normal and one log-normal), the attainable range can be narrower (e.g. [−0.37, 1] or [−0.76, 0.76]). Finance often uses Pearson for returns, but these limitations matter.</p>
+<p><strong>When it fails:</strong> Pearson targets <strong>linear</strong> association only. If the true relationship is <strong>non-linear</strong> (e.g. cubic) or <strong>non-monotonic</strong> (e.g. U-shaped), Pearson can miss it.</p>
+<hr />
+<h3>4.2 Spearman Correlation</h3>
+<p><strong>Motivation:</strong> We often care whether two variables <strong>move together</strong> (e.g. “when one security goes up, does the other tend to go up?”) without insisting on a <strong>linear</strong> relationship. <strong>Spearman correlation</strong> uses <strong>ranks</strong> and therefore does not assume linearity—only that the association is <strong>monotonic</strong> (when one goes up, the other tends to go up, or when one goes up, the other tends to go down).</p>
+<h4>4.2.1 Ranking</h4>
+<ul>
+<li>Replace each variable by its <strong>rank</strong> (e.g. 1 = smallest, n = largest, or vice versa; be consistent).</li>
+<li><strong>Ties:</strong> If two values are equal, assign the <strong>average</strong> of the ranks they would have received (e.g. two tied for 2nd and 3rd → both get 2.5).</li>
+</ul>
+<h4>4.2.2 Formula</h4>
+<p>Let <strong>d_i = rank(X_i) − rank(Y_i)</strong>. Then:</p>
+<pre><code>d² = Σᵢ d_i²
+</code></pre>
+<p><strong>Spearman’s ρ (rank correlation):</strong></p>
+<pre><code>ρ_Spearman = 1 − [6 × Σᵢ d_i²] / [n(n² − 1)]
+</code></pre>
+<ul>
+<li><strong>n</strong> = number of pairs.  </li>
+<li><strong>ρ_Spearman = 1</strong> when ranks <strong>perfectly align</strong> (all d_i = 0).</li>
+</ul>
+<h4>4.2.3 Worked Example: Perfect Positive Rank Correlation</h4>
+<p>Suppose <strong>rank(X)</strong> = <strong>rank(Y)</strong> = {1, 2, 3, …, 11}. Then <strong>d_i = 0</strong> for all i, so <strong>Σ d_i² = 0</strong> and:</p>
+<pre><code>ρ_Spearman = 1 − 0 = 1
+</code></pre>
+<p>So we have <strong>perfect positive</strong> rank correlation: the nth largest X corresponds to the nth largest Y.</p>
+<h4>4.2.4 Example: Non-Linear Relationship (Y = X³)</h4>
+<ul>
+<li><strong>X</strong> = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}  </li>
+<li><strong>Y</strong> = {0, 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000}  </li>
+</ul>
+<p>Here <strong>Y = X³</strong>—a <strong>perfect</strong> relationship, but <strong>non-linear</strong>.<br />
+- <strong>Pearson</strong> ρ ≈ 0.9095 (less than 1 because it penalizes non-linearity).<br />
+- <strong>Spearman</strong> ρ = 1 (ranks match perfectly; it only cares about order).</p>
+<p><strong>Takeaway:</strong> Spearman is useful when we care about <strong>co-movement</strong> or <strong>ordering</strong> rather than strict linearity, and when data may have <strong>outliers or skewness</strong> (as in some return distributions).</p>
+<h4>4.2.5 Limitation: Non-Monotonic Relationships</h4>
+<p>Consider <strong>Y = X²</strong> with <strong>X</strong> = {−3, −2, −1, 0, 1, 2, 3} and <strong>Y</strong> = {9, 4, 1, 0, 1, 4, 9}. There is a <strong>perfect</strong> relationship, but it is <strong>non-monotonic</strong> (Y falls then rises as X increases).<br />
+- <strong>Both Pearson and Spearman</strong> can be <strong>zero</strong> (or near zero).<br />
+- That is not a flaw in the formulas—they are designed for <strong>linear</strong> or <strong>monotonic</strong> association. For U-shaped or inverted-U relationships, neither Pearson nor Spearman is appropriate.</p>
+<hr />
+<h3>4.3 Kendall’s Tau (τ)</h3>
+<p><strong>Kendall’s τ</strong> is another <strong>rank-based</strong>, <strong>non-parametric</strong> measure. It is often <strong>preferred</strong> over Spearman because it has <strong>better statistical properties</strong>, is <strong>more robust</strong> to outliers, and handles <strong>tied ranks</strong> more naturally.</p>
+<h4>4.3.1 Concordant and Discordant Pairs</h4>
+<ul>
+<li>Consider all pairs of observations <strong>(X_i, Y_i)</strong> and <strong>(X_j, Y_j)</strong> with <strong>i &lt; j</strong>.</li>
+<li><strong>Concordant:</strong> X and Y “move together”—(X_j − X_i)(Y_j − Y_i) &gt; 0.</li>
+<li><strong>Discordant:</strong> X and Y “move apart”—(X_j − X_i)(Y_j − Y_i) &lt; 0.</li>
+</ul>
+<p>Using <strong>ranks</strong> often simplifies this: order by rank(X), then look at the sequence of rank(Y).</p>
+<h4>4.3.2 Formula</h4>
+<ul>
+<li><strong>C</strong> = number of <strong>concordant</strong> pairs  </li>
+<li><strong>D</strong> = number of <strong>discordant</strong> pairs  </li>
+</ul>
+<pre><code>Kendall’s τ = (C − D) / (C + D)
+</code></pre>
+<p>τ ∈ [−1, 1]. <strong>τ = 1</strong> when all pairs are concordant; <strong>τ = −1</strong> when all are discordant.</p>
+<h4>4.3.3 Example: Analyst Rankings</h4>
+<p>Two analysts rank 15 stocks (A–O) from worst to best.<br />
+- Analyst 1: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O<br />
+- Analyst 2: A, C, D, B, E, F, G, J, M, H, I, K, L, N, O  </p>
+<p>Using the <strong>spreadsheet</strong> method (counting concordant vs discordant pairs), <strong>Kendall’s τ ≈ 0.8476</strong> → <strong>relatively strong agreement</strong> between analysts.</p>
+<p><strong>Note:</strong> <strong>Pearson</strong> cannot be applied here because the “values” are <strong>ranks/ordinal</strong> (letters or ranks), not continuous. Kendall (and Spearman) are suited to <strong>ordinal</strong> data.</p>
+<h4>4.3.4 Kendall vs Spearman</h4>
+<ul>
+<li><strong>Kendall’s τ</strong> and <strong>Spearman’s ρ</strong> usually <strong>do not</strong> give the same number; Spearman tends to be <strong>larger in magnitude</strong>.</li>
+<li>Kendall is <strong>more robust</strong> to ties and outliers and is often preferred for <strong>ordinal</strong> or <strong>ranked</strong> data.</li>
+</ul>
+<hr />
+<h2>5. When to Use Which Measure?</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Data type</th>
+<th>Association type</th>
+<th>Robust to outliers?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pearson</strong></td>
+<td>Quantitative (continuous)</td>
+<td><strong>Linear</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Spearman</strong></td>
+<td>Ordinal or continuous</td>
+<td><strong>Monotonic</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Kendall</strong></td>
+<td>Ordinal or continuous</td>
+<td><strong>Monotonic</strong></td>
+<td>Yes (often best)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Parametric (Pearson):</strong> Assumes normality; sensitive to outliers.  </li>
+<li><strong>Non-parametric (Spearman, Kendall):</strong> No normality assumption; better for skewed or heavy-tailed data (e.g. returns).</li>
+</ul>
+<p><strong>Statistical significance:</strong> If we use <strong>sample</strong> data, correlation estimates are random variables. Formal <strong>hypothesis tests</strong> exist to decide whether the estimated correlation is significant. Such testing is beyond this introductory course but is standard in applied work.</p>
+<hr />
+<h2>6. Portfolio Standard Deviation Surface (Figure 1)</h2>
+<p>Portfolio standard deviation <strong>σ_P</strong> depends on:</p>
+<ol>
+<li><strong>Weights</strong> (e.g. weight of Asset A, <strong>w_A</strong>; <strong>w_B = 1 − w_A</strong>).  </li>
+<li><strong>Individual volatilities</strong> <strong>σ_A</strong>, <strong>σ_B</strong>.  </li>
+<li><strong>Correlation</strong> <strong>ρ_A,B</strong> between the two assets.</li>
+</ol>
+<p>A <strong>3D surface</strong> can plot <strong>σ_P</strong> on the vertical axis against <strong>w_A</strong> and <strong>ρ</strong> on the horizontal axes.<br />
+- <strong>Deep “valleys”</strong> (low σ_P) occur for <strong>negative</strong> correlation and certain weights (e.g. near 50–50).<br />
+- <strong>Higher “peaks”</strong> (high σ_P) occur for <strong>positive</strong> correlation and concentrated weights (mostly one asset).  </p>
+<p>This visual summarizes how <strong>diversification</strong> and <strong>correlation</strong> jointly determine portfolio risk.</p>
+<hr />
+<h2>7. Condition for Diversification Benefit (Two Assets)</h2>
+<p>For a <strong>two-asset</strong> portfolio, we can ask: <strong>when does portfolio Q have lower variance than some benchmark portfolio P?</strong></p>
+<p><strong>Portfolio variance:</strong></p>
+<pre><code>σ²_Q = w_A² σ_A² + w_B² σ_B² + 2 ρ_A,B w_A w_B σ_A σ_B
+</code></pre>
+<p><strong>Diversification benefit</strong> when <strong>σ²_Q &lt; σ²_P</strong>. This leads to an <strong>inequality</strong> in <strong>ρ_A,B</strong>: for a given <strong>w_A</strong>, <strong>σ_A</strong>, <strong>σ_B</strong>, there is a <strong>threshold</strong> correlation below which we get a diversification benefit. The precise form depends on how <strong>σ²_P</strong> is defined (e.g. variance of a single-asset or equally weighted benchmark).</p>
+<p><strong>Simplified special case</strong> (e.g. <strong>w_B = 1 − w_A</strong>):</p>
+<pre><code>ρ_A,B &lt; [(1 − w_A²) σ_A² − (1 − w_A)² σ_B²] / [2 w_A (1 − w_A) σ_A σ_B]
+</code></pre>
+<p>If <strong>ρ_A,B</strong> is <strong>below</strong> this threshold, the two-asset portfolio has a diversification benefit relative to that benchmark.</p>
+<p><strong>Limitation:</strong> These <strong>simple</strong> comparisons work for <strong>two</strong> assets. For <strong>three or more</strong> assets, we need <strong>covariance matrices</strong> and portfolio optimization (covered in a Portfolio Management course). The <em>idea</em> is the same: <strong>lower correlation</strong> and <strong>sensible weights</strong> reduce portfolio risk.</p>
+<hr />
+<h2>8. Perfect Negative Correlation (ρ = −1) and Hedging</h2>
+<ul>
+<li><strong>ρ = −1</strong> is <strong>perfect negative correlation</strong> (“perfect hedge”).</li>
+<li>When one asset gains, the other tends to lose by a proportional amount. In theory, the right <strong>weights</strong> can make portfolio variance <strong>very small</strong> or even <strong>zero</strong> (e.g. two-asset case).</li>
+<li>In practice, <strong>ρ = −1</strong> is <strong>extremely rare</strong> between real securities.</li>
+<li><strong>Minimum variance portfolio:</strong> For <strong>long-only</strong> (no shorting), <strong>ρ = −1</strong> gives the <strong>minimum possible</strong> portfolio variance for that pair. With <strong>short-selling</strong>, other possibilities open up.</li>
+</ul>
+<hr />
+<h2>9. Zero Correlation (ρ = 0)</h2>
+<ul>
+<li><strong>ρ = 0:</strong> Knowing the direction of one asset’s return <strong>does not</strong> help predict the other’s.</li>
+<li>For <strong>w_A = w_B = 0.5</strong>, <strong>σ_A = 3%</strong>, <strong>σ_B = 8%</strong>, we get <strong>σ_P = 4.27%</strong>.</li>
+<li><strong>4.27%</strong> is <strong>below</strong> the simple average of <strong>3%</strong> and <strong>8%</strong> (5.5%), illustrating that <strong>σ_P</strong> is <strong>not</strong> a linear average of <strong>σ_A</strong> and <strong>σ_B</strong>—<strong>diversification still helps</strong> even with zero correlation.</li>
+</ul>
+<hr />
+<h2>10. Conclusion</h2>
+<ul>
+<li><strong>Diversification</strong> = correlation <strong>&lt; 1</strong>. Lower correlation ⇒ larger diversification benefit.</li>
+<li><strong>Negative correlation</strong> reduces portfolio risk; <strong>ρ = −1</strong> gives maximum diversification for that pair (long-only).</li>
+<li><strong>Variance reduction</strong> vs <strong>ρ = 1</strong> is <strong>(1 − ρ_A,B) × (2 w_A w_B σ_A σ_B)</strong>.</li>
+<li><strong>Pearson</strong> measures <strong>linear</strong> association; <strong>Spearman</strong> and <strong>Kendall</strong> use <strong>ranks</strong> and capture <strong>monotonic</strong> association.</li>
+<li><strong>Spearman</strong> and <strong>Kendall</strong> are <strong>non-parametric</strong>, robust to outliers and skewness; <strong>Kendall</strong> is often preferred for ordinal data and ties.</li>
+<li><strong>Portfolio standard deviation</strong> depends <strong>non-linearly</strong> on weights and correlation; the <strong>Efficient Frontier</strong> and <strong>Portfolio Standard Deviation Surface</strong> illustrate this.</li>
+</ul>
+<p>In the <strong>next lesson</strong>, we will look at a security type with important correlation structure: <strong>exchange-traded funds (ETFs)</strong>.</p>
+<hr />
+<h2>Key Formulas Summary</h2>
+<p><strong>Portfolio standard deviation (two assets):</strong></p>
+<pre><code>σ_P = √(w_A² σ_A² + w_B² σ_B² + 2 ρ_A,B w_A w_B σ_A σ_B)
+</code></pre>
+<p><strong>Variance reduction (vs ρ = 1):</strong></p>
+<pre><code>Variance reduction = (1 − ρ_A,B) × (2 w_A w_B σ_A σ_B)
+</code></pre>
+<p><strong>Pearson correlation:</strong></p>
+<pre><code>ρ_A,B = σ_A,B / (σ_A × σ_B)
+</code></pre>
+<p><strong>Spearman (rank correlation):</strong></p>
+<pre><code>d_i = rank(X_i) − rank(Y_i),    d² = Σᵢ d_i²
+ρ_Spearman = 1 − [6 × Σᵢ d_i²] / [n(n² − 1)]
+</code></pre>
+<p><strong>Kendall’s tau:</strong></p>
+<pre><code>τ = (C − D) / (C + D)
+</code></pre>
+<p>(C = concordant pairs, D = discordant pairs)</p>

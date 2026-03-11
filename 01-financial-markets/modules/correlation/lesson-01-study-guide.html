@@ -1,0 +1,449 @@
+<p>In previous lessons, we learned how to compute returns and volatilities of individual securities. In this lesson, we extend these calculations to <strong>portfolios of securities</strong>. We'll upgrade our calculations to combine two or more returns or two or more variances, explore the difference between linearity and non-linearity properties, and study the crucial concept of <strong>correlation</strong>.</p>
+<p>This module will also introduce new securities like <strong>Exchange-Traded Funds (ETFs)</strong>, which are securities containing other securities. For this lesson, we'll focus on portfolios consisting of two stocks or two cryptocurrencies, applying ideas of return and risk at the portfolio level.</p>
+<hr />
+<h2>1. Portfolio Return</h2>
+<h3>1.1 What is a Portfolio?</h3>
+<p>A <strong>portfolio</strong> is a collection of securities, which can range from one to thousands. The key distinction:<br />
+- A <strong>security</strong> is a single asset<br />
+- A <strong>portfolio</strong> is a collection of assets</p>
+<p>Note: A single security like an ETF can itself be a collection of other securities. We'll cover ETFs later in this lesson, and Mortgage-Backed Securities (MBS) in a future module.</p>
+<h3>1.2 Calculating Expected Portfolio Return</h3>
+<p><strong>The Problem:</strong> What is the expected return of a portfolio that consists of multiple assets?</p>
+<p><strong>Common Pitfall:</strong> Simply averaging the returns is <strong>incorrect</strong> if the portfolio weights are not equal.</p>
+<p><strong>Example - Why Averaging Fails:</strong></p>
+<p>Suppose:<br />
+- Expected return of Stock A (<code>r_A</code>) = 5%<br />
+- Expected return of Stock B (<code>r_B</code>) = 11%</p>
+<p>If we naively average: (5% + 11%) / 2 = 8%</p>
+<p>But this is wrong if Stock A represents 99% of the portfolio and Stock B represents only 1%!</p>
+<p><strong>The Solution:</strong> We must account for <strong>portfolio weights</strong> - the proportion each stock contributes to the overall portfolio.</p>
+<h3>1.3 Weighted Average Formula</h3>
+<p><strong>Formula for Expected Portfolio Return:</strong></p>
+<p>For a two-asset portfolio:</p>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+</code></pre>
+<p>Where:<br />
+- <strong>r_P</strong> = Expected portfolio return<br />
+- <strong>w_A</strong> = Weight (proportion) of Asset A in the portfolio<br />
+- <strong>r_A</strong> = Expected return of Asset A<br />
+- <strong>w_B</strong> = Weight (proportion) of Asset B in the portfolio<br />
+- <strong>r_B</strong> = Expected return of Asset B</p>
+<p><strong>Key Constraint:</strong> The weights must sum to 1 (or 100%):</p>
+<pre><code>w_A + w_B = 1
+</code></pre>
+<p><strong>Example 1: Basic Portfolio Return</strong></p>
+<p><strong>Scenario:</strong> A portfolio consists of 60% Stock A and 40% Stock B.<br />
+- <code>r_A = 5%</code><br />
+- <code>r_B = 11%</code></p>
+<p><strong>Calculation:</strong></p>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+r_P = 0.60 × 5% + 0.40 × 11%
+r_P = 3% + 4.4%
+r_P = 7.4%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 7.4%.</p>
+<p><strong>Interpretation:</strong> Notice that 7.4% is between 5% and 11%, but closer to 5% because Stock A has a higher weight (60%) in the portfolio.</p>
+<p><strong>Example 2: Portfolio Return with Different Weights</strong></p>
+<p><strong>Scenario:</strong> A portfolio consists of 40% Stock A and 60% Stock B.<br />
+- <code>r_A = 5%</code><br />
+- <code>r_B = 11%</code></p>
+<p><strong>Calculation:</strong></p>
+<pre><code>r_P = 0.40 × 5% + 0.60 × 11%
+r_P = 2% + 6.6%
+r_P = 8.6%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 8.6%.</p>
+<p><strong>Key Insight:</strong> The portfolio return can be less than a simple average if the portfolio is "overweighted on the security that has a lower expected return." In this case, 8.6% is higher than the simple average (8%) because we're overweighted on Stock B, which has the higher return.</p>
+<h3>1.4 Portfolio Return with Negative Weights (Short Selling)</h3>
+<p><strong>Concept:</strong> Negative weights represent <strong>short selling</strong> an asset.</p>
+<p><strong>Key Requirement:</strong> The sum of weights must still equal 1, even with negative weights.</p>
+<p><strong>Example 3: Short Selling</strong></p>
+<p><strong>Scenario:</strong> <br />
+- Short Asset A: <code>w_A = -0.2</code> (selling short 20% of portfolio value)<br />
+- Long Asset B: <code>w_B = 1.2</code> (buying 120% of portfolio value)</p>
+<p><strong>Verification:</strong> <code>-0.2 + 1.2 = 1.0</code> ✓</p>
+<p><strong>Given:</strong><br />
+- <code>r_A = 5%</code><br />
+- <code>r_B = 11%</code></p>
+<p><strong>Calculation:</strong></p>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+r_P = -0.2 × 5% + 1.2 × 11%
+r_P = -1% + 13.2%
+r_P = 12.2%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 12.2%.</p>
+<p><strong>Interpretation:</strong> By shorting the lower-return asset (A) and using the proceeds to buy more of the higher-return asset (B), we've increased the portfolio return above what either asset alone could provide.</p>
+<h3>1.5 Leveraging the Portfolio</h3>
+<p><strong>Definition:</strong> <strong>Leveraging the portfolio</strong> means borrowing money by selling short an asset (the asset with the lower return) and using the proceeds to buy more of another asset (the asset with the higher return).</p>
+<p><strong>Important Considerations:</strong><br />
+- This strategy can be effective when the leveraged asset performs well<br />
+- Portfolio managers might be prevented from taking short positions due to client risk tolerance<br />
+- <strong>Warning:</strong> If the leveraged asset performs negatively, leverage will <strong>magnify the negative return</strong></p>
+<p><strong>Example:</strong> In Example 3 above, we leveraged the portfolio by shorting Asset A and buying more of Asset B. If Asset B's return were -5% instead of 11%, the portfolio return would be:</p>
+<pre><code>r_P = -0.2 × 5% + 1.2 × (-5%)
+r_P = -1% + (-6%)
+r_P = -7%
+</code></pre>
+<p>This is worse than holding either asset alone!</p>
+<h3>1.6 Dollar-Neutral Portfolio</h3>
+<p><strong>Definition:</strong> A <strong>dollar-neutral portfolio</strong> is one where the weights sum to zero.</p>
+<p><strong>What this means:</strong> You are short one asset and long another asset, and the two dollar amounts are the same.</p>
+<p><strong>Example:</strong> If <code>w_A = -0.5</code> and <code>w_B = 0.5</code>, then:<br />
+- You're short $50,000 of Asset A<br />
+- You're long $50,000 of Asset B<br />
+- Net investment: $0</p>
+<p><strong>Characteristics:</strong><br />
+- Akin to investing without using one's money<br />
+- Common in some hedge fund strategies<br />
+- Not something to consider for this course (mentioned for completeness)</p>
+<h3>1.7 Portfolio Return in Terms of Shares and Prices</h3>
+<p><strong>Key Concept:</strong> Portfolio weights represent the <strong>proportion of market value</strong>, not just the number of shares.</p>
+<p><strong>Formula for Weight:</strong></p>
+<pre><code>w_A = MV_A / (MV_A + MV_B)
+</code></pre>
+<p>Or equivalently:</p>
+<pre><code>w_A = (q_A × p_A) / (q_A × p_A + q_B × p_B)
+</code></pre>
+<p>Where:<br />
+- <strong>MV_A</strong> = Market Value of Asset A<br />
+- <strong>q_A</strong> = Number of shares of stock A<br />
+- <strong>p_A</strong> = Share price of stock A<br />
+- <strong>q_B</strong> = Number of shares of stock B<br />
+- <strong>p_B</strong> = Share price of stock B</p>
+<p><strong>Alternative Formula for Portfolio Return:</strong></p>
+<p>Using shares and prices:</p>
+<pre><code>r_P = (q_A × p_A × r_A + q_B × p_B × r_B) / (q_A × p_A + q_B × p_B)
+</code></pre>
+<p><strong>Example 4: Portfolio Return from Shares and Prices</strong></p>
+<p><strong>Scenario:</strong><br />
+- You own 100 shares of Stock A at $50 per share<br />
+- You own 200 shares of Stock B at $30 per share<br />
+- Expected return of Stock A: <code>r_A = 8%</code><br />
+- Expected return of Stock B: <code>r_B = 12%</code></p>
+<p><strong>Step 1: Calculate Market Values</strong></p>
+<pre><code>MV_A = 100 × $50 = $5,000
+MV_B = 200 × $30 = $6,000
+Total Portfolio Value = $5,000 + $6,000 = $11,000
+</code></pre>
+<p><strong>Step 2: Calculate Weights</strong></p>
+<pre><code>w_A = $5,000 / $11,000 = 0.4545 (45.45%)
+w_B = $6,000 / $11,000 = 0.5455 (54.55%)
+</code></pre>
+<p><strong>Step 3: Calculate Portfolio Return</strong></p>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+r_P = 0.4545 × 8% + 0.5455 × 12%
+r_P = 3.636% + 6.546%
+r_P = 10.182%
+</code></pre>
+<p><strong>Or using the alternative formula:</strong></p>
+<pre><code>r_P = (100 × $50 × 8% + 200 × $30 × 12%) / (100 × $50 + 200 × $30)
+r_P = ($400 + $720) / $11,000
+r_P = $1,120 / $11,000
+r_P = 10.182%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 10.18%.</p>
+<hr />
+<h2>2. Portfolio Standard Deviation</h2>
+<h3>2.1 Introduction to Portfolio Variance</h3>
+<p>The formula for portfolio variance is more complex than for portfolio return because it must account for how the assets move together (or don't move together).</p>
+<h3>2.2 Portfolio Variance Formula (Two Assets)</h3>
+<p><strong>Formula for Portfolio Variance:</strong></p>
+<p>For a two-asset portfolio:</p>
+<pre><code>σ_P² = w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B
+</code></pre>
+<p>Where:<br />
+- <strong>σ_P²</strong> = Portfolio variance<br />
+- <strong>σ_P</strong> = Portfolio standard deviation (volatility)<br />
+- <strong>w_A, w_B</strong> = Weights of assets A and B in the portfolio<br />
+- <strong>σ_A, σ_B</strong> = Standard deviations (volatilities) of assets A and B<br />
+- <strong>σ_A², σ_B²</strong> = Variances of assets A and B<br />
+- <strong>ρ_A,B</strong> = Correlation coefficient between returns of assets A and B</p>
+<p><strong>Formula for Portfolio Standard Deviation:</strong></p>
+<p>Taking the square root of variance:</p>
+<pre><code>σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+</code></pre>
+<h3>2.3 Understanding the Three Terms</h3>
+<p><strong>First Term: <code>w_A² × σ_A²</code></strong><br />
+- Represents the variance contribution from stock A<br />
+- The coefficient is the weight <strong>squared</strong> (not just the weight) because we're calculating variance<br />
+- Always positive (any number squared is positive)</p>
+<p><strong>Second Term: <code>w_B² × σ_B²</code></strong><br />
+- Represents the variance contribution from stock B<br />
+- Also always positive</p>
+<p><strong>Third Term: <code>2 × ρ_A,B × w_A × w_B × σ_A × σ_B</code></strong><br />
+- Represents the <strong>interaction</strong> or <strong>covariance</strong> between the two stocks<br />
+- Contains five inputs: correlation (<code>ρ_A,B</code>), two weights (<code>w_A</code>, <code>w_B</code>), and two standard deviations (<code>σ_A</code>, <code>σ_B</code>)<br />
+- This is the <strong>key term</strong> that makes portfolio variance different from a simple weighted average</p>
+<h3>2.4 The Role of Correlation</h3>
+<p><strong>Critical Insight:</strong> The correlation coefficient (<code>ρ_A,B</code>) is the <strong>only</strong> number in the entire formula that does <strong>not</strong> have to be positive (assuming positive weights and standard deviations).</p>
+<p><strong>Correlation can be:</strong><br />
+- <strong>Positive</strong> (0 &lt; ρ ≤ 1): Assets tend to move in the same direction<br />
+- <strong>Zero</strong> (ρ = 0): Assets move independently<br />
+- <strong>Negative</strong> (-1 ≤ ρ &lt; 0): Assets tend to move in opposite directions</p>
+<p><strong>For Long-Only Portfolios:</strong> We assume all weights and standard deviations are positive, so correlation is the only factor that can reduce portfolio variance below a simple weighted average.</p>
+<h3>2.5 Example: Portfolio Standard Deviation</h3>
+<p><strong>Scenario:</strong> An equally weighted portfolio between Asset A and Asset B.</p>
+<p><strong>Given:</strong><br />
+- <code>w_A = 0.50</code> (50%)<br />
+- <code>w_B = 0.50</code> (50%)<br />
+- <code>r_A = 5%</code><br />
+- <code>r_B = 11%</code><br />
+- <code>σ_A = 3%</code><br />
+- <code>σ_B = 8%</code><br />
+- <code>ρ_A,B = 0.70</code> (correlation = 0.70)</p>
+<p><strong>Question:</strong> What is the portfolio standard deviation?</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+
+σ_P = √(0.50² × 0.03² + 0.50² × 0.08² + 2 × 0.70 × 0.50 × 0.50 × 0.03 × 0.08)
+
+σ_P = √(0.25 × 0.0009 + 0.25 × 0.0064 + 2 × 0.70 × 0.25 × 0.0024)
+
+σ_P = √(0.000225 + 0.0016 + 0.00084)
+
+σ_P = √(0.002665)
+
+σ_P = 0.05162 = 5.162%
+</code></pre>
+<p><strong>Answer:</strong> The portfolio standard deviation is 5.162%.</p>
+<p><strong>Key Observation:</strong> Notice that 5.162% is:<br />
+- Less than the weighted average of standard deviations: <code>0.50 × 3% + 0.50 × 8% = 5.5%</code><br />
+- Less than the standard deviation of Asset B alone (8%)<br />
+- Greater than the standard deviation of Asset A alone (3%)</p>
+<p>This demonstrates the <strong>diversification benefit</strong> - combining assets reduces portfolio risk below a simple weighted average.</p>
+<hr />
+<h2>3. Portfolio Return and Variance</h2>
+<h3>3.1 General Applicability</h3>
+<p>The methods for calculating returns and variance are <strong>not stock-specific</strong> and can be applied to any asset class (bonds, commodities, real estate, etc.).</p>
+<h3>3.2 Portfolio Weights</h3>
+<p><strong>Definition:</strong> Weights represent <strong>proportions of market value</strong> and should reflect the appropriate market value at a given time.</p>
+<p><strong>Formula for Weight:</strong></p>
+<pre><code>w_A = MV_A / (MV_A + MV_B)
+</code></pre>
+<p>Or:</p>
+<pre><code>w_A = (q_A × p_A) / (q_A × p_A + q_B × p_B)
+</code></pre>
+<p><strong>Important:</strong> Weights must be calculated using <strong>current market values</strong>, not historical purchase prices.</p>
+<h3>3.3 Mark-to-Market vs Mark-to-Model</h3>
+<p><strong>Mark-to-Market:</strong><br />
+- Valuing a security or position at its <strong>current market price</strong><br />
+- Uses official closing prices from exchanges for readily observable assets (e.g., stocks)<br />
+- Provides a correct price each day<br />
+- Essential for computing returns and volatilities</p>
+<p><strong>Mark-to-Model:</strong><br />
+- Valuing an asset using a <strong>financial model</strong> when observable market prices are not available<br />
+- Used for assets like real estate, complex derivatives, or OTC instruments<br />
+- A model is needed to indicate the price, potentially daily<br />
+- <strong>Critical:</strong> Without a consistent price series, it is <strong>not possible to compute returns, let alone volatilities</strong></p>
+<p><strong>Key Insight:</strong> For portfolio calculations, we need consistent, daily price data. This is straightforward for exchange-traded stocks but requires modeling for other asset classes.</p>
+<h3>3.4 Global Market Considerations</h3>
+<p><strong>The Problem:</strong> In a global market, different exchanges open and close at different times.</p>
+<p><strong>The Solution:</strong> To ensure precision and consistency for computing returns across different assets/regions, find a <strong>single, agreed-upon time</strong> for calculations.</p>
+<p><strong>Common Reference:</strong> The <strong>close of business London time</strong> (or <strong>Greenwich Mean Time, GMT</strong>) is often used as a standard reference point.</p>
+<p><strong>Why This Matters:</strong> If you're calculating portfolio returns for assets traded in New York, Tokyo, and London, you need to use prices from the same point in time to ensure accurate correlation and return calculations.</p>
+<hr />
+<h2>4. Coefficient of Variation for Portfolios</h2>
+<h3>4.1 Definition</h3>
+<p>The <strong>Coefficient of Variation (CV)</strong> is a stock's volatility divided by its expected return. The same concept applies to a portfolio.</p>
+<p><strong>Formula for Portfolio Coefficient of Variation:</strong></p>
+<pre><code>CV_P = σ_P / r_P
+</code></pre>
+<p>Where:<br />
+- <strong>CV_P</strong> = Coefficient of Variation of the portfolio<br />
+- <strong>σ_P</strong> = Portfolio standard deviation (volatility)<br />
+- <strong>r_P</strong> = Portfolio expected return</p>
+<h3>4.2 Interpretation</h3>
+<p>The CV helps compare portfolios by indicating the <strong>"number of volatility points we pay per unit of return."</strong></p>
+<ul>
+<li><strong>Lower CV</strong> = Better "bang for the buck" (more return per unit of risk)</li>
+<li><strong>Higher CV</strong> = Less efficient risk-return trade-off</li>
+</ul>
+<p><strong>Important:</strong> CV is used for <strong>relative comparisons</strong> between portfolios or securities, not as an absolute measure.</p>
+<h3>4.3 Example: Portfolio Coefficient of Variation</h3>
+<p><strong>Using data from previous examples:</strong><br />
+- Portfolio return: <code>r_P = 8%</code> (from Example 2)<br />
+- Portfolio standard deviation: <code>σ_P = 5.162%</code> (from Section 2.5)</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>CV_P = σ_P / r_P
+CV_P = 5.162% / 8%
+CV_P = 0.645
+</code></pre>
+<p><strong>Answer:</strong> The portfolio Coefficient of Variation is 0.645.</p>
+<p><strong>Comparison with Individual Assets:</strong></p>
+<p><strong>Security B alone:</strong></p>
+<pre><code>CV_B = σ_B / r_B
+CV_B = 8% / 11%
+CV_B = 0.727
+</code></pre>
+<p><strong>Interpretation:</strong> The portfolio (CV = 0.645) has a <strong>lower "vol per unit of return cost"</strong> than Stock B alone (CV = 0.727). This means the portfolio offers a better risk-return relationship than holding Stock B individually.</p>
+<hr />
+<h2>5. Portfolio Sharpe Ratio</h2>
+<h3>5.1 Definition</h3>
+<p>The <strong>Sharpe Ratio for a portfolio</strong> measures the excess return per unit of risk (volatility).</p>
+<p><strong>Formula for Portfolio Sharpe Ratio:</strong></p>
+<pre><code>SR_P = (r_P - r_rf) / σ_P
+</code></pre>
+<p>Where:<br />
+- <strong>SR_P</strong> = Sharpe Ratio of the portfolio<br />
+- <strong>r_P</strong> = Portfolio return<br />
+- <strong>r_rf</strong> = Risk-free rate<br />
+- <strong>σ_P</strong> = Portfolio volatility (standard deviation)</p>
+<h3>5.2 Interpretation</h3>
+<ul>
+<li><strong>Higher Sharpe Ratio</strong> = Better risk-adjusted return</li>
+<li>The Sharpe Ratio tells us how much excess return we earn per unit of risk taken</li>
+</ul>
+<h3>5.3 Example: Portfolio Sharpe Ratio</h3>
+<p><strong>Given:</strong><br />
+- Portfolio return: <code>r_P = 8%</code><br />
+- Portfolio standard deviation: <code>σ_P = 5.162%</code><br />
+- Risk-free rate: <code>r_rf = 1%</code></p>
+<p><strong>Calculation:</strong></p>
+<pre><code>SR_P = (r_P - r_rf) / σ_P
+SR_P = (8% - 1%) / 5.162%
+SR_P = 7% / 5.162%
+SR_P = 1.356
+</code></pre>
+<p><strong>Answer:</strong> The portfolio Sharpe Ratio is 1.356.</p>
+<p><strong>Comparison with Individual Assets:</strong></p>
+<p><strong>Stock A:</strong></p>
+<pre><code>SR_A = (r_A - r_rf) / σ_A
+SR_A = (5% - 1%) / 3%
+SR_A = 4% / 3%
+SR_A = 1.333
+</code></pre>
+<p><strong>Stock B:</strong></p>
+<pre><code>SR_B = (r_B - r_rf) / σ_B
+SR_B = (11% - 1%) / 8%
+SR_B = 10% / 8%
+SR_B = 1.25
+</code></pre>
+<p><strong>Key Insight:</strong> The portfolio (SR = 1.356) has a <strong>higher Sharpe ratio</strong> than Stock A alone (SR = 1.333) and Stock B alone (SR = 1.25). This indicates that the portfolio offers a better return per unit of risk/volatility than either individual stock, demonstrating the <strong>diversification benefit</strong>.</p>
+<hr />
+<h2>6. Portfolio Return and Standard Deviation (Revisited)</h2>
+<h3>6.1 Linearity of Portfolio Return</h3>
+<p><strong>Key Property:</strong> Portfolio return is <strong>linear</strong> with respect to the returns of individual assets.</p>
+<p><strong>For a two-asset portfolio</strong> (where weights are non-negative and sum to 1):<br />
+- The portfolio return will always be <strong>between</strong> the returns of the two individual assets<br />
+- If one asset's weight is zero, the portfolio return equals the return of the other asset</p>
+<p><strong>Even with negative weights:</strong> The linearity property still holds, though the portfolio return can exceed the return of either individual asset.</p>
+<h3>6.2 Non-Linearity of Portfolio Standard Deviation</h3>
+<p><strong>Key Property:</strong> Portfolio standard deviation is <strong>non-linear</strong>.</p>
+<p><strong>Two reasons for non-linearity:</strong></p>
+<ol>
+<li>
+<p><strong>Square Root:</strong> The summation within the formula is under a <strong>square root sign</strong>, which introduces non-linearity</p>
+</li>
+<li>
+<p><strong>Covariance Term:</strong> There is a <strong>third term</strong> (the covariance term, involving correlation) that becomes active whenever correlation is non-zero. This makes portfolio variance a non-linear function of individual variances</p>
+</li>
+</ol>
+<p><strong>Implication:</strong> You cannot simply take a weighted average of individual standard deviations to get portfolio standard deviation. The correlation term fundamentally changes the calculation.</p>
+<h3>6.3 Impact of Negative Correlation</h3>
+<p><strong>Key Concept:</strong> When two assets are <strong>negatively correlated</strong>, they tend to move in <strong>opposite directions</strong> (e.g., one increases while the other decreases). This opposing movement helps to <strong>reduce the volatility</strong> of the overall portfolio.</p>
+<h3>6.4 Example: Portfolio with Negative Correlation</h3>
+<p><strong>Scenario:</strong> A portfolio equally weighted between Asset A and Asset B.</p>
+<p><strong>Given:</strong><br />
+- <code>w_A = 0.50</code><br />
+- <code>w_B = 0.50</code><br />
+- <code>σ_A = 3%</code><br />
+- <code>σ_B = 8%</code><br />
+- <code>ρ_A,B = -0.80</code> (strong negative correlation)</p>
+<p><strong>Question:</strong> What is the portfolio standard deviation?</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+
+σ_P = √(0.50² × 0.03² + 0.50² × 0.08² + 2 × (-0.80) × 0.50 × 0.50 × 0.03 × 0.08)
+
+σ_P = √(0.25 × 0.0009 + 0.25 × 0.0064 + 2 × (-0.80) × 0.25 × 0.0024)
+
+σ_P = √(0.000225 + 0.0016 - 0.00096)
+
+σ_P = √(0.000865)
+
+σ_P = 0.0294 = 2.94%
+</code></pre>
+<p><strong>Answer:</strong> The portfolio standard deviation is 2.94%.</p>
+<p><strong>Key Observations:</strong><br />
+- The portfolio volatility (2.94%) is <strong>lower than both</strong> individual volatilities (3% and 8%)<br />
+- This is possible <strong>only because of negative correlation</strong><br />
+- The negative correlation term (<code>-0.00096</code>) reduces the portfolio variance significantly</p>
+<h3>6.5 Hedging Through Negative Correlation</h3>
+<p><strong>Definition:</strong> Using <strong>negatively correlated assets</strong> is a way to reduce overall risk. One asset effectively <strong>"hedges"</strong> the other.</p>
+<p><strong>Critical Insight:</strong> <strong>Negative correlation is the only way</strong> the variance of a long-only portfolio can be less than the variance of each individual security.</p>
+<p><strong>Example:</strong> In the example above, with <code>ρ = -0.80</code>, the portfolio volatility (2.94%) is lower than even the less volatile asset (Asset A at 3%). This demonstrates powerful diversification benefits.</p>
+<h3>6.6 Generalization to N Assets</h3>
+<p>While our discussion simplifies to two assets for clarity, the underlying concepts and formulas can easily be extended to a portfolio consisting of <strong>N assets</strong>.</p>
+<p><strong>General Portfolio Return Formula:</strong></p>
+<pre><code>r_P = w₁r₁ + w₂r₂ + ... + w_N r_N
+</code></pre>
+<p>Or using summation notation:</p>
+<pre><code>r_P = Σ(i=1 to N) w_i × r_i
+</code></pre>
+<p><strong>General Portfolio Standard Deviation Formula:</strong></p>
+<pre><code>σ_P = √(Σ(i=1 to N) Σ(j=1 to N) w_i × w_j × σ_i × σ_j × ρ_i,j)
+</code></pre>
+<p>Where:<br />
+- <strong>N</strong> = Total number of assets in the portfolio<br />
+- <strong>w_i, w_j</strong> = Weights of assets i and j<br />
+- <strong>σ_i, σ_j</strong> = Standard deviations of assets i and j<br />
+- <strong>ρ_i,j</strong> = Correlation between assets i and j</p>
+<p><strong>Note:</strong> In the Portfolio Management course, these formulas will be expressed using vectors and matrices for computational efficiency.</p>
+<hr />
+<h2>7. Conclusion</h2>
+<p>In this lesson, we examined the returns and standard deviations of portfolios. We discovered the "magic" involved when using portfolios compared to individual stocks: <strong>adding more stocks seems to get good returns but without as high of a risk</strong>.</p>
+<p><strong>Key Takeaways:</strong></p>
+<ol>
+<li>
+<p><strong>Portfolio Return</strong> is a <strong>weighted average</strong> of individual asset returns and is <strong>linear</strong> with respect to individual returns.</p>
+</li>
+<li>
+<p><strong>Portfolio Standard Deviation</strong> is <strong>non-linear</strong> and depends critically on <strong>correlation</strong> between assets.</p>
+</li>
+<li>
+<p><strong>Correlation</strong> is the key player that shapes portfolio risk. Negative correlation can reduce portfolio volatility below that of individual assets.</p>
+</li>
+<li>
+<p><strong>Portfolio Performance Metrics</strong> (CV and Sharpe Ratio) help us compare portfolios and individual securities on a risk-adjusted basis.</p>
+</li>
+<li>
+<p><strong>Advanced Strategies</strong> like short selling and leveraging can enhance returns but also magnify risks.</p>
+</li>
+</ol>
+<p><strong>The key player will be correlation.</strong> In the next lesson, we will closely examine the role correlation plays in shaping those returns.</p>
+<hr />
+<h2>Key Formulas Summary</h2>
+<h3>Portfolio Return</h3>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+</code></pre>
+<h3>Portfolio Standard Deviation (Two Assets)</h3>
+<pre><code>σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+</code></pre>
+<h3>Portfolio Coefficient of Variation</h3>
+<pre><code>CV_P = σ_P / r_P
+</code></pre>
+<h3>Portfolio Sharpe Ratio</h3>
+<pre><code>SR_P = (r_P - r_rf) / σ_P
+</code></pre>
+<h3>Portfolio Weight</h3>
+<pre><code>w_A = MV_A / (MV_A + MV_B) = (q_A × p_A) / (q_A × p_A + q_B × p_B)
+</code></pre>
+<hr />
+<h2>Study Tips</h2>
+<ol>
+<li>
+<p><strong>Practice with different correlation values:</strong> Try calculating portfolio standard deviation with ρ = 1.0, ρ = 0.0, and ρ = -1.0 to see how correlation affects portfolio risk.</p>
+</li>
+<li>
+<p><strong>Understand the difference:</strong> Portfolio return is linear (weighted average), but portfolio standard deviation is non-linear (due to correlation).</p>
+</li>
+<li>
+<p><strong>Visualize correlation:</strong> Positive correlation means assets move together; negative correlation means they move in opposite directions.</p>
+</li>
+<li>
+<p><strong>Remember the constraint:</strong> Portfolio weights must sum to 1 (or 100%) for long-only portfolios.</p>
+</li>
+<li>
+<p><strong>Mark-to-market is essential:</strong> Without consistent daily prices, you cannot calculate returns or volatilities accurately.</p>
+</li>
+</ol>

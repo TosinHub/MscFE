@@ -1,0 +1,278 @@
+<!-- Interest Calculator Component -->
+<div class="interest-calculator-container">
+    <h2>Interactive Interest Calculator</h2>
+    <p class="calculator-intro">Calculate simple interest, compound interest, present value, future value, and more. Explore different compounding frequencies and edge cases.</p>
+
+    <div class="calculator-tabs">
+        <button class="tab-btn active" onclick="switchInterestTab('future-value'); return false;">Future Value</button>
+        <button class="tab-btn" onclick="switchInterestTab('present-value'); return false;">Present Value</button>
+        <button class="tab-btn" onclick="switchInterestTab('interest-rate'); return false;">Find Interest Rate</button>
+        <button class="tab-btn" onclick="switchInterestTab('time'); return false;">Find Time Period</button>
+        <button class="tab-btn" onclick="switchInterestTab('compounding'); return false;">Compounding Comparison</button>
+        <button class="tab-btn" onclick="switchInterestTab('real-rate'); return false;">Real vs Nominal Rate</button>
+        <button class="tab-btn" onclick="switchInterestTab('forward-rate'); return false;">Forward Rate</button>
+    </div>
+
+    <!-- Future Value Calculator -->
+    <div id="futureValueCalc" class="calculator-panel active">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="fvPrincipal">Principal Amount ($)</label>
+                <input type="number" id="fvPrincipal" value="10000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="fvRate">Annual Interest Rate (%)</label>
+                <input type="number" id="fvRate" value="5" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="fvTime">Time Period (years)</label>
+                <input type="number" id="fvTime" value="10" step="0.5" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="fvType">Interest Type</label>
+                <select id="fvType">
+                    <option value="simple">Simple Interest</option>
+                    <option value="compound" selected>Compound Interest</option>
+                    <option value="continuous">Continuous Compounding</option>
+                </select>
+            </div>
+            <div class="form-group" id="fvCompoundingGroup">
+                <label for="fvCompounding">Compounding Frequency</label>
+                <select id="fvCompounding">
+                    <option value="1">Annual</option>
+                    <option value="2" selected>Semi-Annual</option>
+                    <option value="4">Quarterly</option>
+                    <option value="12">Monthly</option>
+                    <option value="52">Weekly</option>
+                    <option value="365">Daily</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.calculateFutureValue()">Calculate</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetFutureValue()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Future Value</div>
+                <div class="result-value" id="fvResult">$0.00</div>
+            </div>
+            <div class="result-breakdown" id="fvBreakdown"></div>
+            <div class="result-chart" id="fvChart"></div>
+        </div>
+    </div>
+
+    <!-- Present Value Calculator -->
+    <div id="presentValueCalc" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="pvFutureValue">Future Value ($)</label>
+                <input type="number" id="pvFutureValue" value="20000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="pvRate">Annual Interest Rate (%)</label>
+                <input type="number" id="pvRate" value="6" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="pvTime">Time Period (years)</label>
+                <input type="number" id="pvTime" value="5" step="0.5" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="pvCompounding">Compounding Frequency</label>
+                <select id="pvCompounding">
+                    <option value="1">Annual</option>
+                    <option value="2" selected>Semi-Annual</option>
+                    <option value="4">Quarterly</option>
+                    <option value="12">Monthly</option>
+                    <option value="365">Daily</option>
+                    <option value="continuous">Continuous</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.calculatePresentValue()">Calculate</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetPresentValue()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Present Value</div>
+                <div class="result-value" id="pvResult">$0.00</div>
+            </div>
+            <div class="result-breakdown" id="pvBreakdown"></div>
+        </div>
+    </div>
+
+    <!-- Find Interest Rate Calculator -->
+    <div id="interestRateCalc" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="irPresentValue">Present Value ($)</label>
+                <input type="number" id="irPresentValue" value="10000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="irFutureValue">Future Value ($)</label>
+                <input type="number" id="irFutureValue" value="20000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="irTime">Time Period (years)</label>
+                <input type="number" id="irTime" value="10" step="0.5" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="irCompounding">Compounding Frequency</label>
+                <select id="irCompounding">
+                    <option value="1">Annual</option>
+                    <option value="2" selected>Semi-Annual</option>
+                    <option value="4">Quarterly</option>
+                    <option value="12">Monthly</option>
+                    <option value="365">Daily</option>
+                    <option value="continuous">Continuous</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.calculateInterestRate()">Calculate</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetInterestRate()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Interest Rate</div>
+                <div class="result-value" id="irResult">0.00%</div>
+            </div>
+            <div class="result-breakdown" id="irBreakdown"></div>
+        </div>
+    </div>
+
+    <!-- Find Time Period Calculator -->
+    <div id="timeCalc" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="timePrincipal">Principal ($)</label>
+                <input type="number" id="timePrincipal" value="10000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="timeFutureValue">Future Value ($)</label>
+                <input type="number" id="timeFutureValue" value="20000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="timeRate">Annual Interest Rate (%)</label>
+                <input type="number" id="timeRate" value="7" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="timeCompounding">Compounding Frequency</label>
+                <select id="timeCompounding">
+                    <option value="1">Annual</option>
+                    <option value="2" selected>Semi-Annual</option>
+                    <option value="4">Quarterly</option>
+                    <option value="12">Monthly</option>
+                    <option value="365">Daily</option>
+                    <option value="continuous">Continuous</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.calculateTime()">Calculate</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetTime()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Time Period</div>
+                <div class="result-value" id="timeResult">0.00 years</div>
+            </div>
+            <div class="result-breakdown" id="timeBreakdown"></div>
+        </div>
+    </div>
+
+    <!-- Compounding Comparison Calculator -->
+    <div id="compoundingCalc" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="compPrincipal">Principal Amount ($)</label>
+                <input type="number" id="compPrincipal" value="10000" step="100" min="0">
+            </div>
+            <div class="form-group">
+                <label for="compRate">Annual Interest Rate (%)</label>
+                <input type="number" id="compRate" value="6" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="compTime">Time Period (years)</label>
+                <input type="number" id="compTime" value="10" step="0.5" min="0" max="100">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.compareCompounding()">Compare</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetCompounding()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-comparison-table" id="compComparison"></div>
+        </div>
+    </div>
+
+    <!-- Real vs Nominal Rate Calculator -->
+    <div id="realRateCalc" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="realNominalRate">Nominal Interest Rate (%)</label>
+                <input type="number" id="realNominalRate" value="5" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="realInflation">Inflation Rate (%)</label>
+                <input type="number" id="realInflation" value="3" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.calculateRealRate()">Calculate</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetRealRate()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Real Interest Rate (Exact)</div>
+                <div class="result-value" id="realRateExact">0.00%</div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">Real Interest Rate (Approximate)</div>
+                <div class="result-value" id="realRateApprox">0.00%</div>
+            </div>
+            <div class="result-breakdown" id="realRateBreakdown"></div>
+        </div>
+    </div>
+
+    <!-- Forward Rate Calculator -->
+    <div id="forwardRateCalc" class="calculator-panel">
+        <div class="calculator-form">
+            <div class="form-group">
+                <label for="forwardRate1">Spot Rate at t₁ (%)</label>
+                <input type="number" id="forwardRate1" value="4" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="forwardTime1">Time t₁ (years)</label>
+                <input type="number" id="forwardTime1" value="1" step="0.5" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="forwardRate2">Spot Rate at t₂ (%)</label>
+                <input type="number" id="forwardRate2" value="5" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="forwardTime2">Time t₂ (years)</label>
+                <input type="number" id="forwardTime2" value="2" step="0.5" min="0" max="100">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="interestCalculator.calculateForwardRate()">Calculate</button>
+                <button class="btn btn-outline" onclick="interestCalculator.resetForwardRate()">Reset</button>
+            </div>
+        </div>
+
+        <div class="calculator-result">
+            <div class="result-box">
+                <div class="result-label">Forward Rate (f_{t₁,t₂})</div>
+                <div class="result-value" id="forwardRateResult">0.00%</div>
+            </div>
+            <div class="result-breakdown" id="forwardRateBreakdown"></div>
+        </div>
+    </div>
+</div>

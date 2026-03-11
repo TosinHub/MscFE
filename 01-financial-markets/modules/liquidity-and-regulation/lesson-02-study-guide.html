@@ -1,0 +1,248 @@
+<p>This lesson builds on Lesson 1 by going deeper into <strong>credit risk</strong>: how to use the 5 Cs when evaluating <strong>mortgage pool characteristics</strong> for MBS, the <strong>seniority of first and second liens</strong>, the link between <strong>LTV/DTI and default rates</strong>, and the <strong>option-like payoffs</strong> of non-recourse mortgages. It then introduces <strong>model risk</strong>, the key credit risk <strong>formulae</strong> (PD, LGD, EAD, EL, recovery rate), <strong>information asymmetry</strong> and <strong>moral hazard</strong> (including “liar loans” and no-doc lending), <strong>conflicts of interest</strong> (e.g. rating agencies), and <strong>regulation</strong> (e.g. Dodd-Frank, leverage). A later lesson will cover <strong>credit spread</strong>, <strong>rating–PD</strong> relationships, and <strong>liquidity risk</strong> quantification.</p>
+<hr />
+<h2>1. First and Second Liens' Seniority</h2>
+<h3>1.1 Why Lien Position Matters for MBS Investors</h3>
+<ul>
+<li>For an <strong>MBS investor</strong> reviewing the mortgage pool, <strong>lien position</strong> is a critical part of <strong>collateral</strong> quality.</li>
+<li>The <strong>lender of a second-lien loan</strong> only benefits if the value of the <strong>collateral</strong> (the house) <strong>exceeds the amount of the first-lien loan</strong>. If the borrower defaults, the first-lien lender is repaid first from the sale proceeds; the second-lien lender receives only what is left.</li>
+<li><strong>First-lien (primary mortgage)</strong> = <strong>senior</strong> to the second lien.  </li>
+<li><strong>Second-lien (e.g. home equity loan)</strong> = <strong>subordinated</strong> to the first lien.</li>
+</ul>
+<h3>1.2 Definitions</h3>
+<ul>
+<li><strong>First lien (primary mortgage):</strong> Secured by the mortgage and has <strong>priority of payment</strong> over any other liens. In default, it is paid first from the sale of the house.</li>
+<li><strong>Second lien (secondary mortgage):</strong> Also secured by the mortgage but has <strong>lower priority</strong> than the first lien. It is paid only after the first lien is satisfied.</li>
+</ul>
+<h3>1.3 Default Scenario: Payment Waterfall</h3>
+<p>If the <strong>borrower defaults</strong>, the <strong>proceeds from the sale of the house</strong> are used in this order:</p>
+<ol>
+<li><strong>First-lien lender</strong> – paid in full (or as much as possible).</li>
+<li><strong>Second-lien lender</strong> – paid from any <strong>remaining</strong> proceeds.</li>
+<li><strong>Borrower</strong> – receives any funds left after both liens are paid.</li>
+</ol>
+<p><strong>Takeaway:</strong> The <strong>first lien is senior</strong> to the second lien: the first-lien creditor has <strong>priority</strong> to the value of the collateral. For an MBS investor, a pool where <strong>almost all loans are first-lien</strong> is <strong>better collateral</strong> than a pool with a higher proportion of second-lien loans.</p>
+<hr />
+<h2>2. Default Rates by LTV and DTI</h2>
+<h3>2.1 Relationship to Default Probability</h3>
+<ul>
+<li><strong>High LTV</strong> (especially as it approaches 100%, i.e. little or no down payment) is associated with <strong>higher probability of default (PD)</strong>.</li>
+<li><strong>Higher debt-service-to-income (DTI)</strong> is also associated with <strong>higher PD</strong>.</li>
+</ul>
+<p>These relationships are supported by empirical work (e.g. loan-level data). The lesson references <strong>Figure 1: Default Rates by LTV and DTI</strong>, with separate curves for <strong>NHG (National Mortgage Guarantee)</strong> and <strong>non-NHG</strong> loans.</p>
+<h3>2.2 What the Graphs Show (Conceptually)</h3>
+<ul>
+<li><strong>Graph A – By originating loan-to-value:</strong> As the <strong>originating LTV ratio</strong> increases (e.g. from 0.3 to 1.1), <strong>default probability</strong> increases. <strong>Non-NHG</strong> loans show <strong>higher default rates</strong> than <strong>NHG</strong> loans at the same LTV, with <strong>95% confidence bands</strong> around the curves.</li>
+<li><strong>Graph B – By debt-service-to-income:</strong> As the <strong>debt service to income ratio</strong> increases (e.g. from 0 to 0.20), <strong>default probability</strong> increases. Again, <strong>non-NHG</strong> &gt; <strong>NHG</strong> for a given DTI.</li>
+</ul>
+<p><strong>Source (example):</strong> de Haan &amp; Mastrogiacomo, “Loan to Value Caps and Government-Backed Mortgage Insurance: Loan-Level Evidence from Dutch Residential Mortgages,” <em>De Economist</em>, 2020.</p>
+<p><strong>Implication for analysis:</strong> When comparing MBS pools or individual loans, <strong>lower LTV</strong> and <strong>lower DTI</strong> (all else equal) imply <strong>lower default risk</strong>. <strong>Government-backed or guaranteed</strong> loans (e.g. NHG) tend to have <strong>lower observed default rates</strong> than otherwise similar non-guaranteed loans.</p>
+<hr />
+<h2>3. Non-Linearity: Non-Recourse Mortgage and the Short Put Analogy</h2>
+<h3>3.1 Non-Recourse Mortgages</h3>
+<ul>
+<li>In a <strong>non-recourse</strong> loan, the <strong>lender’s claim is limited to the collateral</strong> (the house). The lender generally <strong>cannot pursue the borrower’s other assets</strong> for a shortfall.</li>
+<li>This makes it <strong>easier</strong> for borrowers (especially on <strong>second homes</strong> or <strong>investment properties</strong>) to <strong>default</strong> without losing other assets. In that sense, <strong>borrower capital</strong> (other assets) is <strong>less relevant</strong> for the lender than in a recourse loan.</li>
+</ul>
+<h3>3.2 Non-Linearity and the Short Put</h3>
+<ul>
+<li>The <strong>non-recourse</strong> feature introduces <strong>non-linearity</strong> into the <strong>lender’s</strong> profit-and-loss profile. This is similar to the <strong>non-linearity</strong> of <strong>option</strong> payoffs (see Module 4, Lesson 1).</li>
+<li><strong>Analogy:</strong> The <strong>bank</strong> that makes a non-recourse loan is in a position similar to having <strong>sold a put option</strong> on the house, with strike price equal to the <strong>loan balance</strong>.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<ul>
+<li>Bank lends <strong>$80,000</strong> for a <strong>$100,000</strong> house ($20,000 down payment).</li>
+<li>This is analogous to the <strong>bank having a short put with an $80,000 strike</strong> (on the “underlying” = house value).</li>
+<li>If the <strong>house value falls to $80,000</strong>, many borrowers still keep paying, so <strong>the bank has not lost money yet</strong>. The bank’s P&amp;L is <strong>flat (zero)</strong> when house value is <strong>at or above</strong> the loan amount.</li>
+<li>If the house value <strong>falls below $80,000</strong> and the borrower <strong>defaults and walks away</strong>, the bank’s <strong>loss</strong> increases as the house value falls: <strong>loss ≈ loan − house value</strong> (like the <strong>loss region of a short put</strong> below the strike).</li>
+</ul>
+<h3>3.3 Short Put Payoff Diagram (Figure 3)</h3>
+<ul>
+<li><strong>Horizontal segment (zero P&amp;L):</strong> When <strong>underlying price ≥ strike</strong> (e.g. house value ≥ loan), the short put has <strong>zero</strong> profit/loss (or premium received only if shown).</li>
+<li><strong>Diagonal segment (loss):</strong> When <strong>underlying price &lt; strike</strong>, <strong>loss increases</strong> as the underlying price falls (e.g. <strong>loss = strike − underlying</strong> in intrinsic terms).</li>
+<li>The <strong>strike</strong> in the diagram (e.g. 80) corresponds to the <strong>loan balance</strong>; the <strong>underlying</strong> is the <strong>house value</strong>.</li>
+</ul>
+<p><strong>Use in teaching:</strong> A <strong>short put payoff calculator</strong> and a <strong>non-recourse mortgage P&amp;L simulator</strong> (bank’s perspective) help illustrate this. See <em>CALCULATOR_REQUIREMENTS.md</em>.</p>
+<hr />
+<h2>4. Conditions and Capital in Mortgage Pools</h2>
+<h3>4.1 Conditions: Purpose and Property Type</h3>
+<ul>
+<li><strong>Conditions</strong> (the fifth C) include the <strong>purpose</strong> of the loan and the <strong>type of property</strong>.</li>
+<li><strong>Refinancing:</strong> Replacing an existing mortgage, often to get a <strong>better interest rate</strong>.</li>
+<li><strong>Cash-out refinance:</strong> The borrower <strong>withdraws</strong> additional principal (new loan &gt; old balance). This is often considered a <strong>less desirable condition</strong> for an underlying mortgage in an MBS pool, because it increases leverage (higher LTV/CLTV) and may indicate consumption rather than investment.</li>
+<li><strong>Property type:</strong> Loans for a <strong>primary residence</strong> are generally <strong>lower risk</strong> than loans for a <strong>second home</strong> or for an <strong>investor</strong> (e.g. “flip”). Reasons include: borrowers may be more committed to keeping their primary home; investors may default more readily if the investment sours, especially under <strong>non-recourse</strong> (walk away).</li>
+</ul>
+<h3>4.2 Capital and Non-Recourse</h3>
+<ul>
+<li><strong>Capital</strong> (the borrower’s net worth: money in the bank, securities, other assets) is important to lenders as a <strong>cushion</strong>. However, <strong>mortgages are generally non-recourse</strong>, so the lender <strong>typically cannot seize these other assets</strong> if the borrower defaults. The lender is largely limited to the <strong>collateral</strong> (the house). So “capital” still informs <strong>who gets the loan</strong>, but <strong>recovery</strong> in default is mainly from the <strong>house</strong>.</li>
+</ul>
+<h3>4.3 Using Pool Characteristics for MBS Comparison</h3>
+<ul>
+<li>You can compare <strong>two MBS pools</strong> using summary statistics:</li>
+<li><strong>Percentage of purchase loans</strong> (e.g. 43.3%) vs <strong>refinance</strong> (including cash-out).</li>
+<li><strong>Percentage of primary residence</strong> vs <strong>secondary residence</strong> vs <strong>investor</strong> borrowers.</li>
+<li><strong>Percentage of first-lien</strong> vs <strong>second-lien</strong> loans (see Section 1).</li>
+<li>From a <strong>conditions</strong> (and collateral) perspective, a pool with <strong>more purchase loans</strong>, <strong>more primary residence</strong>, and <strong>more first-lien</strong> is typically <strong>preferable</strong> to one with more refinance/cash-out, second homes, investors, or second liens.</li>
+</ul>
+<hr />
+<h2>5. Model Risk: “All Models Are Wrong but Some Are Useful”</h2>
+<h3>5.1 The Quote and Its Meaning</h3>
+<ul>
+<li><strong>George Box:</strong> “All models are wrong but some are useful.”</li>
+<li>Models depend on <strong>inputs</strong> and <strong>assumptions</strong>. It is important to know <strong>which inputs can be known exactly</strong> and <strong>which must be estimated or calculated</strong>, and to use models <strong>judiciously</strong>.</li>
+</ul>
+<h3>5.2 Key Variables in Credit Risk</h3>
+<ul>
+<li><strong>Probability of Default (PD):</strong> The likelihood that a borrower will <strong>default</strong> on their debt within a given time horizon. Often estimated using <strong>statistical models</strong> and <strong>historical data</strong> (e.g. logistic regression, credit scoring).</li>
+<li><strong>Loss Given Default (LGD):</strong> The <strong>fraction of the exposure</strong> (or the <strong>dollar amount</strong>) that the lender <strong>loses</strong> when a default occurs. For a portfolio, total LGD can be calculated from <strong>cumulative losses</strong> and <strong>total exposure</strong>.</li>
+<li><strong>Exposure at Default (EAD):</strong> The <strong>total value of the loan</strong> (or exposure) that the bank is <strong>exposed to</strong> at the time of default. Example: original loan $1,000,000; at default $700,000 remains outstanding → <strong>EAD = $700,000</strong>.</li>
+<li><strong>Recovery Rate (RR):</strong> The <strong>percentage of each dollar of exposure</strong> that is <strong>recovered</strong> in the event of default. Example: 40% recovery → $0.40 recovered per $1. <strong>LGD</strong> and <strong>RR</strong> are complementary: <strong>LGD = 1 − RR</strong> (when expressed as fractions).</li>
+<li><strong>Expected Loss (EL):</strong><br />
+<strong>EL = PD × LGD × EAD</strong><br />
+  (in currency). This is the <strong>average loss</strong> the institution expects on the loan (or portfolio) from credit risk.</li>
+</ul>
+<p><strong>Use in teaching:</strong> <strong>Expected Loss calculator</strong>, <strong>LGD–RR converter</strong>, <strong>LGD from collateral</strong> (see <em>CALCULATOR_REQUIREMENTS.md</em>).</p>
+<hr />
+<h2>6. LGD and Expected Loss: With and Without Collateral</h2>
+<h3>6.1 LGD in Dollar Terms (Using Recovery Rate)</h3>
+<p>When a <strong>recovery rate</strong> is known or assumed:</p>
+<p><strong>LGD (dollar amount) = EAD × (1 − RR)</strong></p>
+<p>Example: EAD = $320,000, RR = 50% → LGD = $320,000 × 0.5 = <strong>$160,000</strong>.</p>
+<h3>6.2 LGD as a Percentage (With Collateral)</h3>
+<p>When <strong>collateral</strong> is considered, LGD can be derived from <strong>potential sale proceeds</strong> and <strong>outstanding debt</strong>:</p>
+<p><strong>LGD (as percentage) = 1 − (Potential sale proceeds / Outstanding debt)</strong></p>
+<p>Example: Outstanding debt = $320,000; quick-sale estimate of collateral = $190,000.<br />
+LGD = 1 − (190,000 / 320,000) = 1 − 0.59375 ≈ <strong>40.63%</strong>.</p>
+<h3>6.3 Expected Loss (Without Collateral)</h3>
+<p><strong>Expected Loss (dollar) = PD × LGD (dollar)</strong></p>
+<p>Example: PD = 6%, LGD = $160,000 → EL = 0.06 × 160,000 = <strong>$9,600</strong>.</p>
+<h3>6.4 Expected Loss (With Collateral)</h3>
+<p><strong>Expected Loss (dollar) = Outstanding debt × PD × LGD (as decimal)</strong></p>
+<p>Example: $320,000 × 6% × 40.63% ≈ <strong>$7,801</strong>.<br />
+Using collateral (lower LGD) <strong>reduces</strong> expected loss compared to the case where LGD is based only on a generic RR.</p>
+<p><strong>Worked example (from lesson):</strong> Bank loan $400,000 with $200,000 collateral. After 2 years, $320,000 is still owed. PD = 6%. If RR = 50% (ignoring collateral): LGD = $160,000, EL = $9,600. If collateral quick-sale = $190,000: LGD% ≈ 40.63%, EL ≈ $7,801.</p>
+<hr />
+<h2>7. Information Asymmetry and Moral Hazard</h2>
+<h3>7.1 No-Doc and Low-Doc Loans</h3>
+<ul>
+<li><strong>No-doc</strong> and <strong>low-doc</strong> loans are those where the borrower <strong>does not have to provide documented proof</strong> of income and/or assets; they may simply <strong>state</strong> them.</li>
+<li><strong>SIVA (Stated Income, Verified Assets):</strong> Borrower <strong>states</strong> income; <strong>assets are verified</strong>.</li>
+<li><strong>SISA (Stated Income, Stated Assets):</strong> Borrower <strong>states</strong> both income and assets.</li>
+<li><strong>NINA (No Income, No Assets):</strong> No income or asset information provided (lender may still check employment).</li>
+<li><strong>NINJA (No Income, No Job or Assets):</strong> The most extreme: no information on income, job, or assets. The borrower is “silent” on <strong>capacity</strong> and <strong>capital</strong>; the lender relies heavily on <strong>credit score</strong> (a proxy for <strong>character</strong>) and other limited information.</li>
+</ul>
+<p>These are sometimes called <strong>“liar loans”</strong> because borrowers could <strong>overstate</strong> capacity and/or capital. Lenders for such loans rely heavily on <strong>credit score</strong> as an indicator of <strong>character</strong> and creditworthiness.</p>
+<h3>7.2 Informational Friction / Asymmetric Information</h3>
+<ul>
+<li><strong>Asymmetric information</strong> exists when <strong>one party</strong> to a transaction has <strong>more or better information</strong> than the other.</li>
+<li>In no-doc/low-doc lending, the <strong>borrower</strong> knows their true income and assets, but the <strong>lender</strong> does not have verified information. This <strong>informational friction</strong> contributed to the credit crisis.</li>
+</ul>
+<h3>7.3 Moral Hazard</h3>
+<ul>
+<li><strong>Moral hazard</strong> arises when the party with <strong>better information</strong> has an incentive to act in <strong>bad faith</strong> because they do not bear the <strong>full cost</strong> of the risks they take.</li>
+<li><strong>Examples:</strong></li>
+<li><strong>Insurance:</strong> Once insured, people may take less care (e.g. fire safety, car security) because the <strong>insurer</strong> bears the loss.</li>
+<li><strong>Mortgages:</strong> Borrowers might <strong>overstate</strong> income and assets to get a loan. If the mortgage is <strong>non-recourse</strong>, they can <strong>walk away</strong> if the house value falls (e.g. $400,000 loan, house worth $300,000), and the <strong>lender</strong> bears the loss. The borrower does not bear the full cost of the decline.</li>
+</ul>
+<p><strong>Use in teaching:</strong> Calculators for <strong>stated vs verified risk</strong> and <strong>walk-away (non-recourse) loss</strong> (see <em>CALCULATOR_REQUIREMENTS.md</em>).</p>
+<hr />
+<h2>8. Underwater Mortgages and the Long Call (Homeowner’s Equity)</h2>
+<h3>8.1 Underwater</h3>
+<ul>
+<li>A mortgage is <strong>underwater</strong> when the <strong>borrower owes more</strong> than the <strong>current market value</strong> of the home.</li>
+<li>The <strong>borrower’s equity</strong> = <strong>Market value − Loan balance</strong> (can be <strong>negative</strong>).</li>
+<li>The <strong>lender’s potential loss</strong> if the borrower defaults = <strong>max(0, Loan balance − Market value)</strong> (e.g. at least $30,000 in the lesson example).</li>
+</ul>
+<h3>8.2 Homeowner’s Equity as a Long Call</h3>
+<ul>
+<li>The <strong>homeowner’s</strong> position has <strong>non-linear</strong> payoff: <strong>limited downside</strong> (they can walk away in non-recourse) and <strong>unlimited upside</strong> (they benefit from house price appreciation). This is analogous to a <strong>long call option</strong> on the house value, with strike ≈ loan balance.</li>
+<li><strong>Figure 4: Long Call Payoff Diagram</strong> illustrates: <strong>zero or negative P&amp;L</strong> below the strike (e.g. −premium); <strong>positive and increasing P&amp;L</strong> above the strike as the underlying (house value) rises.</li>
+</ul>
+<p><strong>Use in teaching:</strong> <strong>Long call payoff calculator</strong> and <strong>underwater mortgage / lender loss calculator</strong> (see <em>CALCULATOR_REQUIREMENTS.md</em>).</p>
+<hr />
+<h2>9. The Hand That Feeds: Conflicts of Interest and Rating Agencies</h2>
+<h3>9.1 Conflict of Interest in Collateral Valuation</h3>
+<ul>
+<li><strong>Example (Nushi’s loan):</strong> Nushi needs 4,000 NGN and offers her <strong>watch</strong> as collateral. The <strong>lender</strong> does not know her well and must verify the watch’s value. <strong>Nushi has a conflict of interest</strong>: she wants the loan and may <strong>overstate</strong> the value. Relying on her (or non-independent relatives like Obie and Amara) for valuation is <strong>risky</strong>. The lender needs an <strong>independent source</strong> to judge whether the watch is worth <strong>more than the loan amount</strong>.</li>
+</ul>
+<h3>9.2 Rating Agencies</h3>
+<ul>
+<li>Many <strong>creditors and investors</strong> rely on <strong>credit rating agencies</strong> for information on <strong>debt</strong> (including MBS and structured products).</li>
+<li><strong>Conflict of interest:</strong> Rating agencies are <strong>paid by the issuers</strong> of the debt they rate. This can create an incentive to give <strong>favorable ratings</strong> to retain business, potentially <strong>compromising objectivity</strong>.</li>
+<li>References: e.g. “The 2007–2009 Financial Crisis: An Erosion of Ethics”; Banco de Mexico “Financial System Report 2007” (Box 3 on role and reliability of rating agencies).</li>
+</ul>
+<p><strong>Implication:</strong> Investors and lenders should consider <strong>independent</strong> credit analysis and the <strong>limitations</strong> of ratings. See <em>CALCULATOR_REQUIREMENTS.md</em> for tools such as <strong>collateral valuation check</strong> and <strong>independent credit / rating adjustment</strong> (teaching tools).</p>
+<hr />
+<h2>10. Regulation</h2>
+<h3>10.1 Why Regulation?</h3>
+<ul>
+<li><strong>Market complexity</strong> and <strong>information asymmetry</strong> make <strong>government intervention</strong> and <strong>regulation</strong> necessary. The lesson references the <strong>Dodd-Frank Act</strong> as a major <strong>post-crisis</strong> regulatory response.</li>
+</ul>
+<h3>10.2 Excessive Leverage</h3>
+<ul>
+<li><strong>Excessive leverage</strong> (e.g. investment banks holding very high debt relative to equity) was a theme in the crisis.</li>
+<li><strong>Synthetic leverage:</strong> <strong>Derivatives</strong> added another layer of leverage (e.g. large <strong>notional</strong> exposure with limited <strong>capital</strong>). The question of whether regulators could <strong>limit</strong> an investment bank’s leverage (and synthetic leverage) is discussed; <strong>Dodd-Frank</strong> addressed both.</li>
+</ul>
+<h3>10.3 Rating Agencies and Model Risk</h3>
+<ul>
+<li>Regulators and investors care about <strong>rating agencies’</strong>:</li>
+<li><strong>Modeling methodologies</strong></li>
+<li><strong>Track record</strong> (e.g. past performance in <strong>predicting default</strong>)</li>
+<li>Whether regulators could require <strong>transparency</strong> on these is raised. <strong>Model risk</strong> (“all models are wrong but some are useful”) applies to both rating models and internal credit models.</li>
+</ul>
+<h3>10.4 MBS Valuation (Deferred)</h3>
+<ul>
+<li>The lesson states that <strong>formulae</strong> (e.g. PD, LGD, EL) will be used again when building a <strong>valuation model for a hypothetical MBS</strong> in a <strong>later course (Financial Data)</strong>. So <strong>full MBS valuation</strong> is <strong>not</strong> in scope for this lesson; only the <strong>building blocks</strong> (PD, LGD, EAD, EL, LTV, DTI, tranches) are covered here.</li>
+</ul>
+<hr />
+<h2>11. Recall the 5 Cs and Mortgage Pool Characteristics</h2>
+<h3>11.1 Applying the 5 Cs to Pool Data</h3>
+<ul>
+<li><strong>Character:</strong> Delinquencies, bankruptcy, <strong>low credit score</strong> indicate <strong>character</strong> issues.</li>
+<li><strong>Capacity:</strong> <strong>Debt-service-to-income (DTI)</strong> is a key indicator of <strong>capacity</strong>.</li>
+<li>When evaluating an <strong>MBS</strong>, you can use <strong>summary statistics</strong> for the underlying mortgage pool and map them to the 5 Cs.</li>
+</ul>
+<h3>11.2 Example Pool Statistics</h3>
+<ul>
+<li><strong>98.7% first-lien</strong> loans; the rest second-lien (e.g. home equity).</li>
+<li><strong>43.3% purchase</strong> loans; the rest refinance (including cash-out).</li>
+<li><strong>90.7%</strong> mortgagors <strong>occupy as primary residence</strong>; the rest are <strong>investors</strong> or <strong>second homes</strong>.</li>
+</ul>
+<h3>11.3 Combined Loan-to-Value (CLTV)</h3>
+<ul>
+<li><strong>CLTV</strong> = (Sum of <strong>original principal balances of all loans</strong> secured by the property) / <strong>Appraised value</strong>.</li>
+<li>Example: <strong>Average CLTV</strong> in a pool is <strong>80.34%</strong> (implying average <strong>down payment</strong> ~20%). Analysts are told to <strong>pay attention to the proportion of borrowers with more than 80% CLTV</strong> (higher CLTV → higher default risk, all else equal).</li>
+</ul>
+<h3>11.4 LTV and DTI vs Default</h3>
+<ul>
+<li><strong>Mortgage default rates</strong> (non-performance probabilities) are <strong>highly correlated</strong> with:</li>
+<li><strong>LTV ratio</strong></li>
+<li><strong>Credit score</strong></li>
+<li><strong>DTI (debt service to income)</strong></li>
+<li>The lesson references <strong>charts</strong> (e.g. default rates by LTV and by DTI) with an <strong>upward slope</strong>: <strong>higher LTV</strong> and <strong>higher DTI</strong> → <strong>higher default</strong>.</li>
+</ul>
+<p><strong>Use in teaching:</strong> <strong>LTV</strong>, <strong>DTI</strong>, and <strong>CLTV</strong> calculators; <strong>default probability estimator</strong> (LTV/DTI); <strong>MBS pool composition comparator</strong> (see <em>CALCULATOR_REQUIREMENTS.md</em>).</p>
+<hr />
+<h2>12. Next Lesson: Credit Spread and Liquidity Risk</h2>
+<p>The <strong>next lesson</strong> in this module will cover:</p>
+<ul>
+<li>The <strong>broader credit market</strong> (where MBS sits) and <strong>credit risk</strong> (probability of default).</li>
+<li>How <strong>credit spread</strong> reflects credit risk and the <strong>relationship between credit spread and probability of default</strong>.</li>
+<li>How <strong>investors</strong> use <strong>rating agencies</strong> for credit products (e.g. bonds) and the <strong>relationship between credit ratings and probability of default</strong>.</li>
+<li><strong>Liquidity risk</strong> as another key risk in credit (and other) markets, and <strong>ways to quantify</strong> liquidity risk.</li>
+</ul>
+<p><strong>Calculators to build later:</strong> Credit spread calculator; credit rating–to–PD mapping; liquidity risk metrics (see <em>CALCULATOR_REQUIREMENTS.md</em>, Section 10).</p>
+<hr />
+<h2>13. Conclusion</h2>
+<p>This lesson extended <strong>Lesson 1</strong> by:</p>
+<ul>
+<li>Defining <strong>first-lien</strong> and <strong>second-lien</strong> seniority and the <strong>payment waterfall</strong> in default.</li>
+<li>Linking <strong>LTV</strong> and <strong>DTI</strong> to <strong>default rates</strong> (with reference to empirical charts).</li>
+<li>Explaining the <strong>non-recourse mortgage</strong> as a <strong>short put</strong> (bank) and <strong>homeowner equity</strong> as a <strong>long call</strong> (non-linearity).</li>
+<li>Applying <strong>conditions</strong> and <strong>capital</strong> to <strong>mortgage pool</strong> comparison (purchase vs refinance, primary vs investor, first vs second lien).</li>
+<li>Introducing <strong>model risk</strong> and the <strong>credit risk formulae</strong>: <strong>PD</strong>, <strong>LGD</strong>, <strong>EAD</strong>, <strong>EL</strong>, <strong>RR</strong>, with and without <strong>collateral</strong>.</li>
+<li>Discussing <strong>information asymmetry</strong> and <strong>moral hazard</strong> (no-doc/low-doc, NINJA, walk-away).</li>
+<li>Describing <strong>conflicts of interest</strong> (collateral valuation, <strong>rating agencies</strong> paid by issuers).</li>
+<li>Touching on <strong>regulation</strong> (Dodd-Frank, leverage, synthetic leverage, rating agency transparency).</li>
+<li>Recalling <strong>5 Cs</strong> and <strong>CLTV</strong> in the context of <strong>MBS pool</strong> statistics.</li>
+</ul>
+<p><strong>Calculators</strong> that support this lesson are listed in <em>CALCULATOR_REQUIREMENTS.md</em> (lien payoff, LTV/DTI/CLTV, default probability, EL/LGD/RR, short put/long call, non-recourse P&amp;L, refinance, pool comparison, stated vs verified, walk-away loss, leverage, collateral check, etc.).</p>

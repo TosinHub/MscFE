@@ -26,6 +26,24 @@ const courseStructure = {
                         studyGuide: "01-financial-markets/modules/credit-risk-and-financing/lesson-03-study-guide.md",
                         practice: "01-financial-markets/modules/credit-risk-and-financing/lesson-03-practice-questions.md",
                         original: "01-financial-markets/modules/credit-risk-and-financing/lesson-03-buying-and-selling-short.md"
+                    },
+                    {
+                        id: "lesson-04",
+                        title: "Lesson 4: Surveying the Financial Industry",
+                        studyGuide: "01-financial-markets/modules/credit-risk-and-financing/lesson-04-study-guide.md",
+                        practice: "01-financial-markets/modules/credit-risk-and-financing/lesson-04-practice-questions.md"
+                    }
+                ],
+                tools: [
+                    {
+                        id: "bond-calculator",
+                        title: "Bond Calculator",
+                        type: "calculator"
+                    },
+                    {
+                        id: "interest-calculator",
+                        title: "Interest Calculator",
+                        type: "calculator"
                     }
                 ]
             }
@@ -83,14 +101,109 @@ function buildNavigation() {
             });
             navMenu.appendChild(moduleItem);
 
+            // Create collapsible lesson groups
             module.lessons.forEach(lesson => {
-                const lessonItem = createNavSubItem(lesson.title, () => {
-                    loadContent(lesson.studyGuide, `${course.title} > ${module.title} > ${lesson.title}`);
-                });
-                navMenu.appendChild(lessonItem);
+                const lessonGroup = createLessonGroup(lesson, courseId, moduleId, course, module);
+                navMenu.appendChild(lessonGroup);
             });
+
+            // Add tools if available
+            if (module.tools) {
+                module.tools.forEach(tool => {
+                    if (tool.type === 'calculator') {
+                        const toolLink = createNavSubItem(`🧮 ${tool.title}`, () => {
+                            if (tool.id === 'bond-calculator') {
+                                showBondCalculator();
+                            } else if (tool.id === 'interest-calculator') {
+                                showInterestCalculator();
+                            }
+                        });
+                        navMenu.appendChild(toolLink);
+                    }
+                });
+            }
         });
     });
+}
+
+function createLessonGroup(lesson, courseId, moduleId, course, module) {
+    const group = document.createElement('div');
+    group.className = 'lesson-group';
+    group.dataset.lessonId = lesson.id;
+
+    const lessonHeader = document.createElement('div');
+    lessonHeader.className = 'lesson-header';
+    lessonHeader.innerHTML = `
+        <span class="lesson-title">${lesson.title}</span>
+        <span class="lesson-toggle">▼</span>
+    `;
+    
+    // Toggle collapse/expand
+    lessonHeader.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isExpanded = group.classList.contains('expanded');
+        if (isExpanded) {
+            group.classList.remove('expanded');
+            lessonHeader.querySelector('.lesson-toggle').textContent = '▶';
+        } else {
+            group.classList.add('expanded');
+            lessonHeader.querySelector('.lesson-toggle').textContent = '▼';
+        }
+    });
+
+    const lessonLinks = document.createElement('div');
+    lessonLinks.className = 'lesson-links';
+
+    // Study Guide link
+    if (lesson.studyGuide) {
+        const studyLink = createLessonLink('📚 Study Guide', lesson.studyGuide, 
+            `${course.title} > ${module.title} > ${lesson.title} - Study Guide`);
+        lessonLinks.appendChild(studyLink);
+    }
+
+    // Practice Questions link
+    if (lesson.practice) {
+        const practiceLink = createLessonLink('✏️ Practice Questions', lesson.practice, 
+            `${course.title} > ${module.title} > ${lesson.title} - Practice Questions`);
+        lessonLinks.appendChild(practiceLink);
+    }
+
+    // Original Notes link (if available)
+    if (lesson.original) {
+        const originalLink = createLessonLink('📄 Original Notes', lesson.original, 
+            `${course.title} > ${module.title} > ${lesson.title} - Original Notes`);
+        lessonLinks.appendChild(originalLink);
+    }
+
+    group.appendChild(lessonHeader);
+    group.appendChild(lessonLinks);
+
+    // Expand first lesson by default
+    if (lesson.id === 'lesson-01') {
+        group.classList.add('expanded');
+    }
+
+    return group;
+}
+
+function createLessonLink(label, path, breadcrumb) {
+    const link = document.createElement('div');
+    link.className = 'lesson-link';
+    link.textContent = label;
+    link.dataset.path = path;
+    link.addEventListener('click', (e) => {
+        e.stopPropagation();
+        loadContent(path, breadcrumb);
+        updateActiveLessonLink(link);
+    });
+    return link;
+}
+
+function updateActiveLessonLink(activeLink) {
+    document.querySelectorAll('.lesson-link').forEach(link => {
+        link.classList.remove('active');
+    });
+    activeLink.classList.add('active');
 }
 
 function createNavItem(title, subtitle, onClick) {
@@ -202,10 +315,25 @@ function updateBreadcrumb(text) {
 }
 
 function updateActiveNav(path) {
-    document.querySelectorAll('.nav-item, .nav-subitem').forEach(item => {
+    document.querySelectorAll('.nav-item, .nav-subitem, .lesson-link').forEach(item => {
         item.classList.remove('active');
     });
-    // Could add logic to highlight active item based on path
+    
+    // Find and highlight the active lesson link
+    const allLessonLinks = document.querySelectorAll('.lesson-link');
+    allLessonLinks.forEach(link => {
+        const linkPath = link.getAttribute('data-path') || 
+                        (link.onclick && link.onclick.toString().match(/loadContent\(['"]([^'"]+)['"]/)?.[1]);
+        if (linkPath && path.includes(linkPath.split('/').pop())) {
+            link.classList.add('active');
+            // Expand the parent lesson group
+            const lessonGroup = link.closest('.lesson-group');
+            if (lessonGroup) {
+                lessonGroup.classList.add('expanded');
+                lessonGroup.querySelector('.lesson-toggle').textContent = '▼';
+            }
+        }
+    });
 }
 
 // Markdown to HTML converter using marked.js
@@ -288,26 +416,161 @@ function showModuleOverview(courseId, moduleId, module) {
         <div class="content">
             <h1>${module.title}</h1>
             <h2>Lessons</h2>
-            <ul>
+            <div class="module-lessons-grid">
                 ${module.lessons.map(lesson => 
-                    `<li>
-                        <a href="#" onclick="loadContent('${lesson.studyGuide}', '${courseStructure[courseId].title} > ${module.title} > ${lesson.title}')">
-                            ${lesson.title}
-                        </a>
-                        <div style="margin-left: 2rem; margin-top: 0.5rem;">
-                            <a href="#" onclick="loadContent('${lesson.studyGuide}')" style="font-size: 0.9em; color: var(--accent-color);">Study Guide</a> | 
-                            <a href="#" onclick="loadContent('${lesson.practice}')" style="font-size: 0.9em; color: var(--accent-color);">Practice Questions</a>
-                            ${lesson.original ? ` | <a href=\"#\" onclick=\"loadContent('${lesson.original}')\" style=\"font-size: 0.9em; color: var(--accent-color);\">Original Notes</a>` : ''}
+                    `<div class="lesson-card">
+                        <h3>${lesson.title}</h3>
+                        <div class="lesson-card-links">
+                            ${lesson.studyGuide ? `<a href="#" onclick="loadContent('${lesson.studyGuide}', '${courseStructure[courseId].title} > ${module.title} > ${lesson.title} - Study Guide')" class="lesson-card-link">
+                                <span class="link-icon">📚</span> Study Guide
+                            </a>` : ''}
+                            ${lesson.practice ? `<a href="#" onclick="loadContent('${lesson.practice}', '${courseStructure[courseId].title} > ${module.title} > ${lesson.title} - Practice Questions')" class="lesson-card-link">
+                                <span class="link-icon">✏️</span> Practice Questions
+                            </a>` : ''}
+                            ${lesson.original ? `<a href="#" onclick="loadContent('${lesson.original}', '${courseStructure[courseId].title} > ${module.title} > ${lesson.title} - Original Notes')" class="lesson-card-link">
+                                <span class="link-icon">📄</span> Original Notes
+                            </a>` : ''}
                         </div>
-                    </li>`
+                    </div>`
                 ).join('')}
-            </ul>
+            </div>
         </div>
     `;
     updateBreadcrumb(`${courseStructure[courseId].title} > ${module.title}`);
 }
 
+// Bond Calculator
+function showBondCalculator() {
+    const contentBody = document.getElementById('contentBody');
+    
+    // Load calculator HTML
+    fetch('web-interface/bond-calculator.html')
+        .then(response => response.text())
+        .then(html => {
+            contentBody.innerHTML = html;
+            updateBreadcrumb('Course 1 > Credit Risk and Financing > Bond Calculator');
+            
+            // Initialize calculator after HTML is loaded
+            setTimeout(() => {
+                if (window.bondCalculator) {
+                    bondCalculator.setupEventListeners();
+                    bondCalculator.calculateBondPrice();
+                    bondCalculator.calculateYTM();
+                }
+            }, 100);
+        })
+        .catch(error => {
+            contentBody.innerHTML = `
+                <div class="error">
+                    <h3>Error Loading Calculator</h3>
+                    <p>${error.message}</p>
+                    <p>Make sure you're running a local web server.</p>
+                </div>
+            `;
+        });
+}
+
+// Make functions globally available
+// Bond Calculator
+function showBondCalculator() {
+    const contentBody = document.getElementById('contentBody');
+    
+    // Load calculator HTML
+    fetch('web-interface/bond-calculator.html')
+        .then(response => response.text())
+        .then(html => {
+            contentBody.innerHTML = html;
+            updateBreadcrumb('Course 1 > Credit Risk and Financing > Bond Calculator');
+            
+            // Initialize calculator after HTML is loaded
+            setTimeout(() => {
+                if (window.bondCalculator) {
+                    bondCalculator.setupEventListeners();
+                    bondCalculator.calculateBondPrice();
+                    bondCalculator.calculateYTM();
+                }
+            }, 100);
+        })
+        .catch(error => {
+            contentBody.innerHTML = `
+                <div class="error">
+                    <h3>Error Loading Calculator</h3>
+                    <p>${error.message}</p>
+                    <p>Make sure you're running a local web server.</p>
+                </div>
+            `;
+        });
+}
+
+function switchCalculatorTab(tab) {
+    // Hide all panels
+    document.querySelectorAll('.calculator-panel').forEach(panel => {
+        panel.classList.remove('active');
+    });
+    
+    // Remove active from all tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected panel
+    document.getElementById(tab === 'price' ? 'priceCalculator' : 'ytmCalculator').classList.add('active');
+    
+    // Activate selected tab
+    event.target.classList.add('active');
+    
+    // Recalculate if needed
+    if (tab === 'price') {
+        bondCalculator.calculateBondPrice();
+    } else {
+        bondCalculator.calculateYTM();
+    }
+}
+
+// Interest Calculator function
+function showInterestCalculator() {
+    const contentBody = document.getElementById('contentBody');
+    
+    // Load calculator HTML
+    fetch('web-interface/interest-calculator.html')
+        .then(response => response.text())
+        .then(html => {
+            contentBody.innerHTML = html;
+            updateBreadcrumb('Course 1 > Credit Risk and Financing > Interest Calculator');
+            
+            // Load calculator script if not already loaded
+            if (!document.querySelector('script[src="web-interface/interest-calculator.js"]')) {
+                const script = document.createElement('script');
+                script.src = 'web-interface/interest-calculator.js';
+                script.onload = () => {
+                    // Ensure calculator is available globally
+                    if (window.interestCalculator) {
+                        console.log('Interest calculator loaded');
+                    }
+                };
+                document.body.appendChild(script);
+            } else {
+                // Script already loaded, ensure it's available
+                if (window.interestCalculator) {
+                    console.log('Interest calculator already loaded');
+                }
+            }
+        })
+        .catch(error => {
+            contentBody.innerHTML = `
+                <div class="error">
+                    <h3>Error Loading Calculator</h3>
+                    <p>${error.message}</p>
+                    <p>Make sure you're running a local web server.</p>
+                </div>
+            `;
+        });
+}
+
 // Make functions globally available
 window.loadContent = loadContent;
 window.showModuleOverview = showModuleOverview;
+window.showBondCalculator = showBondCalculator;
+window.showInterestCalculator = showInterestCalculator;
+window.switchCalculatorTab = switchCalculatorTab;
 

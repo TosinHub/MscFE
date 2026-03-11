@@ -1,0 +1,506 @@
+<h1>Lesson 1: Portfolio Returns and Standard Deviations - Practice Questions</h1>
+<h2>Portfolio Return (Basic)</h2>
+<h3>Question 1</h3>
+<p>A portfolio consists of 40% Stock A and 60% Stock B. Stock A has an expected return of 6%, and Stock B has an expected return of 12%. Calculate the expected portfolio return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+r_P = 0.40 × 6% + 0.60 × 12%
+r_P = 2.4% + 7.2%
+r_P = 9.6%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 9.6%.</p>
+<hr />
+<h3>Question 2</h3>
+<p>You have a portfolio with the following weights and expected returns:<br />
+- Asset X: 30% weight, 8% expected return<br />
+- Asset Y: 70% weight, 10% expected return</p>
+<p>Calculate the portfolio return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r_P = w_X × r_X + w_Y × r_Y
+r_P = 0.30 × 8% + 0.70 × 10%
+r_P = 2.4% + 7.0%
+r_P = 9.4%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 9.4%.</p>
+<hr />
+<h2>Portfolio Return (Using Shares and Prices)</h2>
+<h3>Question 3</h3>
+<p>You own a portfolio with:<br />
+- 150 shares of Stock M at $40 per share (expected return: 7%)<br />
+- 100 shares of Stock N at $60 per share (expected return: 9%)</p>
+<p>Calculate:<br />
+a) The portfolio weights<br />
+b) The expected portfolio return</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Step 1: Calculate Market Values</strong></p>
+<pre><code>MV_M = 150 × $40 = $6,000
+MV_N = 100 × $60 = $6,000
+Total Portfolio Value = $6,000 + $6,000 = $12,000
+</code></pre>
+<p><strong>Step 2: Calculate Weights</strong></p>
+<pre><code>w_M = $6,000 / $12,000 = 0.50 (50%)
+w_N = $6,000 / $12,000 = 0.50 (50%)
+</code></pre>
+<p><strong>Step 3: Calculate Portfolio Return</strong></p>
+<pre><code>r_P = w_M × r_M + w_N × r_N
+r_P = 0.50 × 7% + 0.50 × 9%
+r_P = 3.5% + 4.5%
+r_P = 8.0%
+</code></pre>
+<p><strong>Answer:</strong><br />
+a) Portfolio weights: 50% Stock M, 50% Stock N<br />
+b) Expected portfolio return: 8.0%</p>
+<hr />
+<h3>Question 4</h3>
+<p>A portfolio contains:<br />
+- 200 shares of Asset P at $25 per share (expected return: 5%)<br />
+- 300 shares of Asset Q at $20 per share (expected return: 15%)</p>
+<p>Calculate the expected portfolio return using the shares-and-prices formula.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Method 1: Using Weights</strong></p>
+<pre><code>MV_P = 200 × $25 = $5,000
+MV_Q = 300 × $20 = $6,000
+Total = $11,000
+
+w_P = $5,000 / $11,000 = 0.4545
+w_Q = $6,000 / $11,000 = 0.5455
+
+r_P = 0.4545 × 5% + 0.5455 × 15%
+r_P = 2.27% + 8.18%
+r_P = 10.45%
+</code></pre>
+<p><strong>Method 2: Direct Formula</strong></p>
+<pre><code>r_P = (q_P × p_P × r_P + q_Q × p_Q × r_Q) / (q_P × p_P + q_Q × p_Q)
+r_P = (200 × $25 × 5% + 300 × $20 × 15%) / (200 × $25 + 300 × $20)
+r_P = ($250 + $900) / $11,000
+r_P = $1,150 / $11,000
+r_P = 10.45%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 10.45%.</p>
+<hr />
+<h2>Portfolio Return with Short Selling</h2>
+<h3>Question 5</h3>
+<p>A portfolio uses short selling:<br />
+- Short position in Stock A: -20% weight (expected return: 4%)<br />
+- Long position in Stock B: 120% weight (expected return: 14%)</p>
+<p>Verify the weights sum to 1, then calculate the portfolio return.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Step 1: Verify Weights</strong></p>
+<pre><code>w_A + w_B = -0.20 + 1.20 = 1.00 ✓
+</code></pre>
+<p><strong>Step 2: Calculate Portfolio Return</strong></p>
+<pre><code>r_P = w_A × r_A + w_B × r_B
+r_P = -0.20 × 4% + 1.20 × 14%
+r_P = -0.8% + 16.8%
+r_P = 16.0%
+</code></pre>
+<p><strong>Answer:</strong> The expected portfolio return is 16.0%.</p>
+<p><strong>Interpretation:</strong> By shorting the lower-return asset and leveraging into the higher-return asset, the portfolio return (16%) exceeds both individual returns (4% and 14%).</p>
+<hr />
+<h3>Question 6</h3>
+<p>Consider a leveraged portfolio:<br />
+- Short Asset X: -30% weight (expected return: 3%)<br />
+- Long Asset Y: 130% weight (expected return: 11%)</p>
+<p>Calculate the portfolio return. What happens if Asset Y's return is -8% instead?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Part A: Normal Scenario</strong></p>
+<pre><code>r_P = -0.30 × 3% + 1.30 × 11%
+r_P = -0.9% + 14.3%
+r_P = 13.4%
+</code></pre>
+<p><strong>Part B: If Asset Y Returns -8%</strong></p>
+<pre><code>r_P = -0.30 × 3% + 1.30 × (-8%)
+r_P = -0.9% + (-10.4%)
+r_P = -11.3%
+</code></pre>
+<p><strong>Answer:</strong><br />
+- Normal scenario: Portfolio return = 13.4%<br />
+- If Asset Y loses 8%: Portfolio return = -11.3%</p>
+<p><strong>Key Insight:</strong> Leverage magnifies both gains and losses. The negative return is worse than either asset alone would produce.</p>
+<hr />
+<h2>Portfolio Standard Deviation</h2>
+<h3>Question 7</h3>
+<p>Calculate the portfolio standard deviation for an equally weighted portfolio with:<br />
+- Asset A: σ_A = 4%, r_A = 6%<br />
+- Asset B: σ_B = 10%, r_B = 12%<br />
+- Correlation: ρ_A,B = 0.60</p>
+<p><strong>Answer:</strong></p>
+<pre><code>w_A = 0.50, w_B = 0.50
+σ_A = 0.04, σ_B = 0.10
+ρ_A,B = 0.60
+
+σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+
+σ_P = √(0.50² × 0.04² + 0.50² × 0.10² + 2 × 0.60 × 0.50 × 0.50 × 0.04 × 0.10)
+
+σ_P = √(0.25 × 0.0016 + 0.25 × 0.01 + 2 × 0.60 × 0.25 × 0.004)
+
+σ_P = √(0.0004 + 0.0025 + 0.0012)
+
+σ_P = √(0.0041)
+
+σ_P = 0.0640 = 6.40%
+</code></pre>
+<p><strong>Answer:</strong> The portfolio standard deviation is 6.40%.</p>
+<p><strong>Comparison:</strong> <br />
+- Weighted average of standard deviations: 0.50 × 4% + 0.50 × 10% = 7%<br />
+- Portfolio standard deviation: 6.40%<br />
+- <strong>Diversification benefit:</strong> Portfolio risk (6.40%) is lower than the weighted average (7%) due to correlation &lt; 1.</p>
+<hr />
+<h3>Question 8</h3>
+<p>An equally weighted portfolio has:<br />
+- Stock X: σ_X = 5%, r_X = 8%<br />
+- Stock Y: σ_Y = 15%, r_Y = 20%<br />
+- Correlation: ρ_X,Y = 0.50</p>
+<p>Calculate the portfolio standard deviation.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>w_X = 0.50, w_Y = 0.50
+σ_X = 0.05, σ_Y = 0.15
+ρ_X,Y = 0.50
+
+σ_P = √(w_X² × σ_X² + w_Y² × σ_Y² + 2 × ρ_X,Y × w_X × w_Y × σ_X × σ_Y)
+
+σ_P = √(0.50² × 0.05² + 0.50² × 0.15² + 2 × 0.50 × 0.50 × 0.50 × 0.05 × 0.15)
+
+σ_P = √(0.25 × 0.0025 + 0.25 × 0.0225 + 2 × 0.50 × 0.25 × 0.0075)
+
+σ_P = √(0.000625 + 0.005625 + 0.001875)
+
+σ_P = √(0.008125)
+
+σ_P = 0.0901 = 9.01%
+</code></pre>
+<p><strong>Answer:</strong> The portfolio standard deviation is 9.01%.</p>
+<hr />
+<h2>Portfolio Standard Deviation with Negative Correlation</h2>
+<h3>Question 9</h3>
+<p>Calculate the portfolio standard deviation for an equally weighted portfolio with:<br />
+- Asset A: σ_A = 6%, r_A = 7%<br />
+- Asset B: σ_B = 12%, r_B = 13%<br />
+- Correlation: ρ_A,B = -0.70</p>
+<p>Compare the result to the individual asset standard deviations.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>w_A = 0.50, w_B = 0.50
+σ_A = 0.06, σ_B = 0.12
+ρ_A,B = -0.70
+
+σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+
+σ_P = √(0.50² × 0.06² + 0.50² × 0.12² + 2 × (-0.70) × 0.50 × 0.50 × 0.06 × 0.12)
+
+σ_P = √(0.25 × 0.0036 + 0.25 × 0.0144 + 2 × (-0.70) × 0.25 × 0.0072)
+
+σ_P = √(0.0009 + 0.0036 - 0.00252)
+
+σ_P = √(0.00198)
+
+σ_P = 0.0445 = 4.45%
+</code></pre>
+<p><strong>Answer:</strong> The portfolio standard deviation is 4.45%.</p>
+<p><strong>Comparison:</strong><br />
+- Asset A standard deviation: 6%<br />
+- Asset B standard deviation: 12%<br />
+- Portfolio standard deviation: 4.45%</p>
+<p><strong>Key Insight:</strong> The portfolio volatility (4.45%) is <strong>lower than both individual asset volatilities</strong> due to strong negative correlation (-0.70). This demonstrates powerful hedging benefits.</p>
+<hr />
+<h3>Question 10</h3>
+<p>A portfolio is 60% Asset M and 40% Asset N:<br />
+- Asset M: σ_M = 8%, r_M = 9%<br />
+- Asset N: σ_N = 14%, r_N = 16%<br />
+- Correlation: ρ_M,N = -0.50</p>
+<p>Calculate the portfolio standard deviation.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>w_M = 0.60, w_N = 0.40
+σ_M = 0.08, σ_N = 0.14
+ρ_M,N = -0.50
+
+σ_P = √(w_M² × σ_M² + w_N² × σ_N² + 2 × ρ_M,N × w_M × w_N × σ_M × σ_N)
+
+σ_P = √(0.60² × 0.08² + 0.40² × 0.14² + 2 × (-0.50) × 0.60 × 0.40 × 0.08 × 0.14)
+
+σ_P = √(0.36 × 0.0064 + 0.16 × 0.0196 + 2 × (-0.50) × 0.24 × 0.0112)
+
+σ_P = √(0.002304 + 0.003136 - 0.002688)
+
+σ_P = √(0.002752)
+
+σ_P = 0.0525 = 5.25%
+</code></pre>
+<p><strong>Answer:</strong> The portfolio standard deviation is 5.25%.</p>
+<hr />
+<h2>Coefficient of Variation</h2>
+<h3>Question 11</h3>
+<p>Calculate the Coefficient of Variation for:<br />
+a) A portfolio with r_P = 10% and σ_P = 6%<br />
+b) A portfolio with r_P = 8% and σ_P = 5.162%</p>
+<p>Compare which portfolio offers better risk-adjusted returns.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Part A:</strong></p>
+<pre><code>CV_P = σ_P / r_P
+CV_P = 6% / 10%
+CV_P = 0.60
+</code></pre>
+<p><strong>Part B:</strong></p>
+<pre><code>CV_P = 5.162% / 8%
+CV_P = 0.645
+</code></pre>
+<p><strong>Answer:</strong><br />
+a) CV = 0.60<br />
+b) CV = 0.645</p>
+<p><strong>Comparison:</strong> Portfolio A (CV = 0.60) offers better risk-adjusted returns than Portfolio B (CV = 0.645) because it has a lower "volatility cost per unit of return."</p>
+<hr />
+<h3>Question 12</h3>
+<p>A portfolio has an expected return of 12% and a standard deviation of 9%. Stock C alone has an expected return of 15% and a standard deviation of 12%. Compare their Coefficients of Variation.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Portfolio:</strong></p>
+<pre><code>CV_P = 9% / 12% = 0.75
+</code></pre>
+<p><strong>Stock C:</strong></p>
+<pre><code>CV_C = 12% / 15% = 0.80
+</code></pre>
+<p><strong>Answer:</strong><br />
+- Portfolio CV: 0.75<br />
+- Stock C CV: 0.80</p>
+<p><strong>Interpretation:</strong> The portfolio has a lower CV (0.75 &lt; 0.80), meaning it offers better risk-adjusted returns than Stock C alone, despite Stock C having a higher absolute return.</p>
+<hr />
+<h2>Portfolio Sharpe Ratio</h2>
+<h3>Question 13</h3>
+<p>Calculate the Sharpe Ratio for a portfolio with:<br />
+- Portfolio return: 9%<br />
+- Portfolio standard deviation: 6%<br />
+- Risk-free rate: 2%</p>
+<p><strong>Answer:</strong></p>
+<pre><code>SR_P = (r_P - r_rf) / σ_P
+SR_P = (9% - 2%) / 6%
+SR_P = 7% / 6%
+SR_P = 1.167
+</code></pre>
+<p><strong>Answer:</strong> The portfolio Sharpe Ratio is 1.167.</p>
+<hr />
+<h3>Question 14</h3>
+<p>Compare the Sharpe Ratios for:<br />
+- Portfolio: r_P = 11%, σ_P = 7%, r_rf = 1.5%<br />
+- Stock D: r_D = 13%, σ_D = 10%, r_rf = 1.5%</p>
+<p>Which offers better risk-adjusted returns?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Portfolio:</strong></p>
+<pre><code>SR_P = (11% - 1.5%) / 7%
+SR_P = 9.5% / 7%
+SR_P = 1.357
+</code></pre>
+<p><strong>Stock D:</strong></p>
+<pre><code>SR_D = (13% - 1.5%) / 10%
+SR_D = 11.5% / 10%
+SR_D = 1.15
+</code></pre>
+<p><strong>Answer:</strong><br />
+- Portfolio Sharpe Ratio: 1.357<br />
+- Stock D Sharpe Ratio: 1.15</p>
+<p><strong>Interpretation:</strong> The portfolio (SR = 1.357) offers better risk-adjusted returns than Stock D (SR = 1.15), even though Stock D has a higher absolute return. The portfolio earns more excess return per unit of risk.</p>
+<hr />
+<h2>Comprehensive Portfolio Analysis</h2>
+<h3>Question 15</h3>
+<p>A portfolio consists of:<br />
+- 40% Asset E: r_E = 7%, σ_E = 5%<br />
+- 60% Asset F: r_F = 13%, σ_F = 10%<br />
+- Correlation: ρ_E,F = 0.65<br />
+- Risk-free rate: 1.5%</p>
+<p>Calculate:<br />
+a) Portfolio return<br />
+b) Portfolio standard deviation<br />
+c) Portfolio Coefficient of Variation<br />
+d) Portfolio Sharpe Ratio</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Part A: Portfolio Return</strong></p>
+<pre><code>r_P = w_E × r_E + w_F × r_F
+r_P = 0.40 × 7% + 0.60 × 13%
+r_P = 2.8% + 7.8%
+r_P = 10.6%
+</code></pre>
+<p><strong>Part B: Portfolio Standard Deviation</strong></p>
+<pre><code>σ_P = √(w_E² × σ_E² + w_F² × σ_F² + 2 × ρ_E,F × w_E × w_F × σ_E × σ_F)
+
+σ_P = √(0.40² × 0.05² + 0.60² × 0.10² + 2 × 0.65 × 0.40 × 0.60 × 0.05 × 0.10)
+
+σ_P = √(0.16 × 0.0025 + 0.36 × 0.01 + 2 × 0.65 × 0.24 × 0.005)
+
+σ_P = √(0.0004 + 0.0036 + 0.00156)
+
+σ_P = √(0.00556)
+
+σ_P = 0.0746 = 7.46%
+</code></pre>
+<p><strong>Part C: Coefficient of Variation</strong></p>
+<pre><code>CV_P = σ_P / r_P
+CV_P = 7.46% / 10.6%
+CV_P = 0.704
+</code></pre>
+<p><strong>Part D: Sharpe Ratio</strong></p>
+<pre><code>SR_P = (r_P - r_rf) / σ_P
+SR_P = (10.6% - 1.5%) / 7.46%
+SR_P = 9.1% / 7.46%
+SR_P = 1.220
+</code></pre>
+<p><strong>Answer:</strong><br />
+a) Portfolio return: 10.6%<br />
+b) Portfolio standard deviation: 7.46%<br />
+c) Coefficient of Variation: 0.704<br />
+d) Sharpe Ratio: 1.220</p>
+<hr />
+<h3>Question 16</h3>
+<p>You are comparing two portfolios:</p>
+<p><strong>Portfolio 1:</strong><br />
+- 50% Stock G (r_G = 6%, σ_G = 4%)<br />
+- 50% Stock H (r_H = 14%, σ_H = 12%)<br />
+- Correlation: ρ_G,H = 0.80</p>
+<p><strong>Portfolio 2:</strong><br />
+- 50% Stock G (r_G = 6%, σ_G = 4%)<br />
+- 50% Stock H (r_H = 14%, σ_H = 12%)<br />
+- Correlation: ρ_G,H = -0.30</p>
+<p>Risk-free rate: 2%</p>
+<p>Calculate and compare:<br />
+a) Portfolio returns (should be the same)<br />
+b) Portfolio standard deviations<br />
+c) Sharpe Ratios</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Part A: Portfolio Returns (Both Portfolios)</strong></p>
+<pre><code>r_P = 0.50 × 6% + 0.50 × 14%
+r_P = 3% + 7%
+r_P = 10%
+</code></pre>
+<p>Both portfolios have the same return: 10%</p>
+<p><strong>Part B: Portfolio Standard Deviations</strong></p>
+<p><strong>Portfolio 1 (ρ = 0.80):</strong></p>
+<pre><code>σ_P1 = √(0.50² × 0.04² + 0.50² × 0.12² + 2 × 0.80 × 0.50 × 0.50 × 0.04 × 0.12)
+
+σ_P1 = √(0.25 × 0.0016 + 0.25 × 0.0144 + 2 × 0.80 × 0.25 × 0.0048)
+
+σ_P1 = √(0.0004 + 0.0036 + 0.00192)
+
+σ_P1 = √(0.00592)
+
+σ_P1 = 0.0769 = 7.69%
+</code></pre>
+<p><strong>Portfolio 2 (ρ = -0.30):</strong></p>
+<pre><code>σ_P2 = √(0.50² × 0.04² + 0.50² × 0.12² + 2 × (-0.30) × 0.50 × 0.50 × 0.04 × 0.12)
+
+σ_P2 = √(0.25 × 0.0016 + 0.25 × 0.0144 + 2 × (-0.30) × 0.25 × 0.0048)
+
+σ_P2 = √(0.0004 + 0.0036 - 0.00072)
+
+σ_P2 = √(0.00328)
+
+σ_P2 = 0.0573 = 5.73%
+</code></pre>
+<p><strong>Part C: Sharpe Ratios</strong></p>
+<p><strong>Portfolio 1:</strong></p>
+<pre><code>SR_P1 = (10% - 2%) / 7.69%
+SR_P1 = 8% / 7.69%
+SR_P1 = 1.041
+</code></pre>
+<p><strong>Portfolio 2:</strong></p>
+<pre><code>SR_P2 = (10% - 2%) / 5.73%
+SR_P2 = 8% / 5.73%
+SR_P2 = 1.396
+</code></pre>
+<p><strong>Answer:</strong><br />
+a) Both portfolio returns: 10%<br />
+b) Portfolio 1 standard deviation: 7.69%<br />
+   Portfolio 2 standard deviation: 5.73%<br />
+c) Portfolio 1 Sharpe Ratio: 1.041<br />
+   Portfolio 2 Sharpe Ratio: 1.396</p>
+<p><strong>Key Insight:</strong> Even though both portfolios have the same return and asset composition, Portfolio 2 (with negative correlation) has:<br />
+- Lower volatility (5.73% vs 7.69%)<br />
+- Higher Sharpe Ratio (1.396 vs 1.041)</p>
+<p>This demonstrates the <strong>power of diversification through negative correlation</strong> - you get the same return with less risk!</p>
+<hr />
+<h2>Challenge Questions</h2>
+<h3>Question 17</h3>
+<p>A dollar-neutral portfolio has:<br />
+- Short position: -50% Asset I (r_I = 5%, σ_I = 6%)<br />
+- Long position: +50% Asset J (r_J = 11%, σ_J = 8%)<br />
+- Correlation: ρ_I,J = -0.40</p>
+<p>Calculate:<br />
+a) Portfolio return<br />
+b) Portfolio standard deviation<br />
+c) Explain why this is called "dollar-neutral"</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Part A: Portfolio Return</strong></p>
+<pre><code>r_P = w_I × r_I + w_J × r_J
+r_P = -0.50 × 5% + 0.50 × 11%
+r_P = -2.5% + 5.5%
+r_P = 3.0%
+</code></pre>
+<p><strong>Part B: Portfolio Standard Deviation</strong></p>
+<pre><code>σ_P = √(w_I² × σ_I² + w_J² × σ_J² + 2 × ρ_I,J × w_I × w_J × σ_I × σ_J)
+
+σ_P = √((-0.50)² × 0.06² + 0.50² × 0.08² + 2 × (-0.40) × (-0.50) × 0.50 × 0.06 × 0.08)
+
+σ_P = √(0.25 × 0.0036 + 0.25 × 0.0064 + 2 × (-0.40) × (-0.25) × 0.0048)
+
+σ_P = √(0.0009 + 0.0016 + 0.00048)
+
+σ_P = √(0.00298)
+
+σ_P = 0.0546 = 5.46%
+</code></pre>
+<p><strong>Part C: Dollar-Neutral Explanation</strong></p>
+<p>A dollar-neutral portfolio has weights that sum to zero: -0.50 + 0.50 = 0. This means:<br />
+- You are short $50,000 of Asset I<br />
+- You are long $50,000 of Asset J<br />
+- Net investment: $0 (you're not using your own money)</p>
+<p>This is "akin to investing without using one's money" and is common in hedge fund strategies.</p>
+<p><strong>Answer:</strong><br />
+a) Portfolio return: 3.0%<br />
+b) Portfolio standard deviation: 5.46%<br />
+c) Dollar-neutral because the weights sum to zero, meaning no net capital investment is required.</p>
+<hr />
+<h3>Question 18</h3>
+<p>Show that for an equally weighted portfolio with perfect positive correlation (ρ = 1.0), the portfolio standard deviation equals the weighted average of individual standard deviations.</p>
+<p><strong>Given:</strong><br />
+- w_A = 0.50, w_B = 0.50<br />
+- σ_A = 4%, σ_B = 10%<br />
+- ρ_A,B = 1.0</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Portfolio Standard Deviation:</strong></p>
+<pre><code>σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)
+
+σ_P = √(0.50² × 0.04² + 0.50² × 0.10² + 2 × 1.0 × 0.50 × 0.50 × 0.04 × 0.10)
+
+σ_P = √(0.25 × 0.0016 + 0.25 × 0.01 + 2 × 1.0 × 0.25 × 0.004)
+
+σ_P = √(0.0004 + 0.0025 + 0.002)
+
+σ_P = √(0.0049)
+
+σ_P = 0.07 = 7%
+</code></pre>
+<p><strong>Weighted Average:</strong></p>
+<pre><code>Weighted Average = w_A × σ_A + w_B × σ_B
+Weighted Average = 0.50 × 4% + 0.50 × 10%
+Weighted Average = 2% + 5%
+Weighted Average = 7%
+</code></pre>
+<p><strong>Answer:</strong> When correlation is 1.0 (perfect positive correlation), the portfolio standard deviation (7%) equals the weighted average of individual standard deviations (7%). This shows that with perfect correlation, there is <strong>no diversification benefit</strong> - the assets move in perfect lockstep.</p>
+<hr />
+<h2>Key Takeaways</h2>
+<ol>
+<li>
+<p><strong>Portfolio return is linear</strong> - It's a simple weighted average of individual returns.</p>
+</li>
+<li>
+<p><strong>Portfolio standard deviation is non-linear</strong> - It depends on correlation, not just individual volatilities.</p>
+</li>
+<li>
+<p><strong>Correlation is crucial</strong> - Negative correlation can reduce portfolio risk below individual asset risks.</p>
+</li>
+<li>
+<p><strong>Diversification works</strong> - Combining assets typically reduces risk without proportionally reducing return.</p>
+</li>
+<li>
+<p><strong>Performance metrics matter</strong> - CV and Sharpe Ratio help compare portfolios on a risk-adjusted basis.</p>
+</li>
+<li>
+<p><strong>Short selling and leverage</strong> - Can enhance returns but also magnify risks.</p>
+</li>
+</ol>

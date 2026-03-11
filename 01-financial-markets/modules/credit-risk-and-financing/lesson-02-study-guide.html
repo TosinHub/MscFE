@@ -1,0 +1,518 @@
+<p><strong>Reading Time</strong>: 90 minutes<br />
+<strong>Keywords</strong>: Credit Risk, Collateral, Regulation, Deposit Insurance, Bonds<br />
+**</p>
+<hr />
+<h2>1. Risks in Finance</h2>
+<h3>Core Concept</h3>
+<p>Finance involves risks that cannot be completely avoided. Quantitative analysts recognize, measure, and hedge risks.</p>
+<h3>Risk Categories</h3>
+<h4>Systematic Risk</h4>
+<ul>
+<li>Affects the <strong>entire market</strong></li>
+<li>Cannot be diversified away</li>
+<li>Examples: economic recessions, interest rate changes, inflation</li>
+</ul>
+<h4>Non-Systematic Risk</h4>
+<ul>
+<li><strong>Asset-specific</strong> risk</li>
+<li>Can be reduced through diversification</li>
+<li>Examples: company-specific issues, management problems</li>
+</ul>
+<hr />
+<h3>Main Types of Risk</h3>
+<h4>1. Economic Risk</h4>
+<p><strong>Definition</strong>: Risk that adverse changes in economic conditions negatively impact businesses, industries, or entire economies.</p>
+<p><strong>Key Points</strong>:<br />
+- Investors must pay attention to economic conditions of countries where they invest<br />
+- Economic downturns can affect multiple sectors simultaneously<br />
+- Global economic events can have widespread impacts</p>
+<hr />
+<h4>2. Equity Risk</h4>
+<p><strong>Definition</strong>: Risk that stock prices will change in an unfavorable manner.</p>
+<p><strong>Key Points</strong>:<br />
+- Investors expect returns exceeding the risk-free rate<br />
+- Stock prices are volatile and can decline<br />
+- No guarantee of positive returns<br />
+- Different from credit risk (equity holders are owners, not creditors)</p>
+<hr />
+<h4>3. Interest Rate Risk</h4>
+<p><strong>Definition</strong>: Risk that interest rates can change in an unfavorable manner.</p>
+<p><strong>Examples</strong>:</p>
+<p><strong>For Banks (Lenders)</strong>:<br />
+- Bank provides 30-year mortgage at 5%<br />
+- Interest rates rise to 8%<br />
+- Bank locked into lower rate, loses potential income<br />
+- <strong>Result</strong>: Bank unhappy, consumer happy</p>
+<p><strong>For Bond Investors</strong>:<br />
+- You own bond paying 4.5% coupon<br />
+- New bonds issued at 6.4% coupon<br />
+- Your bond becomes less valuable<br />
+- If you sell, you must sell below par value<br />
+- <strong>Result</strong>: Capital loss for investor</p>
+<hr />
+<h4>4. Model Risk</h4>
+<p><strong>Definition</strong>: Risk that we use the wrong model to analyze a specific investment.</p>
+<p><strong>Key Points</strong>:<br />
+- Wrong model → suboptimal solutions<br />
+- Quantitative analysts must:<br />
+  - Use reliable modeling techniques<br />
+  - Be aware of model limitations<br />
+  - Consider what could go wrong<br />
+  - Validate models against real-world data</p>
+<hr />
+<h2>2. Defaulting</h2>
+<h3>Overdue Payments</h3>
+<p><strong>Definition</strong>: Any payment that is past a clearly defined and agreeable payment date.</p>
+<p><strong>Characteristics</strong>:<br />
+- Payment is late but may still be made<br />
+- Can occur due to:<br />
+  - Holidays/weekends delaying processing<br />
+  - Operational errors<br />
+  - Borrower simply not making payment<br />
+- <strong>Not yet a default</strong> - just late</p>
+<p><strong>Consequences</strong>:<br />
+- Late fees may be assessed<br />
+- Interest rates may be raised<br />
+- Can be a precursor to actual default</p>
+<hr />
+<h3>Default</h3>
+<p><strong>Definition</strong>: Failure to make some combination of interest payments, principal payments, or both.</p>
+<p><strong>Key Characteristics</strong>:<br />
+- More serious than overdue payment<br />
+- An overdue payment that remains unpaid<br />
+- May involve multiple payments in default<br />
+- Borrower fails to honor the implied promise to return funds in full</p>
+<p><strong>For Commercial Businesses</strong>:<br />
+- Multiple debts may exist<br />
+- Debts have <strong>financial covenants</strong> (restrictions in lending agreements)<br />
+- Default on one loan can trigger default on all loans<br />
+- Can lead to bankruptcy if company lacks liquidity</p>
+<hr />
+<h3>Bankruptcy</h3>
+<p><strong>Etymology</strong>: From Italian "banca rotta" = "broken bench"<br />
+- Historical context: Money dealers worked from benches<br />
+- If dealer ran out of money, bench was broken<br />
+- Symbolized being out of business</p>
+<p><strong>Modern Bankruptcy Laws</strong>:<br />
+- Protect borrowers (including small business owners)<br />
+- May allow business to continue operating<br />
+- Legally required payments may be reduced<br />
+- Avoids "debtor's prison" (historical practice)</p>
+<p><strong>Consequences for Defaulters</strong>:<br />
+- Credit becomes less favorable<br />
+- Higher interest rates on future loans<br />
+- Difficulty obtaining credit<br />
+- Financial setback, but not criminal penalties</p>
+<p><strong>Example</strong>: Lender choosing between two borrowers:<br />
+- Borrower A: Excellent payment history<br />
+- Borrower B: Multiple bankruptcies<br />
+- <strong>Result</strong>: Borrower A gets better interest rate</p>
+<hr />
+<h2>3. Credit Risk</h2>
+<h3>Definition</h3>
+<p><strong>Credit risk</strong> is the risk to the lender that the lender does not receive the full amount of principal and interest payments initially spelled out in the loan.</p>
+<p><strong>Key Characteristics</strong>:<br />
+- Risk of expected loss due to borrower's inability or unwillingness to repay<br />
+- Affects the <strong>lender</strong>, not the borrower<br />
+- Requires <strong>contractual obligations</strong> (not market risk)<br />
+- Should not be confused with equity risk or market risk</p>
+<hr />
+<h3>Credit Risk vs. Other Risks</h3>
+<p><strong>Important Distinction</strong>:<br />
+- <strong>Credit Risk</strong>: Requires contractual obligations (bonds, loans)<br />
+- <strong>Equity Risk</strong>: No contractual obligation (stocks are ownership, not debt)<br />
+- <strong>Market Risk</strong>: Price fluctuations, not default risk</p>
+<p><strong>Example</strong>: Buying company shares (equity) vs. bonds (debt)<br />
+- Shares: No guarantee of dividends or price maintenance<br />
+- Bonds: Contractual obligation to pay coupons and principal</p>
+<hr />
+<h3>Credit Risk from Depositor's Perspective</h3>
+<p><strong>The Problem</strong>:<br />
+- Banks don't keep all deposits locked away<br />
+- Banks invest deposits in opportunities<br />
+- Some investments may be unprofitable<br />
+- Bank runs can occur (depositors rush to withdraw)<br />
+- Early depositors may get funds, late depositors may lose</p>
+<p><strong>Historical Context</strong>:<br />
+- Bank failures have occurred throughout history<br />
+- Depositors lost funds when banks failed<br />
+- Created lack of trust in banking system</p>
+<hr />
+<h3>Deposit Insurance</h3>
+<p><strong>Purpose</strong>: Minimize credit risk for depositors</p>
+<p><strong>International Framework</strong>:<br />
+- <strong>IADI</strong>: International Association of Depositors Insurers<br />
+- Many countries participate in deposit insurance systems</p>
+<p><strong>Examples by Country</strong>:<br />
+- <strong>United States</strong>: FDIC (Federal Deposit Insurance Corporation)<br />
+- <strong>South Korea</strong>: KDIC (Korea Deposit Insurance Corporation)<br />
+- Many other countries have similar systems</p>
+<p><strong>How It Works</strong>:<br />
+- Government-backed insurance<br />
+- Guarantees deposits up to a certain amount<br />
+- Even if bank goes bankrupt, depositors are protected<br />
+- Maintains trust and confidence in financial system</p>
+<p><strong>Coverage Limits</strong>:<br />
+- <strong>US</strong>: Up to $250,000 per depositor<br />
+- <strong>South Korea</strong>: Up to 20 million Korean won per depositor<br />
+- <strong>South Korea</strong>: Up to 50 million Korean won per insurance policy holder</p>
+<p><strong>Example Problem</strong>:<br />
+- You have $100,000 in FDIC-insured account<br />
+- Bank fails, declares 40 cents on the dollar<br />
+- <strong>FDIC Insured</strong>: Receive full $100,000<br />
+- <strong>Not Insured</strong>: Receive only $40,000</p>
+<hr />
+<h3>Credit Risk from Bank's Perspective</h3>
+<p><strong>When Lending to Individuals/Small Businesses</strong>:<br />
+- No deposit insurance backing for borrowers<br />
+- Creditworthiness based on reputation and payment history<br />
+- Unexpected events can cause default:<br />
+  - Job loss<br />
+  - Medical expenses<br />
+  - Unforeseen circumstances</p>
+<p><strong>Key Point</strong>: Any circumstance that hinders borrower's ability to repay is credit risk.</p>
+<hr />
+<h3>Credit Risk and Uncertainty</h3>
+<p><strong>Impact on Finance</strong>:<br />
+- Converts deterministic problems to <strong>random problems</strong><br />
+- Payments are not guaranteed<br />
+- Uncertainty in:<br />
+  - Timing of payments<br />
+  - Size of payments<br />
+  - Whether payments will be made at all</p>
+<p><strong>Probability</strong>: Small probability associated with each payment's timing and/or size.</p>
+<p><strong>Endemic Nature</strong>: Credit risk exists in virtually all transactions with counterparties.</p>
+<hr />
+<h2>4. Collateral</h2>
+<h3>Definition</h3>
+<p><strong>Collateral</strong> is a financial or physical asset that serves as a backup for the credit risk of the borrower.</p>
+<h3>How It Works</h3>
+<p><strong>Example - Car Loan</strong>:<br />
+- Borrower takes $1,000 loan to buy car<br />
+- Car serves as collateral<br />
+- If borrower makes timely payments: Keeps car<br />
+- If borrower defaults: Bank takes ownership of car<br />
+- Car collateralizes the loan</p>
+<p><strong>Purpose</strong>:<br />
+- Reduces credit risk for lender<br />
+- Provides security if borrower defaults<br />
+- Lender can recover value through collateral</p>
+<h3>Types of Collateral</h3>
+<p><strong>Physical Collateral</strong>:<br />
+- Real estate (mortgages)<br />
+- Vehicles (auto loans)<br />
+- Equipment (business loans)<br />
+- Inventory (commercial loans)</p>
+<p><strong>Financial Collateral</strong>:<br />
+- Stocks<br />
+- Bonds<br />
+- Cash deposits<br />
+- Other securities</p>
+<h3>Bank's Perspective</h3>
+<p><strong>Banks Don't Want Collateral</strong>:<br />
+- Banks are in financial industry, not other industries<br />
+- Prefer timely payments over seizing collateral<br />
+- Focus on core business: servicing accounts and lending</p>
+<p><strong>Goal</strong>: Measure credit risk carefully to minimize defaults and focus on core business.</p>
+<hr />
+<h2>5. Financial Institutions</h2>
+<h3>Three Main Categories</h3>
+<h4>1. Depository Institutions</h4>
+<p><strong>Definition</strong>: Institutions that accept deposits and provide loans.</p>
+<p><strong>Examples</strong>:<br />
+- Banks<br />
+- Savings and loan companies<br />
+- Credit unions<br />
+- Trust companies<br />
+- Mortgage loan companies</p>
+<p><strong>Primary Function</strong>: Accept deposits and make loans.</p>
+<hr />
+<h4>2. Contractual Institutions</h4>
+<p><strong>Definition</strong>: Institutions providing long-term contractual services.</p>
+<p><strong>Examples</strong>:<br />
+- Insurance companies<br />
+- Pension funds</p>
+<p><strong>Primary Function</strong>: Provide long-term contractual financial services.</p>
+<hr />
+<h4>3. Investment Institutions</h4>
+<p><strong>Definition</strong>: Institutions that originate or manage ongoing investments.</p>
+<p><strong>Examples</strong>:<br />
+- Underwriters<br />
+- Investment banks<br />
+- Mutual funds<br />
+- Closed-end funds<br />
+- Hedge funds<br />
+- Unit investment trusts</p>
+<p><strong>Primary Function</strong>: Originate and manage investments.</p>
+<hr />
+<h3>Multinational Financial Institutions</h3>
+<p><strong>Characteristics</strong>:<br />
+- Can provide all three types of services:<br />
+  - Loans/mortgages (depository)<br />
+  - Insurance (contractual)<br />
+  - Investment management (investment)<br />
+- Offer multitude of services under one roof<br />
+- Examples: Large multinational banks</p>
+<h3>Specialized Institutions</h3>
+<p><strong>Examples</strong>:<br />
+- Mutual fund specializing in bond management<br />
+- FinTech companies providing specific services<br />
+- Companies focusing on one service type</p>
+<h3>FinTech Disruption</h3>
+<p><strong>Example - Money Transfer</strong>:<br />
+- Traditional banks: Charge hefty wiring fees<br />
+- FinTech companies: Low cost or free transfers via smartphone apps<br />
+- Disrupting traditional banking services</p>
+<hr />
+<h3>"Too Big to Fail"</h3>
+<p><strong>Concept</strong>:<br />
+- Certain large financial institutions are critical to financial system<br />
+- Their failure could cause widespread:<br />
+  - Fear and panic<br />
+  - Unpaid insurance claims<br />
+  - Failed pension payments<br />
+  - Loss of depositor funds</p>
+<p><strong>Historical Context</strong>:<br />
+- Prior to global recession, institutions ran into trouble<br />
+- Required government assistance ("bailouts")<br />
+- Term: "Too big to fail"</p>
+<p><strong>Solution</strong>: Regulation to minimize this risk and prevent problems.</p>
+<hr />
+<h2>6. Regulation</h2>
+<h3>Purpose of Financial Regulation</h3>
+<p><strong>Analogy - Sports</strong>:<br />
+- Football (soccer) has rules enforced by referees<br />
+- Rules ensure fair, safe, equitable game<br />
+- Builds confidence in spectators and sponsors<br />
+- Without rules: chaos, cheating, unfair play</p>
+<p><strong>Financial Regulation</strong>:<br />
+- Similar to sports rules<br />
+- Ensures safety and protection of stakeholders<br />
+- Includes rules, practices, and enforcement</p>
+<hr />
+<h3>Stakeholders Protected by Regulation</h3>
+<p><strong>Includes</strong>:<br />
+- Consumers<br />
+- Taxpayers<br />
+- Employers and employees<br />
+- Pension holders<br />
+- Investors<br />
+- Homeowners<br />
+- Small businesses<br />
+- Large businesses<br />
+- Financial institutions themselves</p>
+<p><strong>Goal</strong>: Protect everyone in the financial system.</p>
+<hr />
+<h3>Regulatory Challenges</h3>
+<p><strong>Complexity</strong>:<br />
+- Difficult to determine regulatory authority<br />
+- Hard to identify culprits in markets with millions/billions of transactions<br />
+- Complex trades, investments, disclosures<br />
+- Informational asymmetries<br />
+- New scenarios never seen before</p>
+<p><strong>Enforcement Issues</strong>:<br />
+- Similar to sports: selective enforcement, missed violations, bad calls<br />
+- Some companies break rules, receive fines<br />
+- Non-compliance with mandated policies</p>
+<p><strong>Goal</strong>: Ensure financial system works smoothly and trustworthily.</p>
+<hr />
+<h2>7. Insured Accounts</h2>
+<h3>Two-Way Assurance</h3>
+<p><strong>From Lender's Perspective</strong>:<br />
+- Regulation ensures transparent loan qualifications<br />
+- No-documentation loans harder to achieve<br />
+- Reduces credit risk aggregation<br />
+- Assures stakeholders of prudent lending</p>
+<p><strong>From Depositor's Perspective</strong>:<br />
+- Deposit insurance corporations provide protection<br />
+- Many countries have deposit insurance systems<br />
+- Guarantees deposits up to specified amounts<br />
+- Provides stability and trust</p>
+<hr />
+<h3>Deposit Insurance Coverage</h3>
+<p><strong>Examples</strong>:<br />
+- <strong>South Korea</strong>: <br />
+  - 20 million Korean won per depositor<br />
+  - 50 million Korean won per insurance policy holder<br />
+- <strong>United States</strong>: $250,000 per depositor (FDIC)</p>
+<p><strong>Impact</strong>:<br />
+- Depositors can "sleep well at night"<br />
+- Very safe investment<br />
+- Applies to:<br />
+  - Savings accounts<br />
+  - Certificates of deposit<br />
+  - Other insured accounts</p>
+<hr />
+<h2>8. Basics of Bonds</h2>
+<h3>Definition</h3>
+<p>A <strong>bond</strong> is a debt security by which the issuer/borrower is committed to paying back to the bondholder/lender:<br />
+1. The cash amount borrowed (principal/notional)<br />
+2. Periodic interest calculated on the principal during a given period</p>
+<hr />
+<h3>Bond Components</h3>
+<p><strong>Key Characteristics</strong>:<br />
+- <strong>Issuer/Borrower</strong>: Entity that borrows money<br />
+- <strong>Bondholder/Lender</strong>: Entity that lends money<br />
+- <strong>Principal/Notional</strong>: Amount borrowed<br />
+- <strong>Coupon Rate</strong>: Interest rate on bond<br />
+- <strong>Maturity Date</strong>: When principal is repaid<br />
+- <strong>Coupon Payments</strong>: Periodic interest payments</p>
+<hr />
+<h3>Example: U.S. Treasury Bond</h3>
+<p><strong>Given</strong>:<br />
+- Issue Date: 1/1/2024<br />
+- Maturity Date: 12/31/2025<br />
+- Coupon Rate: 4%<br />
+- Nominal Amount: $20,000,000,000<br />
+- Payment Frequency: Semi-annual</p>
+<p><strong>Calculations</strong>:</p>
+<p><strong>Coupon Payment</strong>:<br />
+- Annual coupon = $20,000,000,000 × 0.04 = $800,000,000<br />
+- Semi-annual coupon = $800,000,000 / 2 = $400,000,000</p>
+<p><strong>Payment Schedule</strong>:<br />
+- 6/30/2024: $400,000,000 (coupon)<br />
+- 12/31/2024: $400,000,000 (coupon)<br />
+- 6/30/2025: $400,000,000 (coupon)<br />
+- 12/31/2025: $400,000,000 (coupon) + $20,000,000,000 (principal)</p>
+<p><strong>Note</strong>: For semi-annual coupons, divide coupon rate by 2.</p>
+<hr />
+<h3>Why Issue Bonds?</h3>
+<p><strong>Government (U.S. Treasury)</strong>:<br />
+- Finance public interest projects<br />
+- Examples: Roads, bridges, schools<br />
+- Raise funds for government spending</p>
+<p><strong>Corporations</strong>:<br />
+- Finance investment projects<br />
+- Cost (interest rate) lower than return on projects<br />
+- Raise capital for expansion, operations</p>
+<hr />
+<h3>Bond as I.O.U.</h3>
+<p><strong>Concept</strong>:<br />
+- Borrower issues I.O.U. to bond buyer<br />
+- Borrower receives face value (notional) up front<br />
+- In exchange, borrower commits to:<br />
+  - Timely interest payments (coupons)<br />
+  - Return of principal at maturity</p>
+<hr />
+<h3>Bonds vs. Certificates of Deposit</h3>
+<p><strong>Similarities</strong>:<br />
+- Both are <strong>fixed income investments</strong><br />
+- Fixed rates provided<br />
+- Stream of income (interest payments)<br />
+- Return of principal at maturity<br />
+- Issuer commits to repay (assuming no default)</p>
+<p><strong>Differences</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Certificate of Deposit</th>
+<th>Bond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>Account</td>
+<td>Asset</td>
+</tr>
+<tr>
+<td><strong>Tradable</strong></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Market Price</strong></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Value Fluctuation</strong></td>
+<td>Fixed</td>
+<td>Can fluctuate</td>
+</tr>
+<tr>
+<td><strong>Early Withdrawal</strong></td>
+<td>Severe penalties</td>
+<td>Can sell in market</td>
+</tr>
+<tr>
+<td><strong>Liquidity</strong></td>
+<td>Low</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Three Ways to Get Paid from Bonds</h3>
+<ol>
+<li><strong>Coupon Payments</strong>: Wait until coupon date to receive interest payment</li>
+<li><strong>Principal Repayment</strong>: Wait until maturity to receive principal back</li>
+<li><strong>Market Sale</strong>: Sell bond before maturity at prevailing market price</li>
+</ol>
+<hr />
+<h3>Bond Trading</h3>
+<p><strong>Key Characteristics</strong>:<br />
+- Bonds are <strong>tradable assets</strong><br />
+- Can be sold in marketplace before maturity<br />
+- Price can fluctuate with market conditions<br />
+- Provides liquidity to bondholders</p>
+<p><strong>What Drives Bond Prices?</strong><br />
+- Interest rates<br />
+- Credit risk<br />
+- Time to maturity<br />
+- Market conditions<br />
+- (Topic of next lesson)</p>
+<hr />
+<h2>9. Key Takeaways</h2>
+<ol>
+<li><strong>Risk Categories</strong>: Systematic (market-wide) vs. Non-systematic (asset-specific)</li>
+<li><strong>Main Risk Types</strong>: Economic, Equity, Interest Rate, Model Risk</li>
+<li><strong>Default Process</strong>: Overdue payments → Default → Possible Bankruptcy</li>
+<li><strong>Credit Risk</strong>: Risk lender doesn't receive full payment; requires contractual obligations</li>
+<li><strong>Deposit Insurance</strong>: Protects depositors (FDIC, KDIC, etc.)</li>
+<li><strong>Collateral</strong>: Assets backing loans to reduce credit risk</li>
+<li><strong>Financial Institutions</strong>: Depository, Contractual, Investment</li>
+<li><strong>Regulation</strong>: Ensures safety, fairness, and trust in financial system</li>
+<li><strong>Bonds</strong>: Tradable debt securities with fixed income streams</li>
+<li><strong>Bonds vs. CDs</strong>: Bonds are tradable assets; CDs are accounts</li>
+</ol>
+<hr />
+<h2>Important Concepts Summary</h2>
+<h3>Credit Risk Factors</h3>
+<ul>
+<li>Borrower's ability to repay</li>
+<li>Borrower's willingness to repay</li>
+<li>Economic conditions</li>
+<li>Unexpected events (job loss, medical expenses)</li>
+<li>Lack of collateral</li>
+</ul>
+<h3>Risk Mitigation Tools</h3>
+<ol>
+<li><strong>Deposit Insurance</strong>: Protects depositors</li>
+<li><strong>Collateral</strong>: Secures loans</li>
+<li><strong>Regulation</strong>: Ensures prudent practices</li>
+<li><strong>Creditworthiness Assessment</strong>: Evaluates borrower's ability to repay</li>
+</ol>
+<h3>Bond Characteristics</h3>
+<ul>
+<li>Fixed income security</li>
+<li>Contractual obligation to pay</li>
+<li>Tradable asset</li>
+<li>Periodic coupon payments</li>
+<li>Principal repayment at maturity</li>
+</ul>
+<hr />
+<h2>Study Tips</h2>
+<ol>
+<li><strong>Distinguish Risk Types</strong>: Understand difference between credit risk, equity risk, and market risk</li>
+<li><strong>Default Process</strong>: Know the progression from overdue payment to default to bankruptcy</li>
+<li><strong>Deposit Insurance</strong>: Remember coverage limits and how it protects depositors</li>
+<li><strong>Collateral Purpose</strong>: Understand how collateral reduces credit risk</li>
+<li><strong>Financial Institutions</strong>: Know the three categories and their functions</li>
+<li><strong>Bond Basics</strong>: Master bond components and payment calculations</li>
+<li><strong>Bonds vs. CDs</strong>: Understand key differences, especially tradability</li>
+</ol>
+<hr />
+<h2>Next Lesson Preview</h2>
+<p>The next lesson will expand on bonds, covering what drives bond prices and how they are valued in the market.</p>

@@ -1,0 +1,232 @@
+<h1>Lesson 4: Volatility and Correlations - Practice Questions</h1>
+<h2>Correlation and Covariance</h2>
+<h3>Question 1</h3>
+<p>Given <strong>σ_A = 15%</strong>, <strong>σ_B = 20%</strong>, and <strong>ρ_A,B = 0.6</strong>, calculate the <strong>covariance σ_A,B</strong>.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>σ_A,B = ρ_A,B × σ_A × σ_B
+σ_A,B = 0.6 × 0.15 × 0.20
+σ_A,B = 0.6 × 0.03
+σ_A,B = 0.018 = 1.8%
+</code></pre>
+<p><strong>Answer:</strong> <strong>Covariance = 0.018 (or 1.8%)</strong></p>
+<hr />
+<h3>Question 2</h3>
+<p>If volatilities increase to <strong>σ_A = 30%</strong> and <strong>σ_B = 40%</strong>, but correlation stays at <strong>ρ_A,B = 0.6</strong>, what is the new covariance? Compare it to Question 1.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>σ_A,B = 0.6 × 0.30 × 0.40
+σ_A,B = 0.6 × 0.12
+σ_A,B = 0.072 = 7.2%
+</code></pre>
+<p><strong>Comparison:</strong><br />
+- <strong>Original covariance:</strong> 0.018 (1.8%)<br />
+- <strong>New covariance:</strong> 0.072 (7.2%)<br />
+- <strong>Increase:</strong> 4x higher</p>
+<p><strong>Answer:</strong> <strong>New covariance = 0.072 (7.2%)</strong>, which is <strong>4 times higher</strong> than the original, even though correlation stayed the same. This demonstrates how increased volatilities amplify covariance and portfolio risk.</p>
+<hr />
+<h3>Question 3</h3>
+<p>A portfolio has <strong>w_A = 0.5</strong>, <strong>w_B = 0.5</strong>, <strong>σ_A = 10%</strong>, <strong>σ_B = 15%</strong>, <strong>ρ = 0.5</strong>. Calculate portfolio variance. Then recalculate if volatilities double (<strong>σ_A = 20%</strong>, <strong>σ_B = 30%</strong>) but correlation stays the same.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Part A: Original Portfolio Variance</strong></p>
+<pre><code>σ_P² = w_A² σ_A² + w_B² σ_B² + 2 ρ w_A w_B σ_A σ_B
+σ_P² = 0.25 × 0.01 + 0.25 × 0.0225 + 2 × 0.5 × 0.25 × 0.015
+σ_P² = 0.0025 + 0.005625 + 0.00375
+σ_P² = 0.011875
+σ_P = √0.011875 = 0.1090 = 10.90%
+</code></pre>
+<p><strong>Part B: Doubled Volatilities</strong></p>
+<pre><code>σ_P² = 0.25 × 0.04 + 0.25 × 0.09 + 2 × 0.5 × 0.25 × 0.06
+σ_P² = 0.01 + 0.0225 + 0.015
+σ_P² = 0.0475
+σ_P = √0.0475 = 0.2179 = 21.79%
+</code></pre>
+<p><strong>Answer:</strong><br />
+- <strong>Original:</strong> σ_P = 10.90%<br />
+- <strong>Doubled volatilities:</strong> σ_P = 21.79% (exactly <strong>2x</strong>, showing that portfolio volatility scales with individual volatilities when correlation stays constant)</p>
+<hr />
+<h2>Market Events</h2>
+<h3>Question 4</h3>
+<p>Bitcoin closed at <strong>$42,390</strong> on January 18, 2022, and dropped to <strong>$35,103</strong> over the next four days. Calculate the return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Return = (S_t₂ - S_t₁) / S_t₁
+Return = ($35,103 - $42,390) / $42,390
+Return = -$7,287 / $42,390
+Return = -0.1719 = -17.19%
+</code></pre>
+<p><strong>Answer:</strong> <strong>Return = -17.19%</strong> (loss)</p>
+<hr />
+<h3>Question 5</h3>
+<p>If Bitcoin was bought on January 22, 2022, at <strong>$35,103</strong> and sold on February 6, 2022, at <strong>$42,423</strong>, what was the return?</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Return = ($42,423 - $35,103) / $35,103
+Return = $7,320 / $35,103
+Return = 0.2085 = 20.85%
+</code></pre>
+<p><strong>Answer:</strong> <strong>Return = +20.85%</strong> (gain)</p>
+<p><strong>Key Insight:</strong> Bitcoin recovered the loss in about 2 weeks, demonstrating its high volatility.</p>
+<hr />
+<h3>Question 6</h3>
+<p>Meta Platforms fell <strong>26%</strong> on February 3, 2022. If its market capitalization before the drop was <strong>$965 billion</strong>, what was the value loss?</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Value Loss = Market Cap × Percentage Drop
+Value Loss = $965B × 0.26
+Value Loss = $250.9 billion ≈ $251 billion
+</code></pre>
+<p><strong>Answer:</strong> <strong>Value loss ≈ $251 billion</strong></p>
+<hr />
+<h2>Correlation Regime Changes</h2>
+<h3>Question 7</h3>
+<p>Explain why correlations might increase during high volatility periods, and what this means for diversification.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Why Correlations Increase:</strong><br />
+- During market stress, <strong>common factors</strong> (fear, uncertainty, liquidity concerns) affect all assets<br />
+- Assets that normally move independently start responding to the <strong>same external shocks</strong><br />
+- <strong>"Everything falls together"</strong> during crises</p>
+<p><strong>Impact on Diversification:</strong><br />
+- <strong>Diversification benefits disappear</strong> when needed most<br />
+- Assets that were supposed to provide protection become <strong>highly correlated</strong><br />
+- Portfolio risk <strong>increases</strong> beyond what static correlation models predict<br />
+- This is called <strong>"correlation breakdown"</strong> or <strong>"regime change"</strong></p>
+<p><strong>Answer:</strong> Correlations increase during high volatility because common stress factors affect all assets simultaneously. This reduces diversification effectiveness when it's needed most, as assets that normally move independently become highly correlated.</p>
+<hr />
+<h3>Question 8</h3>
+<p>A portfolio has assets A and B. In a <strong>low volatility regime</strong>: <strong>σ_A = 8%</strong>, <strong>σ_B = 12%</strong>, <strong>ρ = 0.3</strong>. In a <strong>high volatility regime</strong>: <strong>σ_A = 16%</strong>, <strong>σ_B = 24%</strong>, <strong>ρ = 0.7</strong>. Calculate portfolio standard deviation for both regimes (assume <strong>w_A = w_B = 0.5</strong>).</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Low Volatility Regime:</strong></p>
+<pre><code>σ_P² = 0.25 × 0.0064 + 0.25 × 0.0144 + 2 × 0.3 × 0.25 × 0.0096
+σ_P² = 0.0016 + 0.0036 + 0.00144
+σ_P² = 0.00664
+σ_P = 8.15%
+</code></pre>
+<p><strong>High Volatility Regime:</strong></p>
+<pre><code>σ_P² = 0.25 × 0.0256 + 0.25 × 0.0576 + 2 × 0.7 × 0.25 × 0.0384
+σ_P² = 0.0064 + 0.0144 + 0.01344
+σ_P² = 0.03424
+σ_P = 18.51%
+</code></pre>
+<p><strong>Answer:</strong><br />
+- <strong>Low volatility:</strong> σ_P = 8.15%<br />
+- <strong>High volatility:</strong> σ_P = 18.51%</p>
+<p><strong>Key Insight:</strong> Both increased volatilities AND increased correlation contribute to higher portfolio risk in the high volatility regime.</p>
+<hr />
+<h2>Principal Component Analysis (PCA)</h2>
+<h3>Question 9</h3>
+<p>What is Principal Component Analysis (PCA) used for in finance?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>PCA is used to:</strong><br />
+1. <strong>Exploit high correlations</strong> in a correlation matrix<br />
+2. <strong>Identify common sources of variation</strong> (common factors)<br />
+3. <strong>Reduce dimensionality</strong> while preserving information<br />
+4. <strong>Understand what drives correlations</strong> between assets</p>
+<p><strong>Applications:</strong><br />
+- Identify <strong>systematic risk</strong> vs. <strong>idiosyncratic risk</strong><br />
+- Determine which <strong>common factors</strong> explain most variation<br />
+- Simplify complex correlation structures for portfolio construction<br />
+- Help with <strong>risk management</strong> and <strong>portfolio optimization</strong></p>
+<p><strong>Answer:</strong> PCA is a statistical technique used to identify common sources of variation in highly correlated assets, helping to understand systematic vs. idiosyncratic risk and simplify portfolio construction.</p>
+<hr />
+<h2>VIX Index</h2>
+<h3>Question 10</h3>
+<p>What does a VIX reading of <strong>35</strong> indicate about market conditions?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>VIX = 35</strong> indicates:<br />
+- <strong>High expected volatility</strong> (&gt; 30)<br />
+- <strong>Fearful market</strong> conditions<br />
+- Investors expect significant price swings<br />
+- Potential for <strong>market stress</strong> or <strong>crisis</strong></p>
+<p><strong>Implications:</strong><br />
+- <strong>Correlations may increase</strong> (reducing diversification)<br />
+- <strong>Portfolio risk</strong> is elevated<br />
+- May be a good time to <strong>hedge</strong> or <strong>reduce risk exposure</strong><br />
+- Could signal <strong>buying opportunities</strong> for contrarian investors</p>
+<p><strong>Answer:</strong> VIX = 35 indicates high expected volatility and fearful market conditions, suggesting increased correlations and reduced diversification effectiveness.</p>
+<hr />
+<h2>Conceptual Questions</h2>
+<h3>Question 11</h3>
+<p>Why might an asset allocation ETF (fund-of-funds) still experience losses during market stress, even though it holds multiple asset classes?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Reasons:</strong><br />
+1. <strong>Correlation breakdown</strong> - During stress, correlations increase across asset classes, reducing diversification benefits<br />
+2. <strong>Systematic risk</strong> - Common factors (fear, liquidity, economic conditions) affect all asset classes<br />
+3. <strong>Volatility amplification</strong> - Increased volatilities in all asset classes amplify portfolio risk<br />
+4. <strong>Regime change</strong> - Market behavior shifts to a high correlation regime where diversification is less effective</p>
+<p><strong>Example:</strong> In early 2022, bonds, equities, and Bitcoin all "took a hit" simultaneously, showing that even diversified portfolios can suffer during market stress.</p>
+<p><strong>Answer:</strong> Asset allocation ETFs can still lose value during stress because correlations increase across asset classes, systematic risk affects everything, and increased volatilities amplify portfolio risk, reducing diversification effectiveness when it's needed most.</p>
+<hr />
+<h3>Question 12</h3>
+<p>Explain the relationship between covariance and correlation, and why covariance can increase even when correlation stays constant.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Relationship:</strong></p>
+<pre><code>σ_A,B = ρ_A,B × σ_A × σ_B
+</code></pre>
+<p><strong>Why Covariance Can Increase:</strong><br />
+- <strong>Covariance</strong> is the <strong>product</strong> of correlation and individual volatilities<br />
+- Even if <strong>correlation stays constant</strong>, if <strong>σ_A</strong> or <strong>σ_B</strong> increases, <strong>covariance increases</strong><br />
+- Covariance is <strong>not scaled</strong> (can be any value), while correlation is bounded [-1, 1]</p>
+<p><strong>Example:</strong><br />
+- <strong>Low volatility:</strong> σ_A = 10%, σ_B = 15%, ρ = 0.5 → σ_A,B = 0.75%<br />
+- <strong>High volatility:</strong> σ_A = 20%, σ_B = 30%, ρ = 0.5 → σ_A,B = 3.0%<br />
+- <strong>Same correlation</strong>, but <strong>4x higher covariance</strong></p>
+<p><strong>Impact:</strong> Higher covariance increases portfolio variance and risk, even with constant correlation.</p>
+<p><strong>Answer:</strong> Covariance = correlation × σ_A × σ_B. Covariance increases when individual volatilities increase, even if correlation stays constant, because it's the product of all three factors. This amplifies portfolio risk during volatile periods.</p>
+<hr />
+<h3>Question 13</h3>
+<p>What is a "correlation breakdown" and when does it typically occur?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Definition:</strong> <strong>Correlation breakdown</strong> occurs when assets that normally have <strong>low correlation</strong> become <strong>highly correlated</strong> during market stress.</p>
+<p><strong>When It Occurs:</strong><br />
+- <strong>Market crises</strong> or <strong>financial panics</strong><br />
+- <strong>High volatility periods</strong><br />
+- <strong>Economic recessions</strong><br />
+- <strong>Geopolitical events</strong><br />
+- <strong>Liquidity crises</strong></p>
+<p><strong>Example:</strong><br />
+- <strong>Normal times:</strong> Stocks and bonds may have low correlation (stocks up, bonds down)<br />
+- <strong>Financial crisis:</strong> Both fall together (correlation increases)</p>
+<p><strong>Impact:</strong> Diversification benefits <strong>disappear</strong> when needed most, as all assets move together.</p>
+<p><strong>Answer:</strong> Correlation breakdown is when normally low-correlated assets become highly correlated during market stress, typically occurring during crises, high volatility periods, or economic downturns, reducing diversification effectiveness.</p>
+<hr />
+<h2>Comprehensive Analysis</h2>
+<h3>Question 14</h3>
+<p>Compare the correlation matrices for 2021 and 2022. What patterns do you observe, and what do they tell us about market behavior?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>2021 (Low Volatility Period):</strong><br />
+- <strong>Correlations:</strong> Generally high (0.6 to 0.9)<br />
+- <strong>Pattern:</strong> Most sectors move together in a bull market<br />
+- <strong>Examples:</strong> XLB-XLI = 0.91, XLF-XLI = 0.89<br />
+- <strong>Interpretation:</strong> Strong positive correlations as all sectors benefit from market growth</p>
+<p><strong>2022 (High Volatility Period):</strong><br />
+- <strong>Correlations:</strong> More varied (0.2 to 0.5), with some very low values<br />
+- <strong>Pattern:</strong> Sectors diverge in their responses to stress<br />
+- <strong>Examples:</strong> XLB-XLI = 0.49, XLE-XLP = 0.0056 (near-zero)<br />
+- <strong>Interpretation:</strong> Different sectors respond differently to market stress, creating more diversification opportunities</p>
+<p><strong>Key Insights:</strong><br />
+1. <strong>Correlations change</strong> between different market regimes<br />
+2. <strong>Not always linear</strong> - high volatility doesn't always mean uniformly high correlations<br />
+3. <strong>Sector-specific factors</strong> matter - some sectors maintain low correlation even during stress<br />
+4. <strong>Diversification potential</strong> may actually increase in some high volatility scenarios</p>
+<p><strong>Answer:</strong> 2021 shows high correlations (0.6-0.9) as sectors moved together in a bull market. 2022 shows more varied correlations (0.2-0.5), with sectors diverging in response to stress. This demonstrates that correlations change between regimes and that the volatility-correlation relationship is not always linear.</p>
+<hr />
+<h3>Question 15</h3>
+<p>An investor holds a portfolio with <strong>60% stocks</strong> and <strong>40% bonds</strong>. During normal times, correlation is <strong>0.2</strong>. During a financial crisis, correlation increases to <strong>0.8</strong>. Stock volatility increases from <strong>15% to 25%</strong>, and bond volatility increases from <strong>5% to 10%</strong>. Calculate portfolio standard deviation for both scenarios.</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Normal Times:</strong></p>
+<pre><code>w_stocks = 0.6, w_bonds = 0.4
+σ_stocks = 0.15, σ_bonds = 0.05, ρ = 0.2
+
+σ_P² = 0.36 × 0.0225 + 0.16 × 0.0025 + 2 × 0.2 × 0.24 × 0.0075
+σ_P² = 0.0081 + 0.0004 + 0.00072
+σ_P² = 0.00922
+σ_P = 9.61%
+</code></pre>
+<p><strong>Crisis Period:</strong></p>
+<pre><code>σ_stocks = 0.25, σ_bonds = 0.10, ρ = 0.8
+
+σ_P² = 0.36 × 0.0625 + 0.16 × 0.01 + 2 × 0.8 × 0.24 × 0.025
+σ_P² = 0.0225 + 0.0016 + 0.0096
+σ_P² = 0.0337
+σ_P = 18.36%
+</code></pre>
+<p><strong>Answer:</strong><br />
+- <strong>Normal times:</strong> σ_P = 9.61%<br />
+- <strong>Crisis period:</strong> σ_P = 18.36%</p>
+<p><strong>Key Insight:</strong> Portfolio risk nearly <strong>doubles</strong> during crisis due to both increased volatilities AND increased correlation, demonstrating why diversification may fail when needed most.</p>

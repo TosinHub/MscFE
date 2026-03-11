@@ -4,3 +4,6 @@
 # Ignore learning-in-public content
 linkedin-posts/
 forum-posts/
+
+# FinCalc Pro - Separate repository (moved to ~/Projects/fincalc-pro)
+fincalc-pro/

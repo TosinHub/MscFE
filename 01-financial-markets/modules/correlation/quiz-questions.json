@@ -1,0 +1,1161 @@
+{
+  "module": "correlation",
+  "course": "01-financial-markets",
+  "title": "Correlation - Quiz Questions",
+  "description": "Quiz questions covering portfolio returns, standard deviations, and correlation",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "correlation-001",
+      "question": "What is the formula for calculating the expected return of a two-asset portfolio?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "r_P = (r_A + r_B) / 2"},
+        {"key": "B", "text": "r_P = w_A × r_A + w_B × r_B", "correct": true},
+        {"key": "C", "text": "r_P = r_A × r_B"},
+        {"key": "D", "text": "r_P = √(w_A × r_A² + w_B × r_B²)"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Portfolio return is calculated as a weighted average of individual asset returns, where w_A and w_B are the portfolio weights (proportions) that must sum to 1.",
+      "concepts": ["portfolio return", "weighted average", "portfolio weights"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-002",
+      "question": "A portfolio consists of 40% Stock A (expected return 6%) and 60% Stock B (expected return 12%). What is the expected portfolio return?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "8.0%"},
+        {"key": "B", "text": "9.0%"},
+        {"key": "C", "text": "9.6%", "correct": true},
+        {"key": "D", "text": "10.2%"}
+      ],
+      "correct_answer": "C",
+      "explanation": "r_P = 0.40 × 6% + 0.60 × 12% = 2.4% + 7.2% = 9.6%",
+      "concepts": ["portfolio return", "weighted average"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-003",
+      "question": "Which of the following is a key property of portfolio return?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "It is non-linear with respect to individual returns"},
+        {"key": "B", "text": "It is linear with respect to individual returns", "correct": true},
+        {"key": "C", "text": "It always equals the average of individual returns"},
+        {"key": "D", "text": "It depends on correlation between assets"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Portfolio return is linear - it's a simple weighted average of individual asset returns. This is different from portfolio standard deviation, which is non-linear and depends on correlation.",
+      "concepts": ["portfolio return", "linearity"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-004",
+      "question": "What does a negative weight in a portfolio represent?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A loss on that asset"},
+        {"key": "B", "text": "A short position in that asset", "correct": true},
+        {"key": "C", "text": "An asset with negative return"},
+        {"key": "D", "text": "An asset that should be removed from the portfolio"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A negative weight represents a short position - selling an asset you don't own. The proceeds from the short sale can be used to buy more of another asset, creating leverage.",
+      "concepts": ["short selling", "negative weights", "leverage"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-005",
+      "question": "What is the formula for portfolio standard deviation for a two-asset portfolio?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "σ_P = w_A × σ_A + w_B × σ_B"},
+        {"key": "B", "text": "σ_P = √(w_A² × σ_A² + w_B² × σ_B² + 2 × ρ_A,B × w_A × w_B × σ_A × σ_B)", "correct": true},
+        {"key": "C", "text": "σ_P = w_A² × σ_A² + w_B² × σ_B²"},
+        {"key": "D", "text": "σ_P = (σ_A + σ_B) / 2"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Portfolio standard deviation is non-linear and depends on correlation (ρ_A,B). The formula includes three terms: two variance terms (squared weights and squared standard deviations) and one covariance term (involving correlation).",
+      "concepts": ["portfolio standard deviation", "correlation", "variance", "covariance"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-006",
+      "question": "An equally weighted portfolio has Asset A (σ_A = 4%) and Asset B (σ_B = 10%) with correlation ρ = 0.60. Calculate the portfolio standard deviation.",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "options": [
+        {"key": "A", "text": "5.2%"},
+        {"key": "B", "text": "6.4%", "correct": true},
+        {"key": "C", "text": "7.0%"},
+        {"key": "D", "text": "8.5%"}
+      ],
+      "correct_answer": "B",
+      "explanation": "σ_P = √(0.50² × 0.04² + 0.50² × 0.10² + 2 × 0.60 × 0.50 × 0.50 × 0.04 × 0.10) = √(0.0004 + 0.0025 + 0.0012) = √(0.0041) = 6.40%",
+      "concepts": ["portfolio standard deviation", "correlation", "calculation"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-007",
+      "question": "Which of the following is the ONLY way a long-only portfolio's variance can be less than the variance of each individual security?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "When one asset has zero variance"},
+        {"key": "B", "text": "When assets have negative correlation", "correct": true},
+        {"key": "C", "text": "When portfolio weights are equal"},
+        {"key": "D", "text": "This is never possible"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Negative correlation is the only way (for long-only portfolios) that portfolio variance can be less than each individual asset's variance. When assets move in opposite directions, they hedge each other, reducing overall portfolio risk.",
+      "concepts": ["negative correlation", "diversification", "hedging", "portfolio variance"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-008",
+      "question": "What is the Coefficient of Variation (CV) formula for a portfolio?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "CV_P = r_P / σ_P"},
+        {"key": "B", "text": "CV_P = σ_P / r_P", "correct": true},
+        {"key": "C", "text": "CV_P = (r_P - r_rf) / σ_P"},
+        {"key": "D", "text": "CV_P = σ_P² / r_P"}
+      ],
+      "correct_answer": "B",
+      "explanation": "CV_P = σ_P / r_P measures the number of volatility points per unit of return. A lower CV indicates better risk-adjusted returns (more return per unit of risk).",
+      "concepts": ["coefficient of variation", "risk-adjusted returns"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-009",
+      "question": "What is the Sharpe Ratio formula for a portfolio?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "SR_P = r_P / σ_P"},
+        {"key": "B", "text": "SR_P = σ_P / (r_P - r_rf)"},
+        {"key": "C", "text": "SR_P = (r_P - r_rf) / σ_P", "correct": true},
+        {"key": "D", "text": "SR_P = (r_P - r_rf) / σ_P²"}
+      ],
+      "correct_answer": "C",
+      "explanation": "SR_P = (r_P - r_rf) / σ_P measures excess return per unit of risk. Higher Sharpe Ratio indicates better risk-adjusted performance.",
+      "concepts": ["sharpe ratio", "risk-adjusted returns", "excess return"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-010",
+      "question": "A portfolio has return 8%, standard deviation 5.162%, and risk-free rate 1%. What is the Sharpe Ratio?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "1.25"},
+        {"key": "B", "text": "1.36", "correct": true},
+        {"key": "C", "text": "1.55"},
+        {"key": "D", "text": "1.65"}
+      ],
+      "correct_answer": "B",
+      "explanation": "SR_P = (8% - 1%) / 5.162% = 7% / 5.162% = 1.356 ≈ 1.36",
+      "concepts": ["sharpe ratio", "calculation"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-011",
+      "question": "How do you calculate portfolio weight from shares and prices?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "w_A = q_A / (q_A + q_B)"},
+        {"key": "B", "text": "w_A = (q_A × p_A) / (q_A × p_A + q_B × p_B)", "correct": true},
+        {"key": "C", "text": "w_A = p_A / (p_A + p_B)"},
+        {"key": "D", "text": "w_A = q_A × p_A"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Portfolio weights represent proportions of market value, not just number of shares. w_A = MV_A / (MV_A + MV_B) = (q_A × p_A) / (q_A × p_A + q_B × p_B).",
+      "concepts": ["portfolio weights", "market value", "shares", "prices"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-012",
+      "question": "What is a dollar-neutral portfolio?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A portfolio with zero return"},
+        {"key": "B", "text": "A portfolio where weights sum to zero", "correct": true},
+        {"key": "C", "text": "A portfolio with equal weights"},
+        {"key": "D", "text": "A portfolio with zero risk"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A dollar-neutral portfolio has weights that sum to zero, meaning you're short one asset and long another in equal dollar amounts. This requires no net capital investment.",
+      "concepts": ["dollar-neutral", "short selling", "hedge funds"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-013",
+      "question": "What is the key difference between portfolio return and portfolio standard deviation?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Return is always positive, standard deviation is always negative"},
+        {"key": "B", "text": "Return is linear, standard deviation is non-linear", "correct": true},
+        {"key": "C", "text": "Return depends on correlation, standard deviation does not"},
+        {"key": "D", "text": "There is no difference"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Portfolio return is linear (weighted average), while portfolio standard deviation is non-linear due to the square root and correlation term. This non-linearity is what enables diversification benefits.",
+      "concepts": ["linearity", "non-linearity", "portfolio return", "portfolio standard deviation"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-014",
+      "question": "In the portfolio variance formula, which term represents the interaction between assets?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "w_A² × σ_A²"},
+        {"key": "B", "text": "w_B² × σ_B²"},
+        {"key": "C", "text": "2 × ρ_A,B × w_A × w_B × σ_A × σ_B", "correct": true},
+        {"key": "D", "text": "w_A × σ_A + w_B × σ_B"}
+      ],
+      "correct_answer": "C",
+      "explanation": "The third term (2 × ρ_A,B × w_A × w_B × σ_A × σ_B) represents the covariance/interaction between the two assets. This is the only term that can be negative (when correlation is negative), allowing portfolio variance to be reduced below a simple weighted average.",
+      "concepts": ["covariance", "correlation", "portfolio variance", "interaction term"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-015",
+      "question": "When correlation equals 1.0 (perfect positive correlation), what happens to portfolio standard deviation?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "It equals the weighted average of individual standard deviations", "correct": true},
+        {"key": "B", "text": "It is always zero"},
+        {"key": "C", "text": "It is always less than individual standard deviations"},
+        {"key": "D", "text": "It cannot be calculated"}
+      ],
+      "correct_answer": "A",
+      "explanation": "With perfect positive correlation (ρ = 1.0), assets move in perfect lockstep, so there is no diversification benefit. Portfolio standard deviation equals the weighted average of individual standard deviations.",
+      "concepts": ["perfect correlation", "diversification", "portfolio standard deviation"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-016",
+      "question": "Diversification is best defined as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Maximizing portfolio returns"},
+        {"key": "B", "text": "The absence of perfect correlation", "correct": true},
+        {"key": "C", "text": "Holding only one asset"},
+        {"key": "D", "text": "Correlation equal to 1"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Diversification is the absence of perfect correlation. Whenever correlation is less than 1—by any amount—you have diversification.",
+      "concepts": ["diversification", "correlation"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-017",
+      "question": "For an equally weighted portfolio with σ_A = 3%, σ_B = 8%, what is σ_P when ρ_A,B = −1?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "2.50%", "correct": true},
+        {"key": "B", "text": "3.00%"},
+        {"key": "C", "text": "4.27%"},
+        {"key": "D", "text": "5.50%"}
+      ],
+      "correct_answer": "A",
+      "explanation": "σ_P = √(0.25×0.0009 + 0.25×0.0064 + 2×(−1)×0.25×0.0024) = √0.000625 = 2.50%. Perfect negative correlation maximizes diversification.",
+      "concepts": ["portfolio standard deviation", "negative correlation", "diversification"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-018",
+      "question": "The variance reduction (vs ρ = 1) formula is:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "(1 − ρ) × (2 w_A w_B σ_A σ_B)", "correct": true},
+        {"key": "B", "text": "(1 + ρ) × (w_A σ_A + w_B σ_B)"},
+        {"key": "C", "text": "ρ × (w_A² σ_A² + w_B² σ_B²)"},
+        {"key": "D", "text": "(1 − ρ) / (σ_A σ_B)"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Variance reduction vs ρ = 1 equals (1 − ρ_A,B) × (2 w_A w_B σ_A σ_B). Lower correlation ⇒ larger reduction.",
+      "concepts": ["variance reduction", "diversification", "correlation"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-019",
+      "question": "Pearson correlation measures:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Monotonic association only"},
+        {"key": "B", "text": "Linear association between two variables", "correct": true},
+        {"key": "C", "text": "Rank agreement only"},
+        {"key": "D", "text": "Variance of a single asset"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Pearson correlation measures the strength of linear association between two random variables. It uses covariance and standard deviations.",
+      "concepts": ["Pearson correlation", "linear association"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-020",
+      "question": "The Pearson correlation formula ρ_A,B = σ_A,B / (σ_A × σ_B) uses:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Ranks of X and Y"},
+        {"key": "B", "text": "Covariance and standard deviations of A and B", "correct": true},
+        {"key": "C", "text": "Concordant and discordant pairs"},
+        {"key": "D", "text": "Weights only"}
+      ],
+      "correct_answer": "B",
+      "explanation": "ρ_A,B = σ_A,B / (σ_A × σ_B), where σ_A,B is covariance and σ_A, σ_B are standard deviations. Ranks and concordant/discordant pairs are used by Spearman and Kendall.",
+      "concepts": ["Pearson correlation", "covariance", "standard deviation"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-021",
+      "question": "Spearman correlation uses:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Raw values only"},
+        {"key": "B", "text": "Ranks of the data", "correct": true},
+        {"key": "C", "text": "Only covariance"},
+        {"key": "D", "text": "Weights and returns only"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Spearman correlation replaces data with ranks and measures monotonic association. It does not assume linearity.",
+      "concepts": ["Spearman correlation", "ranks", "monotonic"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-022",
+      "question": "Spearman's formula ρ = 1 − [6 × Σ d_i²] / [n(n² − 1)] uses d_i =",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "rank(X_i) − rank(Y_i)", "correct": true},
+        {"key": "B", "text": "X_i − Y_i"},
+        {"key": "C", "text": "σ_A − σ_B"},
+        {"key": "D", "text": "C − D"}
+      ],
+      "correct_answer": "A",
+      "explanation": "d_i = rank(X_i) − rank(Y_i). The squared differences are summed and used in Spearman's formula.",
+      "concepts": ["Spearman correlation", "ranks", "formula"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-023",
+      "question": "For Y = X³, why can Spearman be 1 while Pearson is less than 1?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Spearman uses raw values"},
+        {"key": "B", "text": "Spearman measures monotonic association; Pearson measures linear", "correct": true},
+        {"key": "C", "text": "Pearson uses ranks"},
+        {"key": "D", "text": "There is no difference"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Y = X³ is a perfect monotonic relationship. Spearman uses ranks and captures order, so ρ_Spearman = 1. Pearson penalizes non-linearity, so ρ_Pearson < 1.",
+      "concepts": ["Spearman", "Pearson", "monotonic", "linear"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-024",
+      "question": "Kendall's τ is computed as:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "(C + D) / (C − D)"},
+        {"key": "B", "text": "(C − D) / (C + D)", "correct": true},
+        {"key": "C", "text": "1 − [6 Σ d²] / [n(n² − 1)]"},
+        {"key": "D", "text": "σ_A,B / (σ_A × σ_B)"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Kendall's τ = (C − D) / (C + D), where C = concordant pairs and D = discordant pairs.",
+      "concepts": ["Kendall's tau", "concordant", "discordant"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-025",
+      "question": "When is Kendall's τ preferred over Spearman's ρ?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "When data are perfectly linear"},
+        {"key": "B", "text": "For ordinal data, ties, or when robustness matters", "correct": true},
+        {"key": "C", "text": "When Pearson fails"},
+        {"key": "D", "text": "Only for large samples"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Kendall's τ is often preferred for ordinal data, tied ranks, and when robustness to outliers is important. It has good statistical properties.",
+      "concepts": ["Kendall's tau", "Spearman", "ordinal", "robustness"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-026",
+      "question": "For Y = X² with X symmetric around 0, both Pearson and Spearman can be 0 because:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The relationship is linear"},
+        {"key": "B", "text": "The relationship is non-monotonic (e.g. U-shaped)", "correct": true},
+        {"key": "C", "text": "There are no ranks"},
+        {"key": "D", "text": "Correlation is always 0"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Y = X² is non-monotonic (U-shaped). Pearson detects linear association; Spearman detects monotonic association. Neither captures this form, so both can be 0.",
+      "concepts": ["Pearson", "Spearman", "non-monotonic", "U-shaped"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-027",
+      "question": "ρ = −1 is often called a:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Perfect positive correlation"},
+        {"key": "B", "text": "Perfect negative correlation or perfect hedge", "correct": true},
+        {"key": "C", "text": "Zero correlation"},
+        {"key": "D", "text": "Diversification-free portfolio"}
+      ],
+      "correct_answer": "B",
+      "explanation": "ρ = −1 is perfect negative correlation, or a 'perfect hedge.' When one asset gains, the other tends to lose proportionally.",
+      "concepts": ["perfect negative correlation", "hedging"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-028",
+      "question": "The Efficient Frontier represents:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Portfolios with minimum return"},
+        {"key": "B", "text": "Portfolios that maximize return for a given risk (or minimize risk for a given return)", "correct": true},
+        {"key": "C", "text": "Only single-asset portfolios"},
+        {"key": "D", "text": "The line ρ = 1"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The Efficient Frontier is the set of portfolios that offer the best return for each level of risk (or minimum risk for each level of return). The relationship between σ_P and ρ is a curve, not a line.",
+      "concepts": ["Efficient Frontier", "portfolio", "risk-return"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-029",
+      "question": "Pearson correlation is _____; Spearman and Kendall are _____.",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "non-parametric; parametric"},
+        {"key": "B", "text": "parametric; non-parametric", "correct": true},
+        {"key": "C", "text": "rank-based; covariance-based"},
+        {"key": "D", "text": "ordinal; continuous"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Pearson is parametric (assumes normality). Spearman and Kendall are non-parametric and use ranks; they do not require normality.",
+      "concepts": ["parametric", "non-parametric", "Pearson", "Spearman", "Kendall"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-030",
+      "question": "Finding real-world assets with correlation exactly −1 or +1 is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Common"},
+        {"key": "B", "text": "Extremely difficult", "correct": true},
+        {"key": "C", "text": "Required for diversification"},
+        {"key": "D", "text": "Only possible for bonds"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Finding real-world assets with correlation exactly −1 or +1 is extremely difficult. The theory still shows how correlation drives diversification.",
+      "concepts": ["correlation", "diversification", "real world"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-031",
+      "question": "What is the formula for calculating ETF Net Asset Value (NAV)?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "NAV = Assets / Shares Outstanding"},
+        {"key": "B", "text": "NAV = (Assets - Liabilities) / ETF Shares Outstanding", "correct": true},
+        {"key": "C", "text": "NAV = Liabilities / Assets"},
+        {"key": "D", "text": "NAV = Shares Outstanding / Assets"}
+      ],
+      "correct_answer": "B",
+      "explanation": "NAV = (Assets - Liabilities) / ETF Shares Outstanding. This represents the per-share value of the ETF's underlying portfolio, net of liabilities.",
+      "concepts": ["NAV", "ETF", "net asset value"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-032",
+      "question": "The first ETF, SPY, was launched to track which index?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "NASDAQ-100"},
+        {"key": "B", "text": "Dow Jones Industrial Average"},
+        {"key": "C", "text": "Standard & Poor's 500 Index (S&P 500)", "correct": true},
+        {"key": "D", "text": "Russell 2000"}
+      ],
+      "correct_answer": "C",
+      "explanation": "SPY (SPDR S&P 500 ETF Trust) was the first ETF, launched nearly 30 years ago to track the S&P 500, which represents the largest 500 stocks by market capitalization.",
+      "concepts": ["ETF", "SPY", "S&P 500", "history"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-033",
+      "question": "Which of the following is NOT a benefit of ETFs?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Broad market diversification"},
+        {"key": "B", "text": "Professional management"},
+        {"key": "C", "text": "Trading flexibility (intra-day trading)"},
+        {"key": "D", "text": "No expense ratios", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "ETFs do have expense ratios (fees). The benefits include broad market diversification, professional management, and trading flexibility, but ETFs are not free—they charge expense ratios.",
+      "concepts": ["ETF benefits", "expense ratio"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-034",
+      "question": "An ETF has a gross return of 8% and an expense ratio of 0.75%. What is the net return?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "7.25%", "correct": true},
+        {"key": "B", "text": "8.75%"},
+        {"key": "C", "text": "8.00%"},
+        {"key": "D", "text": "7.50%"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Net Return = Gross Return - Expense Ratio = 8% - 0.75% = 7.25%. The expense ratio reduces the investor's net return.",
+      "concepts": ["expense ratio", "net return", "calculation"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-035",
+      "question": "What is tracking error?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The difference between ETF return and benchmark return", "correct": true},
+        {"key": "B", "text": "The expense ratio of an ETF"},
+        {"key": "C", "text": "The bid-ask spread"},
+        {"key": "D", "text": "The NAV calculation"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Tracking error is the difference between an ETF's actual return and its benchmark return. Positive tracking error means outperformance; negative means underperformance.",
+      "concepts": ["tracking error", "ETF", "benchmark"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-036",
+      "question": "Passive ETFs typically have expense ratios in the range of:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "0.03% - 0.20%", "correct": true},
+        {"key": "B", "text": "0.29% - 0.74%"},
+        {"key": "C", "text": "1.0% - 2.0%"},
+        {"key": "D", "text": "0.5% - 1.5%"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Passive ETFs typically have very low expense ratios (0.03% - 0.20%) because they require minimal management and have low turnover. Active ETFs have higher expense ratios (0.29% - 0.74%).",
+      "concepts": ["passive ETFs", "expense ratio", "costs"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-037",
+      "question": "According to the lesson, what percentage of active ETF managers outperformed the S&P 500?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "50%"},
+        {"key": "B", "text": "25%"},
+        {"key": "C", "text": "10%"},
+        {"key": "D", "text": "1%", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Only 1% of active ETF managers outperformed the S&P 500. This statistic highlights that most active managers fail to justify their higher fees through superior returns.",
+      "concepts": ["active management", "performance", "S&P 500"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-038",
+      "question": "What is the bid-ask spread?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The difference between buying price (ask) and selling price (bid)", "correct": true},
+        {"key": "B", "text": "The expense ratio"},
+        {"key": "C", "text": "The NAV"},
+        {"key": "D", "text": "The tracking error"}
+      ],
+      "correct_answer": "A",
+      "explanation": "The bid-ask spread is the difference between the ask price (what you pay to buy) and the bid price (what you receive to sell). A wider spread indicates lower liquidity and higher trading costs.",
+      "concepts": ["bid-ask spread", "liquidity", "trading costs"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-039",
+      "question": "Sector selection involves:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Company-specific analysis of individual stocks"},
+        {"key": "B", "text": "Broad macro-economic modeling and sector rotation using ETFs", "correct": true},
+        {"key": "C", "text": "Only technical analysis"},
+        {"key": "D", "text": "Buying individual bonds"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Sector selection involves broad macro-economic modeling, understanding business cycles, monetary policies, and rotating among sectors and regions using ETFs.",
+      "concepts": ["sector selection", "macro-economic", "ETFs"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-040",
+      "question": "How many sectors make up the S&P 500?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "9"},
+        {"key": "B", "text": "10"},
+        {"key": "C", "text": "11", "correct": true},
+        {"key": "D", "text": "12"}
+      ],
+      "correct_answer": "C",
+      "explanation": "The S&P 500 is comprised of 11 distinct sectors, each with a corresponding Select SPDR ETF (XLC, XLY, XLP, XLE, XLF, XLV, XLI, XLK, XLB, XLRE, XLU).",
+      "concepts": ["S&P 500", "sectors", "Select SPDRs"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-041",
+      "question": "What is 'stale NAV'?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "An outdated expense ratio"},
+        {"key": "B", "text": "NAV calculated when underlying market is closed, while ETF continues trading", "correct": true},
+        {"key": "C", "text": "A tracking error"},
+        {"key": "D", "text": "A bid-ask spread issue"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Stale NAV occurs when an ETF's NAV is calculated based on a market that has closed (e.g., European market at 11:30 AM ET), but the ETF continues trading in another market (e.g., U.S. until 4:00 PM ET), creating a pricing disconnect.",
+      "concepts": ["stale NAV", "international ETFs", "timing"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-042",
+      "question": "Which sector ETF has the lowest correlation with other sectors?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "XLK (Technology)"},
+        {"key": "B", "text": "XLU (Utilities)", "correct": true},
+        {"key": "C", "text": "XLE (Energy)"},
+        {"key": "D", "text": "XLF (Financials)"}
+      ],
+      "correct_answer": "B",
+      "explanation": "XLU (Utilities) has substantially lower correlation to the overall market than any other sector, with a correlation of only 0.0056 with XLE (Energy), due to the regulated nature of utilities.",
+      "concepts": ["correlation", "utilities", "sectors"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-043",
+      "question": "Robo-advisors primarily use:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Only individual stocks"},
+        {"key": "B", "text": "Primarily passive ETFs due to low costs and broad exposure", "correct": true},
+        {"key": "C", "text": "Only active ETFs"},
+        {"key": "D", "text": "Only bonds"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Robo-advisors are algorithmic trading systems that use AI for investment decisions. Many focus on passive ETFs due to their low costs and broad exposure, with value often in market timing and sector rotation.",
+      "concepts": ["robo-advisors", "passive ETFs", "FinTech"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-044",
+      "question": "Stock selection offers:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Fewer choices than sector selection"},
+        {"key": "B", "text": "More choices (thousands of stocks) and higher potential returns, but greater complexity", "correct": "true"},
+        {"key": "C", "text": "Only sector-level risk"},
+        {"key": "D", "text": "Lower potential returns than sector selection"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Stock selection offers more choices (thousands of stocks vs. ~11 sectors), higher potential returns (thousands of percent possible), but greater complexity and idiosyncratic (company-specific) risk.",
+      "concepts": ["stock selection", "idiosyncratic risk", "returns"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-045",
+      "question": "An ETF's expense ratio is charged:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only when the fund performs well"},
+        {"key": "B", "text": "Regardless of fund performance", "correct": true},
+        {"key": "C", "text": "Only once at purchase"},
+        {"key": "D", "text": "Only when you sell"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The expense ratio is a fixed cost charged annually regardless of fund performance. If returns are flat or negative, the expense ratio directly reduces the net return, potentially making losses worse.",
+      "concepts": ["expense ratio", "fees", "costs"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-046",
+      "question": "What is the formula for calculating covariance from correlation and volatilities?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "σ_A,B = ρ_A,B / (σ_A × σ_B)"},
+        {"key": "B", "text": "σ_A,B = ρ_A,B × σ_A × σ_B", "correct": true},
+        {"key": "C", "text": "σ_A,B = ρ_A,B + σ_A + σ_B"},
+        {"key": "D", "text": "σ_A,B = (σ_A + σ_B) / ρ_A,B"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Covariance = correlation × standard deviation of A × standard deviation of B. This shows how covariance combines correlation and individual volatilities.",
+      "concepts": ["covariance", "correlation", "volatility"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-047",
+      "question": "If volatilities double but correlation stays constant, what happens to covariance?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Covariance stays the same"},
+        {"key": "B", "text": "Covariance doubles"},
+        {"key": "C", "text": "Covariance quadruples", "correct": true},
+        {"key": "D", "text": "Covariance halves"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Since σ_A,B = ρ × σ_A × σ_B, if both σ_A and σ_B double, covariance increases by 2 × 2 = 4 times (quadruples), even though correlation stays constant.",
+      "concepts": ["covariance", "volatility", "scaling"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-048",
+      "question": "What is 'correlation breakdown'?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "When correlations decrease during market stress"},
+        {"key": "B", "text": "When normally low-correlated assets become highly correlated during market stress", "correct": true},
+        {"key": "C", "text": "When covariance equals zero"},
+        {"key": "D", "text": "When VIX is low"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Correlation breakdown occurs when assets that normally have low correlation become highly correlated during market stress, causing diversification benefits to disappear when needed most.",
+      "concepts": ["correlation breakdown", "diversification", "market stress"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-049",
+      "question": "What does the VIX index measure?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Correlation between sectors"},
+        {"key": "B", "text": "Volatility for S&P 100 members", "correct": true},
+        {"key": "C", "text": "Bond yields"},
+        {"key": "D", "text": "ETF expense ratios"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The VIX (Volatility Index) measures volatility for S&P 100 members. It's known as the 'fear index' - higher VIX indicates higher expected volatility.",
+      "concepts": ["VIX", "volatility", "fear index"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-050",
+      "question": "A VIX reading of 35 indicates:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Low expected volatility and complacent market"},
+        {"key": "B", "text": "High expected volatility and fearful market", "correct": true},
+        {"key": "C", "text": "Perfect correlation"},
+        {"key": "D", "text": "Zero correlation"}
+      ],
+      "correct_answer": "B",
+      "explanation": "VIX > 30 indicates high expected volatility and fearful market conditions. This often coincides with increased correlations and reduced diversification effectiveness.",
+      "concepts": ["VIX", "volatility", "market sentiment"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-051",
+      "question": "What is Principal Component Analysis (PCA) used for in finance?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Calculating NAV"},
+        {"key": "B", "text": "Identifying common sources of variation in highly correlated assets", "correct": true},
+        {"key": "C", "text": "Measuring expense ratios"},
+        {"key": "D", "text": "Calculating bid-ask spreads"}
+      ],
+      "correct_answer": "B",
+      "explanation": "PCA is a statistical technique used to exploit high correlations in a correlation matrix and identify common sources of variation, helping to understand systematic vs. idiosyncratic risk.",
+      "concepts": ["PCA", "principal component analysis", "correlation"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-052",
+      "question": "During market stress, why might diversification fail?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Correlations decrease"},
+        {"key": "B", "text": "Correlations increase, reducing diversification benefits when needed most", "correct": true},
+        {"key": "C", "text": "Volatilities decrease"},
+        {"key": "D", "text": "Expense ratios increase"}
+      ],
+      "correct_answer": "B",
+      "explanation": "During market stress, correlations increase as common factors (fear, uncertainty) affect all assets. This causes diversification benefits to disappear when they're needed most.",
+      "concepts": ["diversification", "correlation", "market stress"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-053",
+      "question": "What is a 'fund-of-funds' ETF?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "An ETF that invests only in individual stocks"},
+        {"key": "B", "text": "A single security that is a portfolio of other portfolios of securities", "correct": true},
+        {"key": "C", "text": "An ETF with zero expense ratio"},
+        {"key": "D", "text": "An ETF that tracks only one sector"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A fund-of-funds ETF (like AOR) is a single security that contains a portfolio of other ETFs, providing an extra level of diversification but with added management fees.",
+      "concepts": ["fund-of-funds", "ETF", "asset allocation"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-054",
+      "question": "In January 2022, Bitcoin dropped from $42,390 to $35,103 over four days. What was the return?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "-17.2%", "correct": true},
+        {"key": "B", "text": "-20.5%"},
+        {"key": "C", "text": "-15.0%"},
+        {"key": "D", "text": "+17.2%"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Return = ($35,103 - $42,390) / $42,390 = -17.19% ≈ -17.2%. This demonstrates Bitcoin's serious volatility.",
+      "concepts": ["Bitcoin", "volatility", "return calculation"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-055",
+      "question": "Meta Platforms fell 26% on February 3, 2022, wiping out approximately how much in market capitalization?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "$100 billion"},
+        {"key": "B", "text": "$150 billion"},
+        {"key": "C", "text": "$251 billion", "correct": true},
+        {"key": "D", "text": "$500 billion"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Meta's 26% drop wiped out $251 billion in market capitalization, setting a record for the largest single-day drop in market cap history.",
+      "concepts": ["Meta", "market capitalization", "volatility"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-056",
+      "question": "The relationship between volatility and correlation is:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Always linear - high volatility always means high correlation"},
+        {"key": "B", "text": "Not always linear - depends on market conditions and type of stress", "correct": true},
+        {"key": "C", "text": "Inverse - high volatility means low correlation"},
+        {"key": "D", "text": "Unrelated"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The volatility-correlation relationship is not always linear. It depends on the type of market stress, sector-specific factors, and time horizon. High volatility can sometimes lead to lower correlations as sectors diverge.",
+      "concepts": ["volatility", "correlation", "regime changes"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-057",
+      "question": "What is a 'regime change' in financial markets?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A change in expense ratios"},
+        {"key": "B", "text": "A shift in market behavior including volatility and correlation patterns", "correct": true},
+        {"key": "C", "text": "A change in NAV calculation"},
+        {"key": "D", "text": "A change in bid-ask spread"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Regime changes refer to shifts in market behavior, including changes in volatility levels, correlation patterns, and return distributions. Regimes can persist for extended periods.",
+      "concepts": ["regime change", "market behavior", "correlation"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-058",
+      "question": "Why might an asset allocation ETF still experience losses during market stress?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Expense ratios are too high"},
+        {"key": "B", "text": "Correlations increase across asset classes, reducing diversification", "correct": true},
+        {"key": "C", "text": "NAV calculation errors"},
+        {"key": "D", "text": "Tracking errors"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Even diversified asset allocation ETFs can lose value during stress because correlations increase across asset classes, systematic risk affects everything, and increased volatilities amplify portfolio risk.",
+      "concepts": ["asset allocation ETF", "diversification", "correlation breakdown"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-059",
+      "question": "High correlations within sectors exist due to:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Common factors affecting all companies in the sector", "correct": true},
+        {"key": "B", "text": "Low expense ratios"},
+        {"key": "C", "text": "Perfect tracking"},
+        {"key": "D", "text": "Low volatility"}
+      ],
+      "correct_answer": "A",
+      "explanation": "High correlations within sectors exist because companies in the same sector face common factors (e.g., industry trends, regulations, economic conditions), causing them to move together.",
+      "concepts": ["sector correlation", "common factors"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-060",
+      "question": "When volatility is low, correlations tend to be:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Higher than during high volatility"},
+        {"key": "B", "text": "Lower than during high volatility", "correct": true},
+        {"key": "C", "text": "The same regardless of volatility"},
+        {"key": "D", "text": "Always zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "When volatility is low, correlations tend to be lower between two series compared to when those series have high volatility. This provides better diversification during calm periods.",
+      "concepts": ["volatility", "correlation", "diversification"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-061",
+      "question": "According to 'Financial Management for Small Businesses', what does a beta coefficient of 0.48 for a potential new investment indicate?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The new investment will eliminate 48% of the firm's portfolio risk"},
+        {"key": "B", "text": "The new investment will increase the firm's portfolio risk by 48%"},
+        {"key": "C", "text": "A 10% change in the firm's portfolio return will likely be accompanied by a 4.8% change in the new investment's return", "correct": true},
+        {"key": "D", "text": "48% of the new investment's return is independent of the firm's portfolio return"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Beta measures the sensitivity of an asset's returns to market (or portfolio) returns. A beta of 0.48 means for every 1% change in the portfolio return, the investment tends to move 0.48%. So a 10% portfolio change implies approximately 4.8% (10 × 0.48) change in the investment's return.",
+      "concepts": ["beta", "sensitivity", "portfolio risk", "systematic risk"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-062",
+      "question": "According to 'OpenIntro Statistics', if the correlation between travel time (in miles) and distance (in minutes) is r = 0.636, what would be the correlation if travel time was measured in kilometers and distance in hours?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "0.636", "correct": true},
+        {"key": "B", "text": "1.272"},
+        {"key": "C", "text": "0.318"},
+        {"key": "D", "text": "0"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Correlation is invariant to linear transformations (e.g., changing units). Multiplying or adding constants to either variable does not change the strength of the linear relationship. The correlation remains 0.636.",
+      "concepts": ["correlation", "invariance", "units", "linear transformation"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-063",
+      "question": "Calculate the weight of Stock A in a portfolio if it has 100 shares at $50 per share, and Stock B has 200 shares at $25 per share.",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "0.5", "correct": true},
+        {"key": "B", "text": "0.6"},
+        {"key": "C", "text": "0.4"},
+        {"key": "D", "text": "0.33"}
+      ],
+      "correct_answer": "A",
+      "explanation": "MV_A = 100 × $50 = $5,000; MV_B = 200 × $25 = $5,000; Total = $10,000. Weight of A = $5,000 / $10,000 = 0.5.",
+      "concepts": ["portfolio weights", "market value", "shares", "prices"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-064",
+      "question": "Design a portfolio strategy that aims to maximize the Sharpe ratio while maintaining a specific level of expected return. What factors would you consider?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Ignore diversification and focus on a single high-performing asset"},
+        {"key": "B", "text": "Invest solely in low-volatility stocks to minimize risk"},
+        {"key": "C", "text": "Only invest in high-yield bonds to increase returns"},
+        {"key": "D", "text": "Balance asset allocation between stocks and bonds, considering correlations and individual asset characteristics", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Maximizing Sharpe ratio requires optimizing risk-adjusted return. This involves diversification (correlations matter), balancing asset classes, and considering each asset's return, volatility, and how they interact. A single asset or narrow focus ignores correlation benefits.",
+      "concepts": ["sharpe ratio", "diversification", "asset allocation", "correlation"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-065",
+      "question": "What is the range of possible values for the correlation coefficient ρ?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "0 to 1"},
+        {"key": "B", "text": "-100 to 100"},
+        {"key": "C", "text": "-1 to 1", "correct": true},
+        {"key": "D", "text": "0 to 100"}
+      ],
+      "correct_answer": "C",
+      "explanation": "The Pearson (and Spearman, Kendall) correlation coefficient is bounded between -1 (perfect negative) and +1 (perfect positive). Values outside this range would indicate invalid or impossible relationships.",
+      "concepts": ["correlation", "range", "bounds"],
+      "lesson": 2
+    },
+    {
+      "id": "correlation-066",
+      "question": "What strategy could an investor use to potentially benefit from the differences between active and passive ETF management?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Avoid ETFs altogether and invest only in individual stocks"},
+        {"key": "B", "text": "Always choose the ETF with the lowest expense ratio"},
+        {"key": "C", "text": "Combine low-cost passive ETFs for core holdings with select active ETFs for potential outperformance in specific sectors", "correct": true},
+        {"key": "D", "text": "Invest only in actively managed ETFs for all sectors"}
+      ],
+      "correct_answer": "C",
+      "explanation": "A hybrid approach uses passive ETFs for broad, low-cost exposure and adds active ETFs where managers may add alpha in specific sectors. This balances cost efficiency with potential outperformance opportunities.",
+      "concepts": ["ETFs", "passive", "active", "investment strategy"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-067",
+      "question": "If a US-exchange-traded ETF's NAV is calculated at 11:30 AM ET due to tracking a European index and the US exchange closes at 4:00 PM ET, what time frame is considered the NAV of this ETF 'stale'?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "9:30 AM ET - 4:00 PM ET"},
+        {"key": "B", "text": "11:30 AM ET - 4:00 PM ET", "correct": true},
+        {"key": "C", "text": "9:30 AM ET - 11:30 AM ET"},
+        {"key": "D", "text": "12:00 PM ET - 4:00 PM ET"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Stale NAV occurs when the underlying index (European) has closed and NAV is fixed at 11:30 AM ET, but the ETF continues trading on the US exchange until 4:00 PM ET. During 11:30 AM - 4:00 PM ET, the NAV no longer reflects real-time value.",
+      "concepts": ["stale NAV", "ETF", "international", "trading hours"],
+      "lesson": 3
+    },
+    {
+      "id": "correlation-068",
+      "question": "If the NASDAQ declined 3% in a day and a $100,000 portfolio tracked it perfectly, what would be the new portfolio value?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "$97,000", "correct": true},
+        {"key": "B", "text": "$96,500"},
+        {"key": "C", "text": "$97,500"},
+        {"key": "D", "text": "$98,000"}
+      ],
+      "correct_answer": "A",
+      "explanation": "A 3% decline means the portfolio loses 3% of its value. New value = $100,000 × (1 - 0.03) = $100,000 × 0.97 = $97,000.",
+      "concepts": ["portfolio value", "return", "percentage change"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-069",
+      "question": "A portfolio contains Stock A and Stock B. Given: w_A = 0.5, w_B = 0.5, σ_A = 3%, σ_B = 8%, ρ_AB = -0.8. Which of the following statements is NOT correct?",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "options": [
+        {"key": "A", "text": "The portfolio standard deviation is 2.94%"},
+        {"key": "B", "text": "The two stock prices move in opposite directions"},
+        {"key": "C", "text": "The standard deviation of the portfolio is between 3% and 8%", "correct": true},
+        {"key": "D", "text": "The return of the portfolio is less volatile than the returns of the two individual stocks"}
+      ],
+      "correct_answer": "C",
+      "explanation": "With ρ = -0.8, σ_P = √(0.25×0.0009 + 0.25×0.0064 + 2×(-0.8)×0.25×0.0024) ≈ 2.94%. Portfolio σ (2.94%) is below both 3% and 8%, so it is NOT between them. Strong negative correlation enables variance below each asset.",
+      "concepts": ["portfolio standard deviation", "negative correlation", "diversification"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-070",
+      "question": "What is the Coefficient of Variation (CV) used for in portfolio analysis?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "To calculate the risk-free rate"},
+        {"key": "B", "text": "To measure the correlation between assets"},
+        {"key": "C", "text": "To compare volatility per unit of return across different portfolios", "correct": true},
+        {"key": "D", "text": "To determine the optimal asset allocation"}
+      ],
+      "correct_answer": "C",
+      "explanation": "CV = σ / μ measures risk (volatility) per unit of return. It allows comparison of risk-adjusted performance across portfolios with different return levels.",
+      "concepts": ["coefficient of variation", "risk-adjusted returns", "comparison"],
+      "lesson": 1
+    },
+    {
+      "id": "correlation-071",
+      "question": "According to 'Special Feature: Evaluating Changes in Correlations during Periods of High Market Volatility', what recommendation does the article make for conducting stress tests and worst-case scenario analyses?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Ignore correlations between asset returns during high volatility periods"},
+        {"key": "B", "text": "Take into account the higher correlations between asset returns that generally accompany elevated volatility", "correct": true},
+        {"key": "C", "text": "Use only data from periods of low volatility"},
+        {"key": "D", "text": "Only consider the effects of high return volatilities"}
+      ],
+      "correct_answer": "B",
+      "explanation": "During stress, correlations typically rise. Stress tests should incorporate these higher correlations, not ignore them, since diversification weakens when correlations increase.",
+      "concepts": ["stress testing", "correlation", "volatility", "risk management"],
+      "lesson": 4
+    },
+    {
+      "id": "correlation-072",
+      "question": "If two assets have a correlation of 0.5 and individual volatilities of 15% and 20%, what is their covariance?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "0.02"},
+        {"key": "B", "text": "0.01"},
+        {"key": "C", "text": "0.025"},
+        {"key": "D", "text": "0.015", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Covariance = ρ × σ_A × σ_B = 0.5 × 0.15 × 0.20 = 0.5 × 0.03 = 0.015.",
+      "concepts": ["covariance", "correlation", "volatility"],
+      "lesson": 4
+    }
+  ]
+}

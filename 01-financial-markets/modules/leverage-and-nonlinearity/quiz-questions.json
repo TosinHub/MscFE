@@ -1,0 +1,1127 @@
+{
+  "module": "leverage-and-nonlinearity",
+  "course": "01-financial-markets",
+  "title": "Leverage and Nonlinearity - Quiz Questions",
+  "description": "Quiz questions covering derivatives, futures, forwards, options (payoffs and P&L), leverage, straddle, nonlinearity, home equity, Merton model, recourse/non-recourse, option strategies, hedging, speculating, arbitrage, put-call parity",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "leverage-001",
+      "question": "What is the key difference between derivatives, bonds, and equities regarding end dates?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "All three have a maturity date"},
+        {"key": "B", "text": "Derivatives have an expiration date; bonds have a maturity date; equities/ETFs have no end date", "correct": true},
+        {"key": "C", "text": "Only derivatives have an end date"},
+        {"key": "D", "text": "Bonds and derivatives both have expiration dates"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Derivatives have an expiration date (convert to security/cash or expire worthless). Bonds have a maturity date (principal repaid). Equities and ETFs have no end date.",
+      "concepts": ["derivatives", "expiration", "maturity", "bonds", "equities"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-002",
+      "question": "At expiration, a derivative can do which of the following?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only be converted to a security"},
+        {"key": "B", "text": "Be converted to a security or cash flow equivalent, or expire worthless", "correct": true},
+        {"key": "C", "text": "Only expire worthless"},
+        {"key": "D", "text": "Always pay the holder a positive amount"}
+      ],
+      "correct_answer": "B",
+      "explanation": "At expiration a derivative either is converted to a security or cash flow equivalent, or it expires worthless. There are no other outcomes.",
+      "concepts": ["expiration", "derivatives", "settlement"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-003",
+      "question": "In the U.S., as of May 28, 2024, stock settlement occurs on:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Trade date (T+0)"},
+        {"key": "B", "text": "T+1 (one business day after trade)", "correct": true},
+        {"key": "C", "text": "T+2"},
+        {"key": "D", "text": "T+5"}
+      ],
+      "correct_answer": "B",
+      "explanation": "U.S. stock settlement moved to T+1 (trade date plus one business day) as of May 28, 2024, down from T+2.",
+      "concepts": ["settlement", "T+1", "stock settlement"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-004",
+      "question": "A futures contract obligates:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only the buyer to perform"},
+        {"key": "B", "text": "Only the seller to perform"},
+        {"key": "C", "text": "Both the buyer to purchase and the seller to sell at the agreed terms", "correct": true},
+        {"key": "D", "text": "Neither party until expiration"}
+      ],
+      "correct_answer": "C",
+      "explanation": "A futures contract is legally binding: the buyer must purchase and the seller must sell the underlying at the agreed price and terms, regardless of market price at delivery.",
+      "concepts": ["futures", "obligation", "contract"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-005",
+      "question": "A trader is long 2 gold futures (100 oz each). Entry price $2,400/oz; settlement price $2,450/oz. What is the total P&L?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$5,000"},
+        {"key": "B", "text": "$10,000", "correct": true},
+        {"key": "C", "text": "$50"},
+        {"key": "D", "text": "$100"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Long P&L = (Settlement − Entry) × Size × Contracts = ($2,450 − $2,400) × 100 × 2 = $50 × 200 = $10,000.",
+      "concepts": ["futures", "P&L", "long position"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-006",
+      "question": "Futures differ from forwards in that:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Futures are OTC, forwards are exchange-traded"},
+        {"key": "B", "text": "Futures are exchange-traded and use margin; forwards are OTC and carry counterparty risk", "correct": true},
+        {"key": "C", "text": "Forwards obligate both parties, futures do not"},
+        {"key": "D", "text": "There is no meaningful difference"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Futures trade on exchanges with margin and clearing, reducing credit risk. Forwards are OTC, custom contracts between two parties with counterparty risk.",
+      "concepts": ["futures", "forwards", "OTC", "margin", "counterparty risk"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-007",
+      "question": "An option gives the holder:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "An obligation to trade at a fixed price"},
+        {"key": "B", "text": "The right, but not the obligation, to trade at a fixed price", "correct": true},
+        {"key": "C", "text": "A guarantee of profit"},
+        {"key": "D", "text": "The same payoff as a futures contract"}
+      ],
+      "correct_answer": "B",
+      "explanation": "An option grants the right, but not the obligation, to buy (call) or sell (put) the underlying at the strike price. The holder may choose not to exercise.",
+      "concepts": ["options", "right not obligation", "call", "put"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-008",
+      "question": "What is the European call payoff formula at expiration?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "max{K − S_T, 0}"},
+        {"key": "B", "text": "max{S_T − K, 0}", "correct": true},
+        {"key": "C", "text": "S_T − K (can be negative)"},
+        {"key": "D", "text": "K − S_T"}
+      ],
+      "correct_answer": "B",
+      "explanation": "European call payoff = max{S_T − K, 0}. The call pays S_T − K when S_T > K and zero otherwise, so the payoff is never negative.",
+      "concepts": ["call", "payoff", "European option"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-009",
+      "question": "What is the European put payoff formula at expiration?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "max{S_T − K, 0}"},
+        {"key": "B", "text": "max{K − S_T, 0}", "correct": true},
+        {"key": "C", "text": "K − S_T (can be negative)"},
+        {"key": "D", "text": "min{K, S_T}"}
+      ],
+      "correct_answer": "B",
+      "explanation": "European put payoff = max{K − S_T, 0}. The put pays K − S_T when K > S_T and zero otherwise.",
+      "concepts": ["put", "payoff", "European option"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-010",
+      "question": "A European call has K = 100, S_T = 112. What is the payoff?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "0"},
+        {"key": "B", "text": "12", "correct": true},
+        {"key": "C", "text": "100"},
+        {"key": "D", "text": "112"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Call payoff = max{S_T − K, 0} = max{112 − 100, 0} = 12.",
+      "concepts": ["call", "payoff", "calculation"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-011",
+      "question": "A long call has K = 100, premium = 6, S_T = 108. What is the P&L?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$2 profit", "correct": true},
+        {"key": "B", "text": "$8 profit"},
+        {"key": "C", "text": "$6 loss"},
+        {"key": "D", "text": "$14 profit"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Payoff = max{108 − 100, 0} = 8. Long call P&L = Payoff − premium = 8 − 6 = 2.",
+      "concepts": ["call", "P&L", "premium"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-012",
+      "question": "For a long put, break-even at expiration occurs when S_T equals:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "K"},
+        {"key": "B", "text": "K + premium"},
+        {"key": "C", "text": "K − premium", "correct": true},
+        {"key": "D", "text": "premium only"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Long put P&L = max{K − S_T, 0} − premium. Break-even when payoff = premium, i.e. K − S_T = premium, so S_T = K − premium.",
+      "concepts": ["put", "break-even", "premium"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-013",
+      "question": "Options are a zero-sum game meaning:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Neither party can profit"},
+        {"key": "B", "text": "The sum of long and short payoffs (or P&L) is zero; one side's gain is the other's loss", "correct": true},
+        {"key": "C", "text": "Only the writer can profit"},
+        {"key": "D", "text": "The company underlying the option shares the loss"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Zero-sum: long payoff + short payoff = 0 (and similarly for P&L). One counterparty's gain equals the other's loss; no third party is involved in the option P&L.",
+      "concepts": ["zero-sum", "long", "short", "payoff"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-014",
+      "question": "A call option with S = 105 and K = 100 is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Out of the money"},
+        {"key": "B", "text": "At the money"},
+        {"key": "C", "text": "In the money", "correct": true},
+        {"key": "D", "text": "Worthless"}
+      ],
+      "correct_answer": "C",
+      "explanation": "For a call, ITM when S > K. Here 105 > 100, so the call is in the money with intrinsic value 5.",
+      "concepts": ["moneyness", "ITM", "call", "intrinsic value"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-015",
+      "question": "Premium is equal to:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Intrinsic value only"},
+        {"key": "B", "text": "Time value only"},
+        {"key": "C", "text": "Intrinsic value + Time value", "correct": true},
+        {"key": "D", "text": "Payoff at expiration"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Premium = Intrinsic Value + Time Value. For a deep OTM option, intrinsic value is 0 and all premium is time value.",
+      "concepts": ["premium", "intrinsic value", "time value"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-016",
+      "question": "All else equal, when volatility of the underlying increases, the value of a European call typically:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Decreases"},
+        {"key": "B", "text": "Increases", "correct": true},
+        {"key": "C", "text": "Stays the same"},
+        {"key": "D", "text": "Becomes zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Higher volatility increases the chance of extreme outcomes. Option value rises because volatility is direction-agnostic; both large up and down moves can benefit the option holder (e.g. call benefits from large upside).",
+      "concepts": ["volatility", "option value", "option dependencies"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-017",
+      "question": "Physical settlement of an option means:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Cash is paid instead of the asset"},
+        {"key": "B", "text": "The underlying asset (e.g. shares) is delivered", "correct": true},
+        {"key": "C", "text": "The option is cancelled"},
+        {"key": "D", "text": "Only the premium is exchanged"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Physical settlement means the actual underlying (e.g. 100 shares) is delivered. Cash settlement means cash equal to the payoff is exchanged instead (e.g. for index options).",
+      "concepts": ["physical settlement", "cash settlement", "exercise"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-018",
+      "question": "Daily settlement (marking to market) for futures:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Occurs only at expiration"},
+        {"key": "B", "text": "Adjusts the margin account each day by that day's P&L based on the change in futures price", "correct": true},
+        {"key": "C", "text": "Is optional for the trader"},
+        {"key": "D", "text": "Applies only to options"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Futures are marked to market daily: the margin account is credited or debited by the day's P&L (based on the change in futures price). This mitigates credit risk.",
+      "concepts": ["marking to market", "margin", "futures", "daily settlement"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-019",
+      "question": "A short call has K = 100, premium received = 5, S_T = 107. What is the short call P&L?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "+$2"},
+        {"key": "B", "text": "−$2", "correct": true},
+        {"key": "C", "text": "−$7"},
+        {"key": "D", "text": "+$12"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Short call payoff = −max{S_T − K, 0} = −7. Short call P&L = −Payoff + premium = −7 + 5 = −2.",
+      "concepts": ["short call", "P&L", "premium"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-020",
+      "question": "Which of the four derivative types is deferred to a later course in this module?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Futures"},
+        {"key": "B", "text": "Forwards"},
+        {"key": "C", "text": "Options"},
+        {"key": "D", "text": "Swaps", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "The four main types are futures, forwards, swaps, and options. This module covers futures, forwards, and options; swaps are covered in a later course.",
+      "concepts": ["derivatives", "swaps", "module scope"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-021",
+      "question": "Leverage is best defined as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Selling an asset you don't own"},
+        {"key": "B", "text": "Borrowing capital to invest more than your cash on hand, expecting return to exceed borrowing rate", "correct": true},
+        {"key": "C", "text": "Buying only low-risk assets"},
+        {"key": "D", "text": "Diversifying across many assets"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Leverage is borrowing to invest more than your cash, with the expectation that the return on the invested capital will exceed the cost of borrowing.",
+      "concepts": ["leverage", "borrowing", "return"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-022",
+      "question": "You invest $50,000 cash and $50,000 borrowed ($100,000 total). Raw return is 10%. What is the leveraged return on your cash?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "10%"},
+        {"key": "B", "text": "20%", "correct": true},
+        {"key": "C", "text": "5%"},
+        {"key": "D", "text": "15%"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Leveraged return = (50,000 + 50,000) / 50,000 × 10% = 2 × 10% = 20%. Profit = $10,000 on $50,000 invested.",
+      "concepts": ["leverage", "leveraged return", "formula"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-023",
+      "question": "You put down $5,000 and borrow $95,000 ($100,000 total). Raw return is 10%. What is the leveraged return on your $5,000?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "10%"},
+        {"key": "B", "text": "50%"},
+        {"key": "C", "text": "100%"},
+        {"key": "D", "text": "200%", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Leveraged return = (5,000 + 95,000) / 5,000 × 10% = 20 × 10% = 200%. Profit = $10,000 on $5,000 invested.",
+      "concepts": ["leverage", "leveraged return", "high leverage"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-024",
+      "question": "Same setup: $5,000 cash, $95,000 borrowed, $100,000 invested. Stock drops 10%. What is the leveraged return?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "−10%"},
+        {"key": "B", "text": "−100%"},
+        {"key": "C", "text": "−200%", "correct": true},
+        {"key": "D", "text": "−20%"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Leveraged return = 20 × (−10%) = −200%. Loss = $10,000 on $5,000 invested; you lose more than your initial capital.",
+      "concepts": ["leverage", "downside", "loss"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-025",
+      "question": "Options can be purchased on margin (borrowed funds).",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "True"},
+        {"key": "B", "text": "False", "correct": true}
+      ],
+      "correct_answer": "B",
+      "explanation": "Options must be bought fully with cash; they cannot be purchased on margin. Leverage in options comes from the conversion factor (e.g., 100 shares per contract) and nonlinear payoffs.",
+      "concepts": ["options", "margin", "leverage"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-026",
+      "question": "For U.S. equity options, one contract typically controls how many shares?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "1 share"},
+        {"key": "B", "text": "10 shares"},
+        {"key": "C", "text": "100 shares", "correct": true},
+        {"key": "D", "text": "1,000 shares"}
+      ],
+      "correct_answer": "C",
+      "explanation": "One equity option contract typically controls 100 shares of the underlying stock. This conversion factor is a key source of option leverage.",
+      "concepts": ["options", "conversion factor", "contract size"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-027",
+      "question": "To make money with an option, you typically need to get which three things right?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Stock, bond, and commodity"},
+        {"key": "B", "text": "Direction, timing, and strike", "correct": true},
+        {"key": "C", "text": "Premium, payoff, and volatility"},
+        {"key": "D", "text": "Call, put, and straddle"}
+      ],
+      "correct_answer": "B",
+      "explanation": "You need direction (up → call, down → put), timing (move must occur before/by expiration), and strike (stock must move far enough to be in the money). Getting only two right can still mean the option expires worthless.",
+      "concepts": ["options", "direction", "timing", "strike"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-028",
+      "question": "If you get direction and timing right but the strike too high, and the stock ends just below the strike at expiration, what happens to a long call?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "You get partial profit"},
+        {"key": "B", "text": "The option expires worthless", "correct": true},
+        {"key": "C", "text": "You get the premium back"},
+        {"key": "D", "text": "The option is automatically exercised"}
+      ],
+      "correct_answer": "B",
+      "explanation": "If S_T is below the strike, the call expires out of the money and worthless. There is no partial credit; direction and timing being 'close' does not help if the strike was too high.",
+      "concepts": ["options", "strike", "expiration", "OTM"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-029",
+      "question": "Option payoffs are often described as having what shape, and how do they differ from stock payoffs?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Linear; same as stocks"},
+        {"key": "B", "text": "Hockey stick (nonlinear); stocks and futures have linear payoffs", "correct": true},
+        {"key": "C", "text": "Circular; options have no payoff"},
+        {"key": "D", "text": "Convex only; bonds are linear"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Option payoffs are nonlinear ('hockey stick'): flat below/at strike, then sloping. Stocks and futures have linear payoffs ($1 move in price → $1 per share).",
+      "concepts": ["nonlinearity", "option payoff", "hockey stick"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-030",
+      "question": "A long straddle consists of:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Selling a call and selling a put"},
+        {"key": "B", "text": "Buying a call and buying a put at the same strike and expiration", "correct": true},
+        {"key": "C", "text": "Buying two calls at different strikes"},
+        {"key": "D", "text": "Selling a call and buying a put"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A long straddle is buying one call and one put at the same strike and same expiration. The trader is long volatility and profits if the stock moves a lot in either direction.",
+      "concepts": ["straddle", "long volatility", "call", "put"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-031",
+      "question": "For a long straddle, maximum loss occurs when at expiration the stock price equals:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Zero"},
+        {"key": "B", "text": "The strike price", "correct": true},
+        {"key": "C", "text": "Twice the strike"},
+        {"key": "D", "text": "The premium"}
+      ],
+      "correct_answer": "B",
+      "explanation": "When S_T = K (at the money), both the call and the put expire worthless. You lose the full cost of both premiums (call premium + put premium).",
+      "concepts": ["straddle", "maximum loss", "at the money"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-032",
+      "question": "A trader who sells a call and sells a put at the same strike is:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Long volatility"},
+        {"key": "B", "text": "Short volatility (short straddle)", "correct": true},
+        {"key": "C", "text": "Long the stock"},
+        {"key": "D", "text": "Hedged against all moves"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Selling a call and selling a put at the same strike is a short straddle. The trader is short volatility and profits when the stock price stays near the strike (both options expire worthless; keep both premiums). Risk: large move in either direction.",
+      "concepts": ["short straddle", "short volatility", "option selling"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-033",
+      "question": "Intrinsic value of an option is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The premium paid"},
+        {"key": "B", "text": "The payoff if the option could be exercised now (e.g. max{S − K, 0} for a call)", "correct": true},
+        {"key": "C", "text": "The time value"},
+        {"key": "D", "text": "Always zero for OTM options"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Intrinsic value is the option's payoff as if exercisable immediately: max{S − K, 0} for a call, max{K − S, 0} for a put. For OTM options intrinsic value is 0.",
+      "concepts": ["intrinsic value", "payoff", "moneyness"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-034",
+      "question": "Leverage amplifies:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Only gains"},
+        {"key": "B", "text": "Only losses"},
+        {"key": "C", "text": "Both gains and losses (indifferent to direction)", "correct": true},
+        {"key": "D", "text": "Neither; it only affects timing"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Leverage is a multiplier: it amplifies both positive and negative returns. A 10% raw return becomes 20% with 2:1 leverage; a −10% raw return becomes −20%.",
+      "concepts": ["leverage", "amplification", "risk"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-035",
+      "question": "In the Merton model, home equity is equal to:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Home Price − Mortgage (can be negative)"},
+        {"key": "B", "text": "max{Home Price − Mortgage, 0}", "correct": true},
+        {"key": "C", "text": "Mortgage − Home Price"},
+        {"key": "D", "text": "Home Price + Mortgage"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Home Equity = max{Home Price − Mortgage, 0}, the same formula as a long call payoff. Equity is never negative (limited liability).",
+      "concepts": ["home equity", "Merton model", "call option"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-036",
+      "question": "In the Merton model, stockholders have a call option on what, with strike equal to what?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Call on bonds; strike = stock price"},
+        {"key": "B", "text": "Call on the firm's assets; strike = the firm's debt", "correct": true},
+        {"key": "C", "text": "Call on stock; strike = bond price"},
+        {"key": "D", "text": "Put on assets; strike = equity"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Merton model: stockholders have a call option on the firm's assets, with strike price = the firm's debt (amount owed to bondholders). Equity = max{Asset_Final − Debt, 0}.",
+      "concepts": ["Merton model", "equity", "call option", "debt"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-037",
+      "question": "A home is sold when home price = 90 and mortgage = 100. What is home equity? What is the shortfall to the lender?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Equity = 10; shortfall = 0"},
+        {"key": "B", "text": "Equity = 0; shortfall = 10", "correct": true},
+        {"key": "C", "text": "Equity = −10; shortfall = 0"},
+        {"key": "D", "text": "Equity = 90; shortfall = 10"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Home Equity = max{90 − 100, 0} = 0 (underwater). Lender receives 90 from sale; shortfall = 100 − 90 = 10.",
+      "concepts": ["home equity", "underwater", "shortfall"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-038",
+      "question": "Under a non-recourse mortgage, if the homeowner defaults on an underwater property:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The lender can repossess the home and pursue the borrower's other assets"},
+        {"key": "B", "text": "The lender can only repossess the home; cannot pursue other assets", "correct": true},
+        {"key": "C", "text": "The homeowner must pay the shortfall in full"},
+        {"key": "D", "text": "The mortgage is automatically forgiven"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Non-recourse: if the homeowner defaults, the lender can only repossess the home. The lender cannot pursue the borrower's other assets (savings, wages, etc.) for the shortfall.",
+      "concepts": ["non-recourse", "default", "walk away"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-039",
+      "question": "Which loan type 'represents options' in the sense of allowing the homeowner to walk away on an underwater loan?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Recourse"},
+        {"key": "B", "text": "Non-recourse", "correct": true},
+        {"key": "C", "text": "Both"},
+        {"key": "D", "text": "Neither"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Non-recourse allows the homeowner to walk away on an underwater loan without owing the shortfall. Payoff = max{Home Price − Debt, 0}, same as a long call (option-like).",
+      "concepts": ["non-recourse", "options", "walk away"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-040",
+      "question": "Non-recourse + no money down (100% financing) is often described as:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A safe investment for the bank"},
+        {"key": "B", "text": "A free at-the-money option for the borrower", "correct": true},
+        {"key": "C", "text": "A short put for the homeowner"},
+        {"key": "D", "text": "A recourse loan"}
+      ],
+      "correct_answer": "B",
+      "explanation": "No money down = no premium paid; non-recourse = walk away if underwater. The borrower has upside (profit if price rises) and limited downside (walk away if price falls)—like a free at-the-money call.",
+      "concepts": ["free option", "no money down", "non-recourse", "speculation"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-041",
+      "question": "Why does a 'free option' (non-recourse + no money down) invite speculators and contribute to bubbles?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "It reduces interest rates"},
+        {"key": "B", "text": "It offers positive chance of profit with virtually no chance of personal loss, so speculators buy with no money down, flip when prices rise, and walk away when prices fall", "correct": true},
+        {"key": "C", "text": "It increases down payments"},
+        {"key": "D", "text": "It makes recourse loans illegal"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Free option: profit if prices rise (flip), walk away if prices fall (no personal loss). This invites speculators to buy with no money down, repeat until prices fall, then walk away—leaving banks with losses and contributing to bubbles and crises (e.g. GFC).",
+      "concepts": ["speculation", "bubbles", "Great Financial Crisis"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-042",
+      "question": "From the lender's perspective, the lender is said to be:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Long a call on the house value"},
+        {"key": "B", "text": "Short a put on the house value (strike = mortgage)", "correct": true},
+        {"key": "C", "text": "Long a put on the house value"},
+        {"key": "D", "text": "Short a call on the house value"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Homeowner = long call (Home Equity = max{Price − Mortgage, 0}). Lender bears the downside when price < mortgage: receives only the home's value, loses the shortfall—payoff like −max{Mortgage − Price, 0} = short put.",
+      "concepts": ["lender", "short put", "mortgage"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-043",
+      "question": "You buy a home with 20% down; the home's price increases 10%. What is your return on your down payment (ignoring carry costs)?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "10%"},
+        {"key": "B", "text": "20%"},
+        {"key": "C", "text": "50%", "correct": true},
+        {"key": "D", "text": "80%"}
+      ],
+      "correct_answer": "C",
+      "explanation": "20% down = 5× leverage on your capital. Raw return 10% → return on down payment = 5 × 10% = 50%.",
+      "concepts": ["mortgage", "leverage", "return on down payment"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-044",
+      "question": "Giving mortgages with no money down is dangerous because:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "It reduces house prices"},
+        {"key": "B", "text": "It gives a free option to the homeowner, invites speculators, and can create bubbles", "correct": true},
+        {"key": "C", "text": "It increases down payments"},
+        {"key": "D", "text": "It makes all loans recourse"}
+      ],
+      "correct_answer": "B",
+      "explanation": "No money down = free option for the borrower (upside if price rises, walk away if it falls). This invites speculators and can create bubbles and crises, as in the Great Financial Crisis.",
+      "concepts": ["no money down", "free option", "speculation", "bubbles"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-045",
+      "question": "European options can be exercised:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "At any time during the option's life"},
+        {"key": "B", "text": "Only at expiration", "correct": true},
+        {"key": "C", "text": "Only on selected dates"},
+        {"key": "D", "text": "Only when in the money"}
+      ],
+      "correct_answer": "B",
+      "explanation": "European options can be exercised only at expiration. American options can be exercised at any time; Bermudan only on selected dates.",
+      "concepts": ["European option", "exercise", "expiration"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-046",
+      "question": "American options are a superset of European options because:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "They cost more"},
+        {"key": "B", "text": "They include the extra optionality to exercise early", "correct": true},
+        {"key": "C", "text": "They expire later"},
+        {"key": "D", "text": "They are only for puts"}
+      ],
+      "correct_answer": "B",
+      "explanation": "American options can be exercised at any time during the option's life, including expiration. So they include everything a European option has plus the right to exercise early.",
+      "concepts": ["American option", "European option", "early exercise"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-047",
+      "question": "For a call option, when is it in the money (ITM)?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Strike > current stock price"},
+        {"key": "B", "text": "Strike < current stock price", "correct": true},
+        {"key": "C", "text": "Strike = current stock price"},
+        {"key": "D", "text": "Premium is zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A call is ITM when the strike is less than the current stock price (S > K). The call has positive intrinsic value.",
+      "concepts": ["call", "ITM", "moneyness"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-048",
+      "question": "A hedger buys a call to lock in a maximum price for an input. If the market price at expiration is below the strike, the option expires OTM. Is this a bad outcome for the hedger?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Yes; the option was worthless"},
+        {"key": "B", "text": "No; the hedger buys at the lower market price; the premium was insurance cost", "correct": true},
+        {"key": "C", "text": "Yes; the hedger loses the stock"},
+        {"key": "D", "text": "No; the hedger gets the strike price"}
+      ],
+      "correct_answer": "B",
+      "explanation": "For a hedger, OTM expiration often means the underlying moved favorably (e.g. input price stayed below the strike). The premium was the cost of insurance; buying at the lower market price is the desired outcome.",
+      "concepts": ["hedging", "call", "OTM", "insurance"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-049",
+      "question": "A bull call spread is created by:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Buying a put and selling a put at different strikes"},
+        {"key": "B", "text": "Buying a call at a lower strike and selling a call at a higher strike", "correct": true},
+        {"key": "C", "text": "Buying a call and buying a put at the same strike"},
+        {"key": "D", "text": "Selling a call and selling a put at the same strike"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A bull call spread = long call at lower strike (e.g. 100) + short call at higher strike (e.g. 110). Same underlying and expiration. Lower net cost than long call alone; upside capped at difference in strikes minus net premium.",
+      "concepts": ["bull spread", "call", "speculation"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-050",
+      "question": "Portfolio A = long call (K, T) + short put (K, T). Portfolio B = long stock + short bond (pays K at T). At expiration, the payoff of both portfolios is:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "max(S_T − K, 0)"},
+        {"key": "B", "text": "S_T − K", "correct": true},
+        {"key": "C", "text": "S_T + K"},
+        {"key": "D", "text": "K − S_T"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Long call payoff max(S_T − K, 0) + short put payoff −max(K − S_T, 0) = S_T − K in all states. Long stock gives S_T, short bond pays −K at T, so net = S_T − K. Same payoff (put-call parity idea).",
+      "concepts": ["put-call parity", "synthetic stock", "arbitrage"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-051",
+      "question": "If Portfolio A (long call + short put, same K, T) costs $8 and Portfolio B (long stock + short bond K at T) costs $5, an arbitrageur would:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Buy A, sell B"},
+        {"key": "B", "text": "Sell A, buy B, and pocket $3", "correct": true},
+        {"key": "C", "text": "Buy both A and B"},
+        {"key": "D", "text": "Do nothing; no arbitrage"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A and B have the same payoff at T (S_T − K). Selling the expensive (A for $8) and buying the cheap (B for $5) yields $3 today; payoffs offset at T, so $3 is riskless profit.",
+      "concepts": ["arbitrage", "put-call parity", "riskless profit"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-052",
+      "question": "Options can lose 100% of their value. A buy-and-hold strategy suited to stocks or bonds is generally:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Ideal for options"},
+        {"key": "B", "text": "Inappropriate for options", "correct": true},
+        {"key": "C", "text": "Only for American options"},
+        {"key": "D", "text": "Only for hedgers"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Options have limited life (expiration), time decay, and can expire worthless. They can lose 100%; they are intended to be used with great care, not as passive buy-and-hold like stocks or bonds.",
+      "concepts": ["options", "risk", "buy-and-hold", "time decay"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-053",
+      "question": "For a put option, when is it in the money (ITM)?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Strike < current stock price"},
+        {"key": "B", "text": "Strike > current stock price", "correct": true},
+        {"key": "C", "text": "Strike = current stock price"},
+        {"key": "D", "text": "Premium is zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A put is ITM when the strike is greater than the current stock price (K > S). The put has positive intrinsic value max(K − S, 0).",
+      "concepts": ["put", "ITM", "moneyness"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-054",
+      "question": "Three types of traders who use options are:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Buyers, sellers, and writers"},
+        {"key": "B", "text": "Hedgers, speculators, and arbitrageurs", "correct": true},
+        {"key": "C", "text": "European, American, and Bermudan"},
+        {"key": "D", "text": "ITM, ATM, and OTM"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Hedgers minimize risk (e.g. insurance); speculators bet on direction (leverage); arbitrageurs seek riskless profit when equivalent payoffs are mispriced.",
+      "concepts": ["hedgers", "speculators", "arbitrageurs"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-055",
+      "question": "What would be the effect on home prices if all mortgages were suddenly converted to non-recourse loans?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Home prices might initially increase due to increased demand and speculation", "correct": true},
+        {"key": "B", "text": "Home prices would immediately decrease"},
+        {"key": "C", "text": "Home prices would become more stable"},
+        {"key": "D", "text": "There would be no significant change in home prices"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Non-recourse loans allow borrowers to walk away (hand back the keys) without the lender pursuing them for the shortfall. This reduces downside for borrowers and can encourage more borrowing and risk-taking, increasing demand and speculation and potentially pushing home prices up initially.",
+      "concepts": ["non-recourse", "recourse", "home equity", "Merton model"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-056",
+      "question": "How does the premium of an in-the-money (ITM) option typically compare to that of an out-of-the-money (OTM) option with the same expiration?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The premium depends solely on the underlying stock's volatility"},
+        {"key": "B", "text": "ITM options are more expensive due to their greater intrinsic value", "correct": true},
+        {"key": "C", "text": "ITM and OTM options have the same premium"},
+        {"key": "D", "text": "OTM options are more expensive due to their greater time value"}
+      ],
+      "correct_answer": "B",
+      "explanation": "ITM options have intrinsic value (e.g. call: max(S − K, 0)) plus time value. OTM options have only time value. With the same expiration, ITM options are typically more expensive than OTM because of their greater intrinsic value.",
+      "concepts": ["ITM", "OTM", "intrinsic value", "time value", "option premium"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-057",
+      "question": "A company wants to hedge against a potential increase in the price of a commodity it needs to purchase in 6 months. Which option strategy would be most appropriate?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Buying a call option", "correct": true},
+        {"key": "B", "text": "Selling a put option"},
+        {"key": "C", "text": "Selling a call option"},
+        {"key": "D", "text": "Buying a put option"}
+      ],
+      "correct_answer": "A",
+      "explanation": "To hedge a rise in the price of something the company must buy, it should buy a call. The call gives the right to buy at the strike; if the commodity price increases, the call gains value and offsets the higher purchase cost.",
+      "concepts": ["hedging", "call option", "commodity", "purchaser"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-058",
+      "question": "Calculate the home equity for a house worth $400,000 with a $320,000 mortgage.",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "$80,000", "correct": true},
+        {"key": "B", "text": "$320,000"},
+        {"key": "C", "text": "$0"},
+        {"key": "D", "text": "$400,000"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Home equity = Value of house − Mortgage = $400,000 − $320,000 = $80,000.",
+      "concepts": ["home equity", "mortgage", "Merton model"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-059",
+      "question": "What is the conversion factor for stock options?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "50"},
+        {"key": "B", "text": "100", "correct": true},
+        {"key": "C", "text": "75"},
+        {"key": "D", "text": "200"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Standard US equity (stock) options have a contract multiplier of 100 shares per contract. One option contract represents 100 shares of the underlying.",
+      "concepts": ["conversion factor", "contract size", "stock options"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-060",
+      "question": "What is the payoff of a European call option with a strike price of $50 if the underlying stock price at expiration is $60?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "$60"},
+        {"key": "B", "text": "$10", "correct": true},
+        {"key": "C", "text": "$50"},
+        {"key": "D", "text": "$0"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Call payoff at expiration = max(S − K, 0) = max(60 − 50, 0) = $10.",
+      "concepts": ["call option", "payoff", "expiration"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-061",
+      "question": "What is the maximum potential loss when buying an option?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "There is no limit to the potential loss"},
+        {"key": "B", "text": "The premium paid for the option", "correct": true},
+        {"key": "C", "text": "The current stock price"},
+        {"key": "D", "text": "The strike price of the option"}
+      ],
+      "correct_answer": "B",
+      "explanation": "When you buy (long) an option, you pay the premium. The worst case is the option expires worthless; you lose only the premium. Loss is limited to the premium paid.",
+      "concepts": ["option buyer", "maximum loss", "premium"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-062",
+      "question": "A put option has a strike price of $75 and the current stock price is $80. What is the option's intrinsic value?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "$5"},
+        {"key": "B", "text": "$80"},
+        {"key": "C", "text": "$75"},
+        {"key": "D", "text": "$0", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Put intrinsic value = max(K − S, 0) = max(75 − 80, 0) = max(−5, 0) = $0. With S > K the put is out-of-the-money and has zero intrinsic value.",
+      "concepts": ["put option", "intrinsic value", "OTM"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-063",
+      "question": "According to \"Non-Recourse, No Down Payment And The Mortgage Meltdown: Lessons From Undercapitalization.\", what is one of the authors' proposed solutions for addressing issues with non-recourse mortgages?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Imposing full personal liability on all mortgage borrowers"},
+        {"key": "B", "text": "Requiring all mortgages to be insured by the government"},
+        {"key": "C", "text": "Banning non-recourse mortgages entirely"},
+        {"key": "D", "text": "Requiring a minimum down payment for non-recourse mortgages", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "The paper links undercapitalization (e.g. no down payment) with non-recourse to the mortgage meltdown. A common proposed solution is requiring a minimum down payment on non-recourse mortgages so borrowers have equity at risk.",
+      "concepts": ["non-recourse", "down payment", "mortgage meltdown", "undercapitalization"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-064",
+      "question": "What is the primary goal of an arbitrageur in the options market?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "To minimize risk through diversification"},
+        {"key": "B", "text": "To provide liquidity to the market"},
+        {"key": "C", "text": "To profit from price discrepancies between related securities", "correct": true},
+        {"key": "D", "text": "To maximize returns through high-risk investments"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Arbitrageurs seek riskless or low-risk profit from mispricings between related securities (e.g. put-call parity violations, synthetic positions vs actual options).",
+      "concepts": ["arbitrageur", "arbitrage", "put-call parity"],
+      "lesson": 4
+    },
+    {
+      "id": "leverage-065",
+      "question": "What is the primary purpose of margin requirements in futures trading?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "To increase the profitability of trades"},
+        {"key": "B", "text": "To limit the number of contracts a trader can hold"},
+        {"key": "C", "text": "To mitigate credit risk", "correct": true},
+        {"key": "D", "text": "To provide leverage to traders"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Margin in futures ensures the clearinghouse and counterparties are protected if a trader defaults; it is primarily a credit-risk mitigation tool, not a tool to increase profitability or provide leverage.",
+      "concepts": ["margin", "futures", "credit risk"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-066",
+      "question": "If a homeowner has a $400,000 mortgage on a house now worth $350,000, what is the bank's potential loss with a non-recourse loan?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$0"},
+        {"key": "B", "text": "$350,000"},
+        {"key": "C", "text": "$400,000"},
+        {"key": "D", "text": "$50,000", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "With non-recourse, the borrower can hand back the house; the bank can only take the collateral (worth $350,000) and cannot pursue the borrower for the shortfall. Bank loss = $400,000 − $350,000 = $50,000.",
+      "concepts": ["non-recourse", "mortgage", "bank loss", "underwater"],
+      "lesson": 3
+    },
+    {
+      "id": "leverage-067",
+      "question": "You buy a call option with a strike price of $50 for a premium of $3. If the stock price at expiration is $55, what is your profit per share?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "$1"},
+        {"key": "B", "text": "$8"},
+        {"key": "C", "text": "$2", "correct": true},
+        {"key": "D", "text": "$5"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Call payoff at expiration = max(0, S − K) = max(0, 55 − 50) = $5. Profit = Payoff − Premium = $5 − $3 = $2 per share.",
+      "concepts": ["call option", "profit", "payoff", "premium"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-068",
+      "question": "Which of the following graph shows the payoff for selling a put option?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Flat profit (premium) when stock price is above strike; PnL slopes down (increasing loss) as stock price falls below strike", "correct": true},
+        {"key": "B", "text": "Flat loss when stock price is below strike; PnL slopes up (increasing profit) as stock price rises above strike (long call)"},
+        {"key": "C", "text": "Flat loss when stock price is above strike; PnL slopes up as stock price falls below strike (long put)"},
+        {"key": "D", "text": "Flat profit when stock price is below strike; PnL slopes down as stock price rises above strike (short call)"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Selling a put: you receive premium (flat profit when S ≥ K); below the strike the put is exercised against you and loss increases as S falls. Graph A shows that payoff.",
+      "concepts": ["short put", "put option", "payoff diagram"],
+      "lesson": 1
+    },
+    {
+      "id": "leverage-069",
+      "question": "Why might an investor choose to use options instead of buying stocks on margin?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Options are less risky than margin trading"},
+        {"key": "B", "text": "Options have lower transaction costs"},
+        {"key": "C", "text": "Options provide guaranteed returns"},
+        {"key": "D", "text": "Options offer higher potential leverage", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "A small option premium can give exposure to a much larger notional (delta exposure); options can offer higher potential leverage than buying stock on margin. Options are not necessarily less risky, lower cost, or guaranteed.",
+      "concepts": ["options", "leverage", "margin"],
+      "lesson": 2
+    },
+    {
+      "id": "leverage-070",
+      "question": "An investor believes a stock currently trading at $100 will experience increased volatility but is unsure of the direction. The investor buys a call with a strike of 110 for $5 and a put with a strike of $90 for $5. What is the maximum loss for this strategy?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$20"},
+        {"key": "B", "text": "$15"},
+        {"key": "C", "text": "$25"},
+        {"key": "D", "text": "$10", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Long strangle: long call K=110 @ $5 + long put K=90 @ $5. Total premium paid = $10. If at expiration the stock is between $90 and $110, both options expire worthless. Maximum loss = total premium = $10.",
+      "concepts": ["strangle", "volatility", "long call", "long put", "maximum loss"],
+      "lesson": 2
+    }
+  ]
+}

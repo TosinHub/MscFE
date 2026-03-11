@@ -6,6 +6,7 @@
     <title>MSc Financial Engineering - Learning Portal</title>
     <link rel="stylesheet" href="web-interface/styles.css">
     <link rel="stylesheet" href="web-interface/quiz-styles.css">
+    <link rel="stylesheet" href="web-interface/calculator-styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -82,6 +83,10 @@
                                 <span class="link-icon">📚</span>
                                 <span class="link-text">Lesson 3: Buying and Selling Short</span>
                             </a>
+                            <a href="#" class="quick-link" data-path="01-financial-markets/modules/credit-risk-and-financing/lesson-04-study-guide.md">
+                                <span class="link-icon">📚</span>
+                                <span class="link-text">Lesson 4: Surveying the Financial Industry</span>
+                            </a>
                             <a href="#" class="quick-link" data-path="01-financial-markets/modules/credit-risk-and-financing/lesson-01-practice-questions.md">
                                 <span class="link-icon">✏️</span>
                                 <span class="link-text">Lesson 1 Practice Questions</span>
@@ -94,6 +99,18 @@
                                 <span class="link-icon">✏️</span>
                                 <span class="link-text">Lesson 3 Practice Questions</span>
                             </a>
+                            <a href="#" class="quick-link" data-path="01-financial-markets/modules/credit-risk-and-financing/lesson-04-practice-questions.md">
+                                <span class="link-icon">✏️</span>
+                                <span class="link-text">Lesson 4 Practice Questions</span>
+                            </a>
+                            <a href="#" class="quick-link" onclick="showBondCalculator(); return false;">
+                                <span class="link-icon">🧮</span>
+                                <span class="link-text">Bond Calculator</span>
+                            </a>
+                            <a href="#" class="quick-link" onclick="showInterestCalculator(); return false;">
+                                <span class="link-icon">🧮</span>
+                                <span class="link-text">Interest Calculator</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -102,6 +119,7 @@
     </div>
 
     <script src="web-interface/quiz.js"></script>
+    <script src="web-interface/bond-calculator.js"></script>
     <script src="web-interface/app.js"></script>
 </body>
 </html>

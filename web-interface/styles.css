@@ -137,6 +137,85 @@ body {
     border-left-color: var(--accent-color);
 }
 
+/* Lesson Group (Collapsible) */
+.lesson-group {
+    margin: 0.25rem 0;
+    border-left: 3px solid transparent;
+}
+
+.lesson-header {
+    padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+    user-select: none;
+}
+
+.lesson-header:hover {
+    background-color: var(--sidebar-hover);
+}
+
+.lesson-title {
+    font-weight: 500;
+    flex: 1;
+}
+
+.lesson-toggle {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+    margin-left: 0.5rem;
+}
+
+.lesson-group.expanded .lesson-toggle {
+    transform: rotate(0deg);
+}
+
+.lesson-group:not(.expanded) .lesson-toggle {
+    transform: rotate(-90deg);
+}
+
+.lesson-links {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .lesson-links {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.lesson-group.expanded .lesson-links {
+    max-height: 500px;
+}
+
+.lesson-link {
+    padding: 0.625rem 1.5rem 0.625rem 3.5rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+    color: var(--sidebar-text);
+    opacity: 0.9;
+}
+
+.lesson-link:hover {
+    background-color: var(--sidebar-hover);
+    opacity: 1;
+    padding-left: 3.75rem;
+}
+
+.lesson-link.active {
+    background-color: var(--sidebar-hover);
+    border-left-color: var(--accent-color);
+    opacity: 1;
+    font-weight: 500;
+}
+
 .sidebar-footer {
     padding: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -472,6 +551,63 @@ body {
     margin: 1rem 0;
 }
 
+/* Module Overview Cards */
+.module-lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.lesson-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.lesson-card h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.125rem;
+    color: var(--text-primary);
+}
+
+.lesson-card-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.lesson-card-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--accent-color);
+    transition: all 0.2s ease;
+    font-size: 0.9375rem;
+}
+
+.lesson-card-link:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent-color);
+    transform: translateX(4px);
+}
+
+.lesson-card-link .link-icon {
+    font-size: 1.125rem;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .sidebar {
@@ -499,6 +635,10 @@ body {
     }
 
     .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-lessons-grid {
         grid-template-columns: 1fr;
     }
 }

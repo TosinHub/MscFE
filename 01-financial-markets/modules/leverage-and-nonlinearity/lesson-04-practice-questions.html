@@ -1,0 +1,140 @@
+<h1>Lesson 4: Option Strategies and Scenarios – Practice Questions</h1>
+<h2>Exercise Type (European vs American)</h2>
+<h3>Question 1</h3>
+<p>What is the difference between a <strong>European</strong> option and an <strong>American</strong> option regarding when they can be exercised?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>European:</strong> Can be exercised <strong>only at expiration</strong>.</li>
+<li><strong>American:</strong> Can be exercised <strong>at any time</strong> during the option’s life, including expiration.</li>
+</ul>
+<p>So American is <strong>more flexible</strong>; it is a <strong>superset</strong> of European (includes the right to exercise early).</p>
+<p><strong>Answer:</strong> European: exercise only at expiration. American: exercise anytime (including expiration).</p>
+<hr />
+<h3>Question 2</h3>
+<p>Why can <strong>early exercise</strong> be valuable for a <strong>long put</strong> when the stock price has fallen to nearly zero?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>European put:</strong> You must wait until expiration. If the stock <strong>rebounds</strong> before then, the put could <strong>expire worthless</strong>; you bear that risk.</li>
+<li><strong>American put:</strong> You can <strong>exercise early</strong>, receiving <strong>K</strong> per share (e.g. K − 0 = K). You can then <strong>invest</strong> that cash at the risk-free rate for the remainder of the option’s life. When the put is <strong>very deep ITM</strong>, the payoff is near its <strong>maximum</strong> (K), so early exercise can be <strong>optimal</strong>.</li>
+</ul>
+<p><strong>Answer:</strong> American put allows early exercise; you receive K and can invest it; European put forces you to wait and risk the stock rebounding so the put expires worthless.</p>
+<hr />
+<h2>Option Strikes and Moneyness</h2>
+<h3>Question 3</h3>
+<p>For a <strong>call</strong> option, when is it <strong>in the money</strong>, <strong>at the money</strong>, and <strong>out of the money</strong> (in terms of current stock price S and strike K)?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>ITM:</strong> Strike <strong>&lt; S</strong> (K &lt; S).</li>
+<li><strong>ATM:</strong> Strike <strong>≈ S</strong> (closest strike to current price).</li>
+<li><strong>OTM:</strong> Strike <strong>&gt; S</strong> (K &gt; S).</li>
+</ul>
+<p><strong>Answer:</strong> Call ITM when K &lt; S; ATM when K ≈ S; OTM when K &gt; S.</p>
+<hr />
+<h3>Question 4</h3>
+<p>You buy a 1‑month <strong>call</strong> with <strong>strike 110</strong> when the stock is <strong>100</strong>. In one month the stock is <strong>109</strong>. Is your call in the money? What does this illustrate about “partial credit” for direction and timing?</p>
+<p><strong>Answer:</strong></p>
+<p>At expiration S_T = 109 and K = 110, so <strong>109 &lt; 110</strong>. The call is <strong>out of the money</strong> and <strong>expires worthless</strong>.</p>
+<p>You got <strong>direction</strong> right (you bought a call, stock went up) and <strong>timing</strong> right (move happened within one month), but the <strong>strike</strong> was too high (you needed the stock above 110). There is <strong>no partial credit</strong>: if the <strong>strike</strong> is wrong, the option can still expire worthless.</p>
+<p><strong>Answer:</strong> Call is OTM (expires worthless). No partial credit: direction and timing right but strike too high → no payoff.</p>
+<hr />
+<h2>Hedging with Options</h2>
+<h3>Question 5</h3>
+<p>A farmer wants to lock in a <strong>maximum price of $50 per bushel</strong> for seed in three months. Compare <strong>futures</strong> vs a <strong>call option</strong> struck at $50. What happens if in three months the seed price is <strong>$30</strong>?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Futures:</strong> The farmer is <strong>locked into $50</strong>. If the market is $30, they still pay $50 (or settle the contract at a loss). Competitors buy at $30 and can sell crops cheaper → <strong>unfavorable</strong> for the farmer.</li>
+<li><strong>Call option:</strong> If the price is <strong>$30</strong>, the call is <strong>OTM</strong>. The farmer <strong>does not exercise</strong> and buys seed at <strong>$30</strong> in the market like everyone else. The only cost was the <strong>premium</strong> paid upfront (insurance against <strong>inflation</strong> in seed price). So options provide <strong>downside flexibility</strong>; futures do not.</li>
+</ul>
+<p><strong>Answer:</strong> Futures: locked at $50 even if market is $30 (unfavorable). Call: don’t exercise; buy at $30; only cost is premium (insurance).</p>
+<hr />
+<h3>Question 6</h3>
+<p>How do <strong>options</strong> and <strong>futures</strong> differ in terms of <strong>cost structure</strong> for a hedger?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Options:</strong> <strong>Fixed cost</strong> (the <strong>premium</strong>) paid <strong>upfront</strong>. Maximum loss = premium. If the market moves in your favor, you can abandon the option and transact at the better market price.</li>
+<li><strong>Futures:</strong> Often <strong>no upfront premium</strong> (margin, not purchase price). The “cost” is <strong>variable</strong>: the <strong>difference between the locked price and the actual market price</strong> at settlement, paid <strong>in the future</strong>. That difference can be <strong>large and unfavorable</strong> if the market moves against the locked-in level.</li>
+</ul>
+<p><strong>Answer:</strong> Options: fixed cost (premium) now; max loss = premium. Futures: variable cost (locked vs market) later; can be very unfavorable.</p>
+<hr />
+<h2>Speculating with Options</h2>
+<h3>Question 7</h3>
+<p>You are <strong>very bullish</strong> on a stock. Name <strong>three</strong> speculative strategies using options and briefly state how each works.</p>
+<p><strong>Answer:</strong></p>
+<ol>
+<li><strong>Buy calls:</strong> Pay premium; profit if stock rises <strong>above the strike</strong> before expiration. <strong>Unlimited upside</strong>; max loss = premium.</li>
+<li><strong>Sell puts:</strong> Receive premium; profit if stock <strong>stays above the put strike</strong> at expiration (put expires worthless). <strong>Capped upside</strong> (premium); <strong>downside risk</strong> if stock falls; may require margin.</li>
+<li><strong>Bull call spread:</strong> Buy call at <strong>lower strike</strong> (e.g. 100), sell call at <strong>higher strike</strong> (e.g. 110). <strong>Lower net cost</strong> than buying the first call alone; <strong>upside capped</strong> at (K2 − K1) − net premium (e.g. 10 − net premium). Good for <strong>bounded</strong> optimism.</li>
+</ol>
+<p><strong>Answer:</strong> (1) Buy calls – pay premium, unlimited upside; (2) Sell puts – receive premium, profit if S_T &gt; put strike; (3) Bull spread – buy low strike call, sell high strike call, capped upside, lower cost.</p>
+<hr />
+<h3>Question 8</h3>
+<p>A <strong>bull call spread</strong> is set up by buying a call at strike <strong>100</strong> (premium 10) and selling a call at strike <strong>120</strong> (premium 5). What is the <strong>net premium</strong>? What is the <strong>maximum payoff</strong> at expiration? What is the <strong>maximum P&amp;L</strong>?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Net premium</strong> = 10 − 5 = <strong>5</strong> (paid).</li>
+<li><strong>Maximum payoff</strong> at expiration: When S_T ≥ 120, long call pays S_T − 100, short call costs −(S_T − 120); net payoff = <strong>20</strong>.</li>
+<li><strong>Maximum P&amp;L</strong> = max payoff − net premium = 20 − 5 = <strong>15</strong>.</li>
+</ul>
+<p><strong>Answer:</strong> Net premium = <strong>5</strong>; max payoff = <strong>20</strong>; max P&amp;L = <strong>15</strong>.</p>
+<hr />
+<h2>Arbitrage (Put-Call Parity)</h2>
+<h3>Question 9</h3>
+<p><strong>Portfolio A</strong> is long a call and short a put (same strike K, same expiration T). <strong>Portfolio B</strong> is long the stock and short a bond that pays K at time T. What is the <strong>payoff of Portfolio A</strong> at expiration in terms of S_T and K? What is the <strong>payoff of Portfolio B</strong> at T?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Portfolio A (long call, short put):</strong></li>
+<li>If S_T &lt; K: call = 0, short put = −(K − S_T) = S_T − K → total = <strong>S_T − K</strong>.</li>
+<li>If S_T = K: call = 0, short put = 0 → total = <strong>0 = S_T − K</strong>.</li>
+<li>If S_T &gt; K: call = S_T − K, short put = 0 → total = <strong>S_T − K</strong>.</li>
+<li>
+<p>So in <strong>all states</strong>, payoff = <strong>S_T − K</strong>.</p>
+</li>
+<li>
+<p><strong>Portfolio B:</strong> At T you own the stock (worth S_T) and owe K on the bond → net payoff = <strong>S_T − K</strong>.</p>
+</li>
+</ul>
+<p>So <strong>both portfolios</strong> have the <strong>same payoff</strong> <strong>S_T − K</strong> at expiration (synthetic long stock minus K in cash).</p>
+<p><strong>Answer:</strong> Portfolio A payoff = <strong>S_T − K</strong> in all states. Portfolio B payoff = <strong>S_T − K</strong>. They are equivalent.</p>
+<hr />
+<h3>Question 10</h3>
+<p>Suppose the <strong>cost</strong> of Portfolio A (long call, short put, same K, T) is <strong>$8</strong> and the <strong>cost</strong> of Portfolio B (long stock, short bond paying K at T) is <strong>$5</strong>. Describe the <strong>arbitrage</strong> strategy and the <strong>riskless profit</strong>.</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Sell</strong> Portfolio A → receive <strong>$8</strong>.</li>
+<li><strong>Buy</strong> Portfolio B → pay <strong>$5</strong>.</li>
+<li><strong>Pocket</strong> <strong>$3</strong> today.</li>
+</ul>
+<p>At expiration, the <strong>payoffs of A and B are the same</strong> (S_T − K), so they <strong>offset</strong>; you have <strong>no net exposure</strong> and <strong>$3</strong> riskless profit.</p>
+<p><strong>Answer:</strong> Sell A, buy B, pocket $3; payoffs offset at T → $3 riskless profit.</p>
+<hr />
+<h2>Hedgers vs Speculators</h2>
+<h3>Question 11</h3>
+<p>For a <strong>hedger</strong>, why can an option that <strong>expires out of the money</strong> still be considered a <strong>good outcome</strong>? For a <strong>speculator</strong>, what does an <strong>OTM</strong> expiration mean?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Hedger:</strong> An OTM option often means the <strong>underlying</strong> moved in a <strong>favorable</strong> way (e.g. you bought a call to cap input cost; if the option expires OTM, the market price was <strong>below</strong> the strike, so you bought at a <strong>lower</strong> market price). The premium was the “insurance” cost; the outcome is favorable.</li>
+<li><strong>Speculator:</strong> An OTM expiration means the option <strong>expires worthless</strong>; the speculator <strong>loses the premium</strong> (or gives back the premium if they sold). There is <strong>no</strong> compensating favorable outcome—it is a <strong>capital loss</strong>.</li>
+</ul>
+<p><strong>Answer:</strong> Hedger: OTM can mean favorable underlying (e.g. lower market price). Speculator: OTM = option worthless = capital loss.</p>
+<hr />
+<h3>Question 12</h3>
+<p>Why is a <strong>buy-and-hold</strong> strategy that works for stocks or bonds generally <strong>inappropriate</strong> for options?</p>
+<p><strong>Answer:</strong></p>
+<p>Options have <strong>limited life</strong> (expiration). If held to expiration, they either pay off (if ITM) or <strong>expire worthless</strong> (if OTM). Unlike stocks or bonds, they do not have a long-term “hold and collect” profile; <strong>time decay</strong> erodes value, and <strong>OTM</strong> options can go to <strong>zero</strong>. Options can <strong>lose 100%</strong> of their value and are intended to be used with <strong>great care</strong>, not as a passive buy-and-hold investment in the same way as equities or bonds.</p>
+<p><strong>Answer:</strong> Options expire; they can expire worthless (100% loss); time decay; not suited to passive buy-and-hold like stocks/bonds.</p>
+<hr />
+<h2>Comprehensive</h2>
+<h3>Question 13</h3>
+<p>A farmer buys a <strong>put</strong> to sell corn at <strong>$90 per bushel</strong> (cost = premium). At expiration the corn price is <strong>$85</strong>. Does the farmer exercise? What price do they effectively receive per bushel? What if the price had been <strong>$95</strong>?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Price $85:</strong> Put is <strong>ITM</strong> (K &gt; S_T). Farmer <strong>exercises</strong>, selling at <strong>$90</strong> per bushel (above market $85). Effective receive = <strong>$90</strong> (before premium).</li>
+<li><strong>Price $95:</strong> Put is <strong>OTM</strong> (K &lt; S_T). Farmer <strong>does not exercise</strong>, sells in the market at <strong>$95</strong>. The put acted as <strong>insurance</strong> against price falling below $90; the only cost was the premium.</li>
+</ul>
+<p><strong>Answer:</strong> At $85: exercise, receive $90. At $95: don’t exercise, sell at $95.</p>
+<hr />
+<h3>Question 14</h3>
+<p><strong>Portfolio A</strong> = long call (K, T) + short put (K, T). <strong>Portfolio B</strong> = long stock + short bond (pays K at T). In the <strong>absence of arbitrage</strong>, how must the <strong>costs</strong> of A and B be related? Why?</p>
+<p><strong>Answer:</strong></p>
+<p>The <strong>payoffs</strong> of A and B at T are <strong>identical</strong> (both S_T − K). If their <strong>costs</strong> were <strong>different</strong>, one could <strong>sell the expensive</strong> and <strong>buy the cheap</strong>, <strong>pocket the difference</strong>, and have <strong>no risk</strong> at expiration (payoffs offset). So in the <strong>absence of arbitrage</strong>, the <strong>costs must be equal</strong> (or equivalently, the <strong>no-arbitrage</strong> principle implies that equivalent payoffs must have the same price). This relationship is the basis for <strong>put-call parity</strong> and for relating derivative prices to the underlying (later course).</p>
+<p><strong>Answer:</strong> In the absence of arbitrage, costs must be <strong>equal</strong>; otherwise selling the expensive and buying the cheap would yield riskless profit.</p>

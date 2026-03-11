@@ -1,0 +1,222 @@
+<p>In the previous lesson we outlined the features of <strong>leverage</strong> and <strong>nonlinearity</strong>. Here we show that a <strong>mortgage</strong> represents <strong>leverage</strong>, and <strong>home equity</strong> represents <strong>nonlinearity</strong>. We connect this to <strong>credit risk</strong> (Module 1) and introduce the <strong>Merton model</strong>, which views equity—and home equity—as a <strong>call option</strong> on the underlying asset. We then distinguish <strong>recourse</strong> and <strong>non-recourse</strong> mortgages and explain how non-recourse loans combined with little or no money down can create a “free option” that invites speculation and contributed to the <strong>Great Financial Crisis</strong>.</p>
+<hr />
+<h2>1. Benefits: Mortgage as Leverage, Home Equity as Nonlinearity</h2>
+<h3>1.1 Mortgage and Leverage</h3>
+<p>Buying a home with a <strong>mortgage</strong> is similar to buying equity with <strong>borrowed funds</strong>: it inherently involves <strong>leverage</strong>. Both <strong>homes</strong> and <strong>stocks</strong> can be used as <strong>collateral</strong> for borrowed funds, so the benefits of financing apply to a house as an investment, similar to buying stock with financing.</p>
+<h3>1.2 Leverage in Practice: 20% Down, 80% Financed</h3>
+<ul>
+<li><strong>SEC</strong> limits stock buyers to financing up to <strong>50%</strong> of the stock price (margin rules).</li>
+<li><strong>U.S. mortgage markets</strong> often allow buying a home with <strong>20% down</strong>, i.e. <strong>80% financed</strong>.</li>
+<li><strong>Example:</strong> If a home increases <strong>10%</strong> in price and you put <strong>20% down</strong> (80% financed), you effectively have <strong>5× leverage</strong> on your down payment: your return on the <strong>down payment</strong> is <strong>5 × 10% = 50%</strong> (because the full 10% gain on the house is earned on only 20% of your own capital).</li>
+</ul>
+<p>So <strong>real estate</strong> can offer <strong>more generous leverage</strong> than regulated stock margin. Living in an 80% mortgaged home is often less speculative than buying stocks with 80% financing, because the house also provides a place to live.</p>
+<h3>1.3 Carry Costs and Volatility</h3>
+<p>A house is not only an investment but also a <strong>consumable</strong> (you live in it), and it incurs <strong>carry cost</strong>:</p>
+<ul>
+<li>Mortgage payments (interest and principal)</li>
+<li>Real estate taxes</li>
+<li>Insurance</li>
+<li>Energy and utilities</li>
+<li>Maintenance (wear and tear)</li>
+</ul>
+<p>Financial assets generally do not have these ongoing costs. Like financial assets, <strong>house prices</strong> are subject to <strong>volatility</strong>; a <strong>housing correction</strong> can lead to losses, especially when leverage is high.</p>
+<hr />
+<h2>2. The Merton Model: Equity as a Call Option</h2>
+<h3>2.1 Credit Risk and the Merton Model</h3>
+<p>We revisit <strong>credit risk</strong> from Module 1. <strong>Robert Merton</strong> developed one of the first <strong>credit risk models</strong> (the <strong>Merton model</strong>). He was also part of the <strong>Black–Scholes–Merton</strong> option pricing model and received the <strong>Nobel Prize in 1997</strong> (with Myron Scholes; Fischer Black had passed away).</p>
+<h3>2.2 Merton Model Applied to a Company</h3>
+<p>Imagine a <strong>company</strong> with <strong>stock</strong> (owned by shareholders) and <strong>bonds</strong> (debt the firm owes at time <strong>T</strong>).</p>
+<ul>
+<li><strong>Merton’s idea:</strong> The value of <strong>stock</strong> (equity) can be thought of as an <strong>option</strong>. Shareholders effectively hold a <strong>call option on the firm’s assets</strong>.</li>
+<li><strong>Strike price</strong> = the <strong>debt</strong> of the firm (amount owed to bondholders).</li>
+<li><strong>Expiration</strong> = time <strong>T</strong>, when the debt is due.</li>
+</ul>
+<p><strong>Three scenarios when the firm liquidates assets at time T:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Asset value</th>
+<th>Debt</th>
+<th>Result for stockholders</th>
+<th>Result for bondholders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>120</td>
+<td>100</td>
+<td>20 left over (positive payoff)</td>
+<td>Repaid in full (100)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>100</td>
+<td>100</td>
+<td>Nothing left (equity = 0)</td>
+<td>Repaid in full (100)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>90</td>
+<td>100</td>
+<td>Nothing left (equity = 0)</td>
+<td>Receive 90; still owed 10</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In scenario 3, <strong>assets are insufficient</strong> to cover debt; the firm is in <strong>default</strong>. Bondholders get the proceeds (90); stockholders get <strong>nothing</strong>. The shortfall (10) is a <strong>loss to the lender</strong>.</li>
+</ul>
+<p><strong>Formula for equity value (corporate):</strong></p>
+<pre><code>Equity Value = max{Asset_Final − Debt, 0}
+</code></pre>
+<p>This is the <strong>exact same formula as a European call option</strong> payoff: <strong>max{S_T − K, 0}</strong>, where <strong>S_T</strong> = asset value at time T and <strong>K</strong> = debt.</p>
+<p><strong>Properties:</strong></p>
+<ul>
+<li>Equity can be <strong>positive</strong>, but <strong>never negative</strong> (limited liability).</li>
+<li>If assets are insufficient to cover debt, the firm can <strong>declare bankruptcy</strong>; debtors are paid what is available, and <strong>stockholders lose all equity</strong>.</li>
+</ul>
+<p>This <strong>nonlinearity</strong>—flat at zero when assets ≤ debt, then sloping up when assets &gt; debt—is the same “hockey stick” shape as a <strong>long call</strong> payoff.</p>
+<h3>2.3 Extension to Housing: Home Equity as a Call Option</h3>
+<p>Apply the same logic to <strong>housing</strong> by replacing “assets” with “home” and “debt” with “mortgage”:</p>
+<p><strong>Formula for home equity:</strong></p>
+<pre><code>Home Equity = max{Home Price_T − Home Debt, 0}
+</code></pre>
+<p>Where:</p>
+<ul>
+<li><strong>Home Debt</strong> = value of the mortgage (amount owed).</li>
+<li><strong>Home Equity</strong> = the homeowner’s <strong>equity</strong> in the house.</li>
+</ul>
+<p><strong>Three scenarios (same structure as the corporate case):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Home price</th>
+<th>Mortgage</th>
+<th>Result for homeowner (equity)</th>
+<th>Result for lender</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>120</td>
+<td>100</td>
+<td>20 (sell house, repay 100, keep 20)</td>
+<td>Repaid in full</td>
+</tr>
+<tr>
+<td>2</td>
+<td>100</td>
+<td>100</td>
+<td>0 (sell house, repay 100, nothing left)</td>
+<td>Repaid in full</td>
+</tr>
+<tr>
+<td>3</td>
+<td>90</td>
+<td>100</td>
+<td>0 (“underwater”; sell repays only 90)</td>
+<td>Receives 90; short by 10</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In scenario 3 the house is <strong>“underwater”</strong>: the home’s value (90) is <strong>less than</strong> the mortgage (100). Selling the house repays only 90; the lender is <strong>short by 10</strong>. The <strong>option framework</strong> “flattens out” the homeowner’s downside: equity is <strong>zero</strong>, not negative. This <strong>nonlinearity</strong> protects the homeowner on the downside (limited liability). The question “Will the bank want the other 10 from you?” leads to the issue of <strong>recourse</strong> vs <strong>non-recourse</strong> loans.</li>
+</ul>
+<p><strong>Graph (Home Equity as a Call Option):</strong></p>
+<ul>
+<li><strong>Horizontal axis:</strong> Current market value of the <strong>house</strong> (home price), not the purchase price; housing prices fluctuate.</li>
+<li><strong>Vertical axis:</strong> <strong>Equity value</strong> (home equity).</li>
+<li><strong>Payoff:</strong> Flat at <strong>0</strong> for home price from 0 up to the <strong>mortgage value</strong> (e.g. 100); then <strong>slope 1</strong> for home price above the mortgage (equity = home price − mortgage).</li>
+<li>The <strong>mortgage value</strong> acts as the <strong>strike price</strong> of the call option. Home equity is <strong>positive</strong> only when home price <strong>exceeds</strong> the mortgage.</li>
+</ul>
+<hr />
+<h2>3. Recourse vs Non-Recourse Mortgages</h2>
+<h3>3.1 Definitions</h3>
+<p>The issue of “will the bank want the other 10?” depends on whether the mortgage is <strong>recourse</strong> or <strong>non-recourse</strong>. Laws vary by <strong>U.S. state</strong>; in both types, the <strong>house</strong> is <strong>collateral</strong>.</p>
+<ul>
+<li><strong>Non-recourse loan:</strong> If the homeowner <strong>defaults</strong>, the homeowner’s obligation is limited <strong>only to the home</strong>. The lender can <strong>repossess</strong> the home but <strong>cannot</strong> pursue the borrower’s other assets (savings, investments, future wages) to recover the shortfall.</li>
+<li><strong>Recourse loan:</strong> If the homeowner defaults, the bank can <strong>repossess</strong> the home <strong>and</strong> pursue the borrower’s <strong>other assets</strong> to satisfy the remaining debt.</li>
+</ul>
+<h3>3.2 Perspective Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Perspective</th>
+<th>Non-recourse</th>
+<th>Recourse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Homeowner</strong></td>
+<td>Safer: only the home is at risk; can “walk away” from an underwater loan without losing other assets.</td>
+<td>Riskier: can lose more than the home (other assets can be taken).</td>
+</tr>
+<tr>
+<td><strong>Bank</strong></td>
+<td>Riskier: if the house is <strong>underwater</strong>, the shortfall is a <strong>guaranteed loss</strong> (cannot recover from the borrower).</td>
+<td>Safer: can try to recover the shortfall from the borrower’s other assets.</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Which Loan Type “Represents” Options?</h3>
+<p><strong>Which loan type represents options?</strong></p>
+<ul>
+<li><strong>Non-recourse</strong>, because it gives the homeowner the ability to <strong>walk away</strong> on an <strong>underwater</strong> loan—i.e. the <strong>right, but not the obligation</strong>, to keep paying. The payoff is <strong>max{Home Price − Debt, 0}</strong>: equity is never negative, analogous to a <strong>long call</strong> payoff.</li>
+</ul>
+<p>Losing a home is traumatic and financially devastating; <strong>recourse</strong> loans can intensify suffering by leading to further losses. <strong>Non-recourse</strong> limits the homeowner’s loss to the home (and any down payment already made).</p>
+<hr />
+<h2>4. Problems: Free Option and Speculation</h2>
+<h3>4.1 The “Free Lottery Ticket” Scenario</h3>
+<p>A problematic situation arises when <strong>two conditions</strong> are combined:</p>
+<ol>
+<li><strong>Non-recourse loan</strong> (ability to walk away from an underwater property).</li>
+<li><strong>Virtually no money down</strong> (e.g. <strong>100% financing</strong>).</li>
+</ol>
+<p>This combination is like a <strong>free at-the-money option</strong>: the borrower puts <strong>no (or minimal) funds</strong> to “enter” and borrows the <strong>strike” (the house price)</strong>. The “bet” is:</p>
+<ul>
+<li><strong>If house price increases:</strong> Sell (“flip”) the house, pay off the mortgage, and keep the difference → <strong>profit with no capital at risk</strong>.</li>
+<li><strong>If house price decreases:</strong> <strong>Walk away</strong> → <strong>no personal financial loss</strong> (only the bank loses).</li>
+</ul>
+<p>This is an “amazing deal”: a <strong>positive chance to make profits</strong> and <strong>virtually no chance to lose money</strong> (aside from carry costs and non-pecuniary costs). Such a setup <strong>invites speculators</strong>: buy homes with little or no money down, wait for prices to rise, sell for profit, and repeat. When prices eventually fall, speculators <strong>walk away</strong>, leaving banks with the keys and the loss.</p>
+<h3>4.2 Historical Context: Great Financial Crisis</h3>
+<p>This scenario is <strong>not hypothetical</strong>. It happened <strong>thousands of times</strong> in the U.S. during the <strong>Great Financial Crisis</strong>. Speculators “flipped” home after home during the real-estate bull market. When housing prices fell, many <strong>speculators</strong> and also <strong>bona fide homeowners</strong> (people living in their primary residence) defaulted. Banks <strong>repossessed</strong> the homes (collateral) and suffered large losses. Millions of homes were left <strong>“underwater”</strong>, and the system could not make them whole.</p>
+<h3>4.3 Summary: No Money Down as a Free Option</h3>
+<p><strong>In summary, giving mortgages with no money down is basically giving a free option to the homeowner. Free options are dangerous because they invite speculators and create bubbles.</strong></p>
+<hr />
+<h2>5. Mortgage as a Short Put (Lender’s Perspective)</h2>
+<h3>5.1 Two Sides of the Same Option</h3>
+<ul>
+<li><strong>Homeowner</strong> is <strong>long a call</strong> on the house’s value, struck at the mortgage level:<br />
+  Home Equity = max{Home Price − Mortgage, 0}.</li>
+<li><strong>Lender</strong> is <strong>short a put</strong> on the house’s value, struck at the mortgage level.</li>
+</ul>
+<p>When the <strong>homeowner</strong> has limited liability (e.g. non-recourse), the <strong>lender</strong> bears the downside: if home price &lt; mortgage, the lender receives only the home’s value and <strong>loses</strong> the shortfall. That loss profile is the <strong>payoff of a short put</strong>:<br />
+Bond holder payoff = −max{Mortgage − Home Price, 0} when home price &lt; mortgage, and 0 when home price ≥ mortgage.</p>
+<h3>5.2 Payoff Diagram (Mortgage as Short Put)</h3>
+<ul>
+<li><strong>Horizontal axis:</strong> Home price (e.g. 80–120).</li>
+<li><strong>Vertical axis:</strong> <strong>Bond holder (lender) payoff</strong> (e.g. 0 to −20).</li>
+<li><strong>Payoff:</strong> <strong>0</strong> when home price ≥ mortgage (e.g. 100); lender is repaid in full. For home price <strong>below</strong> the mortgage, the payoff is <strong>negative</strong> (loss), increasing in magnitude as home price falls (e.g. at 80, lender receives 80 but is owed 100 → loss 20).</li>
+<li>The <strong>red shaded</strong> area represents the <strong>loss region</strong> for the lender when the house is underwater.</li>
+</ul>
+<p><strong>If house price exceeds mortgage:</strong> Lender is paid in full; the put is <strong>out of the money</strong>; the lender (short put) is happy because the option expires worthless.<br />
+<strong>If house price is less than mortgage:</strong> Lender is paid only in part; the put is <strong>in the money</strong>; the lender loses the shortfall.</p>
+<hr />
+<h2>Key Takeaways</h2>
+<ol>
+<li>A <strong>mortgage</strong> represents <strong>leverage</strong>; <strong>home equity</strong> represents <strong>nonlinearity</strong> (call payoff: max{Price − Debt, 0}).</li>
+<li><strong>Merton model:</strong> Corporate equity and home equity can be viewed as a <strong>call option</strong> on the underlying asset, with <strong>strike = debt</strong> (or mortgage) and <strong>expiration = when debt is due</strong>.</li>
+<li><strong>Home Equity = max{Home Price_T − Home Debt, 0}</strong>: same formula as a long call; equity is <strong>never negative</strong> (limited liability).</li>
+<li><strong>Recourse</strong> vs <strong>non-recourse:</strong> Non-recourse limits the borrower’s loss to the collateral (walk away); recourse allows the lender to pursue other assets. Non-recourse is “option-like” and riskier for the bank when the house is underwater.</li>
+<li><strong>Non-recourse + no money down (100% financing)</strong> = effectively a <strong>free at-the-money option</strong> for the borrower: upside if prices rise, walk away if they fall. This <strong>invites speculation</strong> and can contribute to <strong>bubbles</strong> and crises (e.g. Great Financial Crisis).</li>
+<li><strong>Lender</strong> = <strong>short a put</strong> on the house value (strike = mortgage); <strong>homeowner</strong> = <strong>long a call</strong>. No money down gives a “free option” to the homeowner and is dangerous for financial stability.</li>
+</ol>
+<hr />
+<h2>Next Lesson</h2>
+<p>The next lesson will extend these ideas or move to further applications of leverage and nonlinearity in financial markets.</p>

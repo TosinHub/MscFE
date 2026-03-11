@@ -1,0 +1,140 @@
+<ul>
+<li><strong>Macaulay duration</strong> (or simply <strong>duration</strong>) for a bond paying coupons <strong>semiannually</strong> at ( t = 0 ):<br />
+  [<br />
+  \text{MacD}<em i="1">{t=0,r} = \frac{-(1+r)\,P'_0(r)}{P_0(r)} = \sum</em>}^{N} \frac{CF_i / (1+r/2)^{t_i} \cdot t_i}{P(r)<br />
+  ]<br />
+  where ( P_0(r) ) = bond price (PV of cash flows), ( CF_i ) = cash flow at time ( t_i ), ( r ) = yield. Equivalently, <strong>MacD</strong> is the <strong>weighted average time to receive the cash flows</strong> with weights ( w_i = \frac{CF_i}{P(r)\,(1+r/2)^{t_i}} ), so ( \text{MacD} = \sum_{i=1}^{N} t_i\,w_i ).</li>
+<li><strong>Relation to modified duration:</strong> For <strong>annual</strong> coupons, ( \text{MacD} = (1+r) \times MD ). Macaulay (1938) introduced this as a risk-equivalence measure.</li>
+<li><strong>Properties:</strong></li>
+<li>Macaulay duration <strong>≤ maturity</strong>; <strong>= maturity</strong> only for a <strong>zero-coupon</strong> bond.</li>
+<li><strong>Larger coupon</strong> → earlier cash flows get more weight → <strong>shorter</strong> duration.</li>
+<li><strong>Longer maturity</strong> → principal further out → <strong>longer</strong> duration.</li>
+<li><strong>Equivalence:</strong> Duration represents an <strong>equivalence</strong>: a <strong>zero-coupon bond</strong> with maturity equal to Macaulay duration behaves like the original bond for <strong>small, parallel</strong> yield-curve shifts.</li>
+<li><strong>Limitation:</strong> All duration formulae here assume <strong>parallel shifts</strong> of the yield curve. If the curve <strong>tilts</strong> or <strong>inverts</strong>, duration alone is <strong>not</strong> an adequate measure of interest rate risk.</li>
+<li><strong>Duration as a “lever”:</strong> If rates are expected to <strong>fall</strong> (bond prices rise), managers <strong>lengthen</strong> duration to increase sensitivity. If rates are expected to <strong>rise</strong>, they <strong>shorten</strong> duration to reduce price decline.</li>
+</ul>
+<hr />
+<h2>2. Leverage</h2>
+<h3>2.1 Leverage as Financing</h3>
+<ul>
+<li><strong>Leverage</strong> = borrowing money to increase the <strong>size</strong> of the investment (not just “borrowing cash” in the abstract).</li>
+<li><strong>Example:</strong> Strategy return 10% over one year. <strong>Unlevered:</strong> $100 → $110 ($10 gain). <strong>Levered:</strong> $50 capital + $50 borrowed (e.g. 0% interest for simplicity) → $100 invested → $110 → $10 gain on $50 equity = <strong>20% return on equity</strong>. Leverage <strong>ratio</strong> = total investment / equity = 2-to-1.</li>
+</ul>
+<h3>2.2 Real Estate and Futures Examples</h3>
+<ul>
+<li><strong>Real estate:</strong> $200,000 home; 20% down ($40,000), 80% financed ($160,000) → <strong>5-to-1</strong> leverage. If home appreciates 10% to $220,000, gain $20,000 on $40,000 = <strong>50% return</strong> on equity.</li>
+<li><strong>Futures:</strong> Often require a small deposit (e.g. 2–5%); financing is built in; one contract controls a large notional → high leverage (e.g. $5 down, $95 borrowed → <strong>20-to-1</strong>; 10% on $100 = $10 → <strong>200%</strong> on $5).</li>
+</ul>
+<h3>2.3 Leverage through Derivatives</h3>
+<ul>
+<li><strong>Options</strong> do not involve direct financing (premium paid in full) but provide <strong>leverage via a multiplier</strong>: one call controls 100 shares for less than the cost of 100 shares. A given % move in the stock can produce a <strong>much larger</strong> % move in the option (non-linearity and time value mean it is not a simple 100×). <strong>Derivatives</strong> allow one contract to control many units of the underlying.</li>
+</ul>
+<h3>2.4 Leverage and Credit Risk</h3>
+<ul>
+<li><strong>Mortgage:</strong> $100 home, $20 down → <strong>underwater</strong> if value drops more than 20%. <strong>Prudent credit risk</strong> = assessing borrower’s <strong>debt-to-equity</strong> (and ability to handle income shocks, housing corrections, or rate rises).</li>
+<li><strong>Double whammy:</strong> Large capital loss + <strong>financing costs</strong> → equity wiped out, debt rises, <strong>credit downgrade</strong> → higher financing rates (e.g. credit cards raising rates after a missed payment elsewhere).</li>
+<li><strong>Post-GFC:</strong> Stricter mortgage documentation and <strong>down payment</strong> requirements (e.g. 20%) reduced excessive leverage and helped limit defaults during COVID-19 relative to the GFC.</li>
+</ul>
+<h3>2.5 Leverage and Volatility</h3>
+<ul>
+<li>Exchanges impose <strong>limits on leverage</strong> to curb excess. <strong>Volatility</strong> and <strong>leverage</strong> together amplify outcomes: e.g. 20% volatility with 20-to-1 leverage → 1% return becomes 20% on equity; 10% short-term return becomes 200%. Both <strong>gains and losses</strong> are amplified (e.g. 10-to-1 and −10% → −100% on equity). It can be hard to separate whether a return came from <strong>higher volatility</strong> or <strong>higher leverage</strong>. <strong>Risk management</strong> must provide checks and balances when leverage is used.</li>
+</ul>
+<hr />
+<h2>3. Non-Linearity</h2>
+<h3>3.1 Convexity and Dv01</h3>
+<ul>
+<li>Bond price vs yield is <strong>inverse and convex</strong>. <strong>Dollar value of a basis point (Dv01)</strong> = price change for a 1 bp move. For a <strong>10 bp</strong> move, the price change is <strong>not</strong> simply 10 × Dv01 because of <strong>convexity</strong>: the slope (sensitivity) changes with the level of yield (steeper at low yields, flatter at high yields).</li>
+</ul>
+<h3>3.2 Non-Linearity through Options: Payoff</h3>
+<ul>
+<li><strong>Option payoff at expiration</strong> is <strong>piecewise linear</strong>: flat when <strong>out of the money (OTM)</strong>, sloped when <strong>in the money (ITM)</strong>. The <strong>strike</strong> is where the payoff kinks (<strong>at the money</strong>, ATM). <strong>Overall structure is non-linear</strong> because the <strong>slope changes</strong> (e.g. 100% change in slope at the strike). Calls have <strong>limited downside</strong> and <strong>unlimited upside</strong>; small vs large moves in the underlying have asymmetric effects. <strong>Hedging</strong> in the non-linear world is trickier because the <strong>hedge ratio</strong> is not constant.</li>
+</ul>
+<h3>3.3 Non-Linearity through Options: Pricing</h3>
+<ul>
+<li>Before expiration, the <strong>option price</strong> is a <strong>non-linear</strong> (convex) function of the underlying (e.g. Black–Scholes). The curve is <strong>smooth and differentiable</strong>, not piecewise linear.</li>
+</ul>
+<h3>3.4 Non-Linearity through Options: Sensitivities (Greeks)</h3>
+<ul>
+<li><strong>Greeks</strong> (delta, gamma, theta, vega, etc.) are <strong>sensitivities</strong> of option price to underlying, time, volatility, etc. They are <strong>non-linear</strong> (e.g. delta changes with stock price). By contrast, a <strong>stock</strong> has roughly <strong>linear</strong> sensitivity (e.g. CAPM beta constant). <strong>Options</strong> often require <strong>more frequent rehedging</strong> than stocks or bonds because of this non-linearity.</li>
+</ul>
+<h3>3.5 Non-Linearity through Variance</h3>
+<ul>
+<li><strong>Portfolio return</strong> is a <strong>linear</strong> combination of constituent returns (weighted by market value). <strong>Bond portfolio duration</strong> is a weighted average of individual durations. But <strong>variance is NOT linear</strong>: portfolio variance is <strong>not</strong> the weighted average of individual variances, except when <strong>correlations equal 1</strong>. <strong>Correlation</strong> disrupts linearity; the same applies to <strong>convexity</strong> and <strong>option sensitivities</strong>.</li>
+</ul>
+<h3>3.6 Non-Linearity through Liquidity: Market Impact</h3>
+<ul>
+<li><strong>Market impact:</strong> Large orders move the <strong>limit order book</strong>; aggressive buying pushes prices up (slippage on entry); aggressive selling pushes prices down (slippage on exit). <strong>Slippage</strong> = difference between average execution price and price when the order was entered. Relationship between <strong>% volume traded</strong> and <strong>slippage</strong> is <strong>non-linear</strong> (e.g. convex): small volume → small impact; large volume → disproportionately larger impact. For <strong>liquid</strong> securities the “spring” reverts quickly; for <strong>illiquid</strong> ones the impact is larger and persists. <strong>Execution algorithms</strong> can “slice and dice” orders to reduce detectability and market impact. <strong>Back-tests</strong> that ignore one’s own impact can be misleading when size is large.</li>
+</ul>
+<h3>3.7 Non-Linearity through Learning Functions</h3>
+<ul>
+<li>Many <strong>machine learning</strong> algorithms (e.g. ReLU, Softmax) use <strong>non-linear</strong> learning functions; covered in Econometrics, Machine Learning, and Deep Learning courses.</li>
+</ul>
+<h3>3.8 Non-Linearity Reviewed</h3>
+<ul>
+<li><strong>Assuming linearity when the phenomenon is non-linear can be catastrophic</strong> and lead to <strong>model failure</strong>. Critical and creative thinking about how models handle non-linearity is central to financial engineering.</li>
+</ul>
+<hr />
+<h2>4. Frictional Risk Factors: Liquidity and Regulation</h2>
+<ul>
+<li><strong>Liquidity</strong> and <strong>regulation</strong> act like <strong>friction</strong> in physical systems: they are real-world costs that must be <strong>anticipated and calculated</strong> in advanced models (e.g. Duffie, “Fragmenting Markets: Post-Crisis Bank Regulation and Financial Market Liquidity”). They are often discussed together.</li>
+</ul>
+<hr />
+<h2>5. Liquidity</h2>
+<h3>5.1 Liquidity as Solvency</h3>
+<ul>
+<li>At <strong>individual</strong> and <strong>institutional</strong> levels: do <strong>cash flows</strong> cover <strong>debts</strong> and <strong>unexpected expenses</strong>? This is <strong>solvency</strong> and <strong>asset–liability management</strong>.</li>
+<li><strong>Homeowners/renters:</strong> Mortgage or rent and other costs must be met. Lenders/landlords assess <strong>ability to handle debt</strong> (e.g. <strong>debt-to-equity</strong>, <strong>income ratios</strong>). Examples: lenders may require <strong>no more than 40% of income</strong> toward the mortgage; landlords may require <strong>annual gross income ≥ 40× monthly rent</strong>. <strong>Commission-based</strong> or variable income (e.g. during COVID-19) can create cash-flow stress when liabilities are fixed.</li>
+</ul>
+<h3>5.2 Liquidity Based on Bid-Ask Spread</h3>
+<ul>
+<li><strong>Liquid market:</strong> security trades <strong>close to</strong> its true value. <strong>Illiquid:</strong> trades <strong>away from</strong> true value.</li>
+<li><strong>Bid-ask spread:</strong> <strong>Market maker</strong> buys at <strong>bid</strong>, sells at <strong>ask</strong>; spread is their margin. <strong>Tight</strong> spread = more liquid; <strong>wide</strong> spread = less liquid. <strong>Mid-quote</strong> = average of bid and ask. Spreads vary by time of day, security, and venue (e.g. NFLX tight during NYSE hours, wider off-hours; wider before holidays). <strong>Roundtrip</strong> (buy at ask, sell at bid) costs <strong>one spread</strong>; each single trade effectively pays about <strong>half</strong> the spread. <strong>Limit orders</strong> (adding liquidity) vs <strong>market orders</strong> (taking liquidity); limit orders face <strong>execution risk</strong> (e.g. limit 99, price only falls to 99.05 → order not filled). Price <strong>granularity</strong> varies (e.g. 1 cent in stocks, much wider in some Treasury markets).</li>
+</ul>
+<h3>5.3 Liquidity Based on Volume Traded</h3>
+<ul>
+<li><strong>Volume</strong> as a liquidity proxy: e.g. Bitcoin on Binance ~$11–12B average daily volume; <strong>top 50</strong> S&amp;P 500 stocks vs <strong>bottom 50</strong> by volume; <strong>on-the-run</strong> vs <strong>off-the-run</strong> Treasuries; some <strong>corporate bonds</strong> trade rarely. <strong>Options:</strong> both traded volume and new issuance (bilateral contracts). Caveat: some reported volume (e.g. Bitcoin) may be misleading (e.g. Paz).</li>
+</ul>
+<h3>5.4 Liquidity Based on Fungibility</h3>
+<ul>
+<li><strong>Fungible:</strong> one unit is interchangeable with another (e.g. Netflix shares, Japanese yen, Bitcoin, crude oil with same specs). <strong>Non-fungible:</strong> units differ (e.g. diamonds by cut/color/clarity/carat; homes by location and features). <strong>Fungible</strong> markets are generally <strong>more liquid</strong>; non-fungible assets require more <strong>due diligence</strong> per unit.</li>
+</ul>
+<h3>5.5–5.7 Market Impact; Liquidity and Credit Risk</h3>
+<ul>
+<li><strong>Market impact</strong> (see 3.6): large orders move prices; <strong>liquid</strong> security = small impact, quick reversion; <strong>illiquid</strong> = large, persistent impact; <strong>slippage</strong> can turn a profitable strategy unprofitable.</li>
+<li><strong>Liquidity and credit risk:</strong> Core question is whether there is <strong>enough cash flow</strong> to meet <strong>liabilities</strong> when due. <strong>Growth companies</strong> (e.g. startups) may have <strong>burn rate</strong> and no near-term profit; they rely on <strong>pools of capital</strong> (VC, PE) and repeated funding; <strong>failure to meet liabilities</strong> = <strong>credit risk</strong> and a <strong>liquidity</strong> failure.</li>
+</ul>
+<h3>5.8 Liquidity Review</h3>
+<ul>
+<li>Liquidity can be measured by <strong>bid-ask spread</strong>, <strong>volume</strong>, <strong>time to trade</strong>, and <strong>market impact</strong>. Roundtrip cost = one spread; granularity varies (e.g. 1 cent, or $32.50 in Treasuries).</li>
+</ul>
+<h3>5.9 Liquidity at the Banking Level</h3>
+<ul>
+<li><strong>Banks</strong> need sufficient <strong>collateral/cash</strong> and <strong>reserves</strong>. A <strong>bank failure</strong> erodes <strong>trust</strong> in the financial system and can affect <strong>interconnected</strong> banks (e.g. via swaps, lending). This leads into <strong>regulation</strong>.</li>
+</ul>
+<hr />
+<h2>6. Regulation</h2>
+<h3>6.1 Regulation at the Asset Level</h3>
+<ul>
+<li><strong>OTC markets</strong> (e.g. MBS) lack exchange-style <strong>transparent</strong> pricing; there may be <strong>indications</strong> rather than firm prices and <strong>delays</strong>. <strong>TRACE</strong> (Trade Reporting and Compliance Engine): certain trades (Treasury, agency, corporate bonds, MBS, etc.) must be <strong>reported within 15 minutes</strong>; failure → TRACE violations and fines. TRACE supports <strong>transparency</strong> (security, price, size, date/time, type) and <strong>price discovery</strong> for OTC instruments. <strong>Complex products</strong> (e.g. MBS tranches) require <strong>disclosure</strong> and <strong>due diligence</strong> (credit quality of collateral, tranche structure, cash flows).</li>
+</ul>
+<h3>6.2 Regulation at the Individual/Company Level</h3>
+<ul>
+<li><strong>Brokers</strong>, <strong>fiduciaries</strong>, and firms face <strong>recording</strong> and <strong>compliance</strong> requirements (e.g. emails, texts, chats, social media); banks have been <strong>fined</strong> for failing to record communications. <strong>Fraud</strong> and <strong>breach of fiduciary duty</strong> can lead to criminal liability. <strong>Sarbanes–Oxley:</strong> firms punished for <strong>fraudulent accounting</strong>; <strong>CEO/CFO</strong> can be <strong>criminally liable</strong> for knowingly signing false reports (fines, jail, industry bans). <strong>Enron</strong> is a leading example of accounting fraud that led to such regulation.</li>
+</ul>
+<h3>6.3 Regulation at the Exchange/Sector Level</h3>
+<ul>
+<li><strong>Established exchanges</strong> have long histories of regulation (e.g. circuit breakers to limit panics). <strong>Nascent</strong> or less regulated venues (e.g. <strong>FTX</strong>) had little oversight in areas such as <strong>securities lending</strong> and <strong>custody</strong>, enabling misconduct.</li>
+</ul>
+<h3>6.4 Regulation at the Global Level: SIFIs</h3>
+<ul>
+<li><strong>SIFIs</strong> (Systemically Important Financial Institutions): a <strong>small number</strong> (e.g. 15–20) of the largest institutions whose <strong>failure</strong> could threaten the system due to <strong>interconnections</strong> (e.g. IR swaps, FX swaps, CDS, short-term funding). Example: Bank A ↔ Bank B ↔ Bank C; if A defaults, B is hurt and <strong>C</strong> can face <strong>indirect credit risk</strong> even without direct exposure to A. Pre-GFC, SIFIs effectively had a <strong>“free option”</strong>: profits private, extreme losses potentially socialized (bailouts, “too big to fail”). <strong>Regulation</strong> aims to <strong>dismantle</strong> this by imposing <strong>stress tests</strong> and capital/liquidity requirements so that banks bear the cost of their risks.</li>
+</ul>
+<h3>6.5 Regulation and Liquidity</h3>
+<ul>
+<li><strong>SIFIs</strong> must maintain <strong>liquidity</strong> and pass <strong>annual stress tests</strong> (e.g. enough cash for 30 days or one year; ability to withstand a 20% equity market downturn). <strong>Stability ratios</strong> and <strong>leverage ratios</strong> are part of risk management. Banks must balance <strong>lending/investing</strong> with <strong>reserves</strong> and <strong>collateral</strong> (“rainy day”); they face competition from other banks and <strong>FinTechs</strong>. <strong>AML</strong>, <strong>KYC</strong>, and <strong>fee disclosure</strong> are required. <strong>Post-GFC mortgage</strong> rules: <strong>more documentation</strong> (no “NINA”–type loans), <strong>higher down payments</strong> (e.g. 20%) to buffer housing downturns and reduce credit risk. These measures helped limit <strong>defaults</strong> during <strong>COVID-19</strong> compared with the GFC.</li>
+</ul>
+<hr />
+<h2>7. Conclusion</h2>
+<ul>
+<li>This lesson covered <strong>Macaulay duration</strong> (and its limits), <strong>leverage</strong> (financing, derivatives, credit risk, volatility), <strong>non-linearity</strong> (convexity, options payoff/pricing/Greeks, variance, market impact, learning functions), <strong>liquidity</strong> (solvency, bid-ask, volume, fungibility, market impact), and <strong>regulation</strong> (asset, individual, exchange, global SIFI level, stress tests, liquidity, and mortgage standards). The <strong>next lesson</strong> continues to connect these concepts with <strong>model failure and crises</strong>.</li>
+</ul>

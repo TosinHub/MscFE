@@ -1,0 +1,160 @@
+<h1>Lesson 3: Home Equity as an Option – Practice Questions</h1>
+<h2>Benefits: Mortgage as Leverage</h2>
+<h3>Question 1</h3>
+<p>You buy a home with <strong>20% down</strong> and <strong>80% financed</strong>. The home’s price increases <strong>10%</strong>. What is your return on your <strong>down payment</strong> (ignoring carry costs)?</p>
+<p><strong>Answer:</strong></p>
+<p>With 20% down and 80% financed, you have <strong>5× leverage</strong> on your down payment (total value = 5 × down payment).</p>
+<ul>
+<li><strong>Raw return</strong> on the house = 10%.</li>
+<li><strong>Return on down payment</strong> = 5 × 10% = <strong>50%</strong>.</li>
+</ul>
+<p><strong>Answer:</strong> Return on down payment = <strong>50%</strong>.</p>
+<hr />
+<h3>Question 2</h3>
+<p>Compare leverage limits: SEC limits stock margin to 50% of the stock price. U.S. mortgages often allow 20% down (80% financed). What is the effective leverage ratio in each case (total position / your capital)?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Stock (50% margin):</strong> You put 50% down; total position = 2 × your capital → <strong>2:1</strong> leverage.</li>
+<li><strong>Mortgage (20% down):</strong> You put 20% down; total position = 5 × your capital → <strong>5:1</strong> leverage.</li>
+</ul>
+<p><strong>Answer:</strong> Stock: <strong>2:1</strong>; mortgage (20% down): <strong>5:1</strong>. Real estate can offer more generous leverage than regulated stock margin.</p>
+<hr />
+<h2>Merton Model: Equity as a Call Option</h2>
+<h3>Question 3</h3>
+<p>A firm has <strong>debt</strong> of <strong>100</strong> due at time T. At time T the firm liquidates its <strong>assets</strong>. Calculate the <strong>equity value</strong> (what is left for stockholders) when:<br />
+a) Asset value = 120<br />
+b) Asset value = 100<br />
+c) Asset value = 90  </p>
+<p><strong>Answer:</strong></p>
+<p><strong>Formula:</strong> Equity Value = max{Asset_Final − Debt, 0}</p>
+<p><strong>a) Asset = 120</strong></p>
+<pre><code>Equity = max{120 − 100, 0} = 20
+</code></pre>
+<p>Stockholders receive <strong>20</strong>; bondholders receive <strong>100</strong>.</p>
+<p><strong>b) Asset = 100</strong></p>
+<pre><code>Equity = max{100 − 100, 0} = 0
+</code></pre>
+<p>Stockholders receive <strong>0</strong>; bondholders receive <strong>100</strong>.</p>
+<p><strong>c) Asset = 90</strong></p>
+<pre><code>Equity = max{90 − 100, 0} = 0
+</code></pre>
+<p>Stockholders receive <strong>0</strong>; bondholders receive <strong>90</strong> (short by <strong>10</strong>).</p>
+<p><strong>Answer:</strong> a) <strong>20</strong>; b) <strong>0</strong>; c) <strong>0</strong> (bondholders get 90, short by 10).</p>
+<hr />
+<h3>Question 4</h3>
+<p>State the formula for <strong>home equity</strong> in the Merton-style framework. What is the “strike price” and what is the “underlying”?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Formula:</strong> Home Equity = max{Home Price_T − Home Debt, 0}</p>
+<ul>
+<li><strong>Underlying:</strong> The <strong>house</strong> (home price at the relevant time).</li>
+<li><strong>Strike price:</strong> The <strong>mortgage</strong> (home debt) owed to the lender.</li>
+</ul>
+<p>Home equity is <strong>positive</strong> only when home price <strong>exceeds</strong> the mortgage; otherwise it is <strong>0</strong> (limited liability). This is the same payoff as a <strong>long call</strong> on the house with strike = mortgage.</p>
+<p><strong>Answer:</strong> Home Equity = max{Home Price_T − Home Debt, 0}; strike = mortgage; underlying = house (home price).</p>
+<hr />
+<h2>Home Equity: Three Scenarios</h2>
+<h3>Question 5</h3>
+<p>Home price at sale = <strong>120</strong>, mortgage = <strong>100</strong>. Calculate home equity. If the homeowner sells, how much does the lender receive and how much does the homeowner keep?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Home equity = max{120 − 100, 0} = 20</strong></p>
+<ul>
+<li><strong>Lender</strong> receives <strong>100</strong> (mortgage repaid in full).</li>
+<li><strong>Homeowner</strong> keeps <strong>20</strong> (capital gain / equity).</li>
+</ul>
+<p><strong>Answer:</strong> Home equity = <strong>20</strong>; lender gets <strong>100</strong>, homeowner keeps <strong>20</strong>.</p>
+<hr />
+<h3>Question 6</h3>
+<p>Home price at sale = <strong>90</strong>, mortgage = <strong>100</strong>. The house is “underwater.” What is home equity? How much does the lender receive from the sale? What is the shortfall?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Home equity = max{90 − 100, 0} = 0</strong></p>
+<ul>
+<li><strong>Lender</strong> receives <strong>90</strong> (proceeds from sale).</li>
+<li><strong>Shortfall</strong> = 100 − 90 = <strong>10</strong> (lender is owed 10 more).</li>
+</ul>
+<p>The <strong>option framework</strong> “flattens out” the homeowner’s payoff: equity is <strong>0</strong>, not negative. The homeowner has <strong>limited liability</strong>; whether the bank can pursue the remaining 10 depends on <strong>recourse</strong> vs <strong>non-recourse</strong>.</p>
+<p><strong>Answer:</strong> Home equity = <strong>0</strong>; lender receives <strong>90</strong>; shortfall = <strong>10</strong>.</p>
+<hr />
+<h2>Recourse vs Non-Recourse</h2>
+<h3>Question 7</h3>
+<p>Define <strong>recourse</strong> and <strong>non-recourse</strong> mortgages. From the <strong>homeowner’s</strong> perspective, which is riskier? From the <strong>bank’s</strong> perspective, which is riskier when the house is underwater?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Non-recourse:</strong> If the homeowner defaults, the lender can <strong>only repossess the home</strong>; the lender <strong>cannot</strong> pursue the borrower’s other assets for the shortfall.</li>
+<li><strong>Recourse:</strong> If the homeowner defaults, the lender can <strong>repossess the home and</strong> pursue the borrower’s <strong>other assets</strong> (savings, wages, etc.) to satisfy the remaining debt.</li>
+</ul>
+<p><strong>Homeowner:</strong> <strong>Recourse</strong> is riskier (can lose more than the home). <strong>Non-recourse</strong> is safer (only the home is at risk; can “walk away” on an underwater loan).</p>
+<p><strong>Bank (underwater house):</strong> <strong>Non-recourse</strong> is riskier (shortfall is a <strong>guaranteed loss</strong>; cannot recover from the borrower). <strong>Recourse</strong> is safer (can try to recover the shortfall from other assets).</p>
+<p><strong>Answer:</strong> Recourse = lender can go after other assets; non-recourse = lender limited to the home. Homeowner: recourse riskier; bank (underwater): non-recourse riskier.</p>
+<hr />
+<h3>Question 8</h3>
+<p>Which loan type “represents options” in the sense of giving the homeowner the right to walk away on an underwater loan? Why?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Non-recourse</strong> represents options, because it allows the homeowner to <strong>walk away</strong> on an <strong>underwater</strong> loan without owing the shortfall. The homeowner has the <strong>right, but not the obligation</strong>, to keep paying: payoff = max{Home Price − Debt, 0}, same as a <strong>long call</strong>. Equity is never negative (limited liability).</p>
+<p><strong>Answer:</strong> <strong>Non-recourse</strong>; homeowner can walk away on underwater loan; payoff is option-like (max{Price − Debt, 0}).</p>
+<hr />
+<h2>Free Option and Speculation</h2>
+<h3>Question 9</h3>
+<p>Why is the combination of <strong>non-recourse</strong> loan and <strong>no money down (100% financing)</strong> described as a “free at-the-money option” for the borrower? What is the “bet”?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>No money down</strong> means the borrower puts <strong>no (or minimal) capital</strong> to “enter” and borrows the <strong>full strike</strong> (the house price).</li>
+<li><strong>Non-recourse</strong> means the borrower can <strong>walk away</strong> if the house is underwater (no obligation to pay the shortfall).</li>
+</ul>
+<p>So the borrower has <strong>upside</strong> (if price rises, sell and keep the gain) and <strong>limited downside</strong> (if price falls, walk away). That is like a <strong>free at-the-money call</strong>: no premium paid, strike = house price.</p>
+<p><strong>The “bet”:</strong><br />
+- <strong>If house price increases:</strong> Sell (“flip”) the house, pay off the mortgage, keep the difference → <strong>profit with no capital at risk</strong>.<br />
+- <strong>If house price decreases:</strong> <strong>Walk away</strong> → <strong>no personal financial loss</strong> (only the bank loses).</p>
+<p><strong>Answer:</strong> No money down = no premium; non-recourse = walk away if underwater. Bet: profit if price rises, walk away if price falls → “free” option for the borrower.</p>
+<hr />
+<h3>Question 10</h3>
+<p>Why does the “free option” (non-recourse + no money down) invite <strong>speculators</strong> and contribute to <strong>bubbles</strong>? What happened during the Great Financial Crisis?</p>
+<p><strong>Answer:</strong></p>
+<p>The “free option” gives <strong>positive chance of profit</strong> and <strong>virtually no chance of personal loss</strong> (aside from carry costs). That <strong>invites speculators</strong>: buy homes with little or no money down, wait for prices to rise, sell for profit, repeat. When prices eventually <strong>fall</strong>, speculators <strong>walk away</strong>, leaving banks with the keys and the loss.</p>
+<p>During the <strong>Great Financial Crisis</strong>, this happened <strong>thousands of times</strong> in the U.S.: speculators “flipped” home after home during the real-estate bull market. When housing prices fell, many <strong>speculators</strong> and also <strong>bona fide homeowners</strong> defaulted. Banks <strong>repossessed</strong> the homes (collateral) and suffered large losses. Millions of homes were <strong>underwater</strong>; the system could not make them whole.</p>
+<p><strong>Answer:</strong> Free option invites speculation (buy with no money down, profit if prices rise, walk away if they fall). GFC: speculators flipped then walked away; banks repossessed and lost; millions underwater.</p>
+<hr />
+<h2>Mortgage as Short Put</h2>
+<h3>Question 11</h3>
+<p>From the <strong>lender’s</strong> perspective, why is the lender said to be <strong>short a put</strong> on the house’s value (strike = mortgage)?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Homeowner</strong> is <strong>long a call</strong>: Home Equity = max{Home Price − Mortgage, 0}. They get the upside when home price &gt; mortgage; downside is “flat” at 0 (limited liability).</li>
+<li><strong>Lender</strong> receives: min{Home Price, Mortgage} in effect—i.e. they get the home’s value (or the mortgage amount if the borrower pays in full). When home price <strong>&lt; mortgage</strong>, the lender receives only the home’s value and <strong>loses</strong> the shortfall. That <strong>loss profile</strong> (0 when home price ≥ mortgage, negative when home price &lt; mortgage, loss increasing as price falls) is the payoff of a <strong>short put</strong>: −max{Mortgage − Home Price, 0}.</li>
+</ul>
+<p>So the lender is <strong>short a put</strong> on the house’s value, struck at the mortgage level.</p>
+<p><strong>Answer:</strong> When home price &lt; mortgage, lender loses the shortfall; payoff = −max{Mortgage − Home Price, 0} → same as <strong>short put</strong> (strike = mortgage).</p>
+<hr />
+<h3>Question 12</h3>
+<p>When the <strong>home price exceeds the mortgage</strong> at repayment, what happens to the put (from the lender’s perspective)? Is the lender paid in full?</p>
+<p><strong>Answer:</strong></p>
+<p>When <strong>home price ≥ mortgage</strong>, the put is <strong>out of the money</strong> (Mortgage − Home Price ≤ 0). The <strong>short put</strong> expires <strong>worthless</strong> for the counterparty (homeowner), so the <strong>lender</strong> (short put) keeps the “premium” (interest and principal structure) and is <strong>repaid in full</strong>. The lender receives the full mortgage amount (either from sale proceeds or from the borrower).</p>
+<p><strong>Answer:</strong> Put is <strong>out of the money</strong>; lender is <strong>paid in full</strong>.</p>
+<hr />
+<h2>Comprehensive</h2>
+<h3>Question 13</h3>
+<p>A homeowner has a <strong>non-recourse</strong> mortgage of <strong>100</strong>. At sale the home price is <strong>85</strong>. Calculate:<br />
+a) Home equity (homeowner’s payoff).<br />
+b) Amount the lender receives from the sale.<br />
+c) Shortfall to the lender.<br />
+d) Can the lender pursue the homeowner for the shortfall under non-recourse?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>a) Home equity</strong></p>
+<pre><code>Home Equity = max{85 − 100, 0} = 0
+</code></pre>
+<p><strong>b) Lender receives</strong><br />
+Proceeds from sale = <strong>85</strong>.</p>
+<p><strong>c) Shortfall</strong><br />
+100 − 85 = <strong>15</strong>.</p>
+<p><strong>d) Non-recourse</strong><br />
+<strong>No.</strong> Under <strong>non-recourse</strong>, the lender <strong>cannot</strong> pursue the homeowner’s other assets for the shortfall. The lender’s loss is <strong>15</strong> (guaranteed loss).</p>
+<p><strong>Answer:</strong> a) <strong>0</strong>; b) <strong>85</strong>; c) <strong>15</strong>; d) <strong>No</strong> (non-recourse: lender cannot pursue other assets).</p>
+<hr />
+<h3>Question 14</h3>
+<p>State the formula for <strong>corporate equity value</strong> in the Merton model. How does it relate to a <strong>call option</strong> payoff?</p>
+<p><strong>Answer:</strong></p>
+<p><strong>Formula:</strong> Equity Value = max{Asset_Final − Debt, 0}</p>
+<p>This is the <strong>exact same formula</strong> as a <strong>European call option</strong> payoff: max{S_T − K, 0}, where:<br />
+- <strong>S_T</strong> = asset value at time T (liquidation).<br />
+- <strong>K</strong> = debt (strike price).</p>
+<p>So <strong>stockholders</strong> effectively hold a <strong>call option on the firm’s assets</strong>, with <strong>strike = debt</strong> and <strong>expiration = when debt is due</strong>. Equity can be <strong>positive</strong> but <strong>never negative</strong> (limited liability); this <strong>nonlinearity</strong> is the “hockey stick” shape of a long call.</p>
+<p><strong>Answer:</strong> Equity Value = max{Asset_Final − Debt, 0}; same as call payoff max{S_T − K, 0} with S_T = assets, K = debt.</p>

@@ -1,0 +1,265 @@
+{
+  "module": "integrating-ethics-with-financial-challenges",
+  "course": "01-financial-markets",
+  "title": "Integrating Ethics with Financial Challenges - Quiz Questions",
+  "description": "Quiz questions for Module 7: Lesson 1 (valuation, duration, convexity, DDM, options, ETFs); Lesson 2 (credit risk, financing, volatility, correlation); Lesson 3 (leverage, non-linearity, liquidity, regulation); Lesson 4 (financial ethics)",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "m7-001",
+      "question": "What is a primary concern regarding over-reliance on AI in financial decision-making?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Erosion of critical thinking and problem-solving skills in the workforce", "correct": true},
+        {"key": "B", "text": "AI is too expensive for most firms"},
+        {"key": "C", "text": "AI cannot process large datasets"},
+        {"key": "D", "text": "AI always outperforms humans"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Over-reliance on AI can erode critical thinking and problem-solving skills.",
+      "concepts": ["ethics", "AI", "workforce"],
+      "lesson": 4
+    },
+    {
+      "id": "m7-002",
+      "question": "What does the 'too big to fail' concept imply in financial regulation?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Large banks are immune to failure"},
+        {"key": "B", "text": "It describes the implicit government guarantee that may encourage excessive risk-taking", "correct": true},
+        {"key": "C", "text": "Only small banks need regulation"},
+        {"key": "D", "text": "Governments never bail out banks"}
+      ],
+      "correct_answer": "B",
+      "explanation": "'Too big to fail' refers to the implicit guarantee that can encourage moral hazard and excessive risk-taking.",
+      "concepts": ["SIFI", "moral hazard", "regulation"],
+      "lesson": 3
+    },
+    {
+      "id": "m7-003",
+      "question": "What is the primary advantage of using ETFs for sector exposure compared to individual stocks?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "ETFs provide diversification within the sector reducing idiosyncratic risk", "correct": true},
+        {"key": "B", "text": "ETFs have lower transaction costs than buying a single stock"},
+        {"key": "C", "text": "ETFs always outperform individual stocks"},
+        {"key": "D", "text": "ETFs are immune to sector-specific risks"}
+      ],
+      "correct_answer": "A",
+      "explanation": "ETFs pool many securities, providing diversification and reducing idiosyncratic risk within the sector.",
+      "concepts": ["ETF", "diversification", "sector"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-004",
+      "question": "Develop a framework for incorporating both historical and implied volatilities in a comprehensive option pricing model.",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Use only historical volatility data"},
+        {"key": "B", "text": "Create a hybrid model that combines historical volatility for long-term trends and implied volatility for short-term market expectations", "correct": true},
+        {"key": "C", "text": "Rely exclusively on implied volatility from current market prices"},
+        {"key": "D", "text": "Ignore volatility altogether in the pricing model"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A hybrid approach uses historical vol for longer-term trends and implied vol for current market expectations.",
+      "concepts": ["option pricing", "volatility", "historical vs implied"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-005",
+      "question": "A bond with a maturity of 5 years, a coupon rate of 4% and a yield to maturity of 3% has a modified duration of 4.5. If the yield to maturity increases by 0.2%, what is the approximate percentage change in the bond's price?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "0.09%"},
+        {"key": "B", "text": "-0.90%", "correct": true},
+        {"key": "C", "text": "0.90%"},
+        {"key": "D", "text": "1.80%"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Percentage change ≈ -MD × dr = -4.5 × 0.002 = -0.009 = -0.90%.",
+      "concepts": ["modified duration", "bond price sensitivity"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-006",
+      "question": "A portfolio consists of two stocks with standard deviations of 20% and 30% respectively. If the correlation between the stocks is -1 and they are equally weighted, what is the portfolio's standard deviation?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "50%"},
+        {"key": "B", "text": "10%"},
+        {"key": "C", "text": "25%"},
+        {"key": "D", "text": "5%", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "σ_p = sqrt(w1²σ1² + w2²σ2² + 2w1w2σ1σ2ρ). With ρ = -1 and equal weights: sqrt(100 + 225 - 300) = sqrt(25) = 5%.",
+      "concepts": ["portfolio variance", "correlation", "diversification"],
+      "lesson": 2
+    },
+    {
+      "id": "m7-007",
+      "question": "A trader uses 3:1 leverage to invest in a stock currently priced at $80 per share. If the stock price decreases by 5%, what is the trader's percentage loss on their initial investment?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "5%"},
+        {"key": "B", "text": "15%"},
+        {"key": "C", "text": "20%", "correct": true},
+        {"key": "D", "text": "10%"}
+      ],
+      "correct_answer": "C",
+      "explanation": "3:1 leverage means $1 equity controls $3 exposure. 5% drop on $3 = 15% of $1, or with 3 parts borrowed to 1 equity (4 total), 5% of 4 = 20% loss on equity.",
+      "concepts": ["leverage", "loss amplification"],
+      "lesson": 3
+    },
+    {
+      "id": "m7-008",
+      "question": "How does the concept of 'false pretenses' apply to both academic and professional settings?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "It only applies to academic settings"},
+        {"key": "B", "text": "Dishonesty in one's past can undermine current and future achievements", "correct": true},
+        {"key": "C", "text": "Past dishonesty has no impact on reputation"},
+        {"key": "D", "text": "It only applies to financial fraud"}
+      ],
+      "correct_answer": "B",
+      "explanation": "False pretenses and past dishonesty can damage reputation and undermine current and future achievements in both academia and profession.",
+      "concepts": ["ethics", "reputation", "false pretenses"],
+      "lesson": 4
+    },
+    {
+      "id": "m7-009",
+      "question": "For a bond portfolio manager, if the Fed is going to cut interest rates in next month's meeting, how should the manager adjust the Macaulay duration of the portfolio?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Increase Macaulay duration", "correct": true},
+        {"key": "B", "text": "Macaulay duration has no influence on bond portfolio value"},
+        {"key": "C", "text": "Decrease Macaulay duration"},
+        {"key": "D", "text": "No change in Macaulay duration"}
+      ],
+      "correct_answer": "A",
+      "explanation": "When rates are expected to fall, bond prices rise; lengthening duration increases the portfolio's sensitivity and thus the gain.",
+      "concepts": ["Macaulay duration", "interest rate risk", "duration as lever"],
+      "lesson": 3
+    },
+    {
+      "id": "m7-010",
+      "question": "What is the primary challenge in using historical volatility for option pricing?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Historical volatility is constant over time"},
+        {"key": "B", "text": "Historical volatility is always lower than implied volatility"},
+        {"key": "C", "text": "Historical volatility is always higher than implied volatility"},
+        {"key": "D", "text": "Historical volatility may not accurately reflect future market conditions", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Historical volatility is backward-looking; future volatility may differ due to changing market conditions.",
+      "concepts": ["volatility", "option pricing", "historical vs implied"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-011",
+      "question": "How would you apply the concept of stochastic volatility in option pricing models?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "By ignoring volatility altogether in the pricing model"},
+        {"key": "B", "text": "By using only historical volatility data"},
+        {"key": "C", "text": "By assuming volatility is constant over time"},
+        {"key": "D", "text": "By modeling volatility as a random process that changes over time", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Stochastic volatility models treat volatility as a random process that evolves over time (e.g. separate diffusion).",
+      "concepts": ["stochastic volatility", "option pricing"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-012",
+      "question": "For a bond that has yield to maturity at 7% and $-duration is -320, what is the absolute gain (loss) when the yield to maturity increases by 0.1%?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Absolute loss by 32"},
+        {"key": "B", "text": "Absolute loss by 0.32", "correct": true},
+        {"key": "C", "text": "Absolute gain by 0.32"},
+        {"key": "D", "text": "Absolute gain by 32"}
+      ],
+      "correct_answer": "B",
+      "explanation": "ΔP ≈ $-duration × dr = -320 × 0.001 = -0.32; negative change means absolute loss of 0.32.",
+      "concepts": ["dollar duration", "bond price change"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-013",
+      "question": "Design a comprehensive ethical framework for financial institutions that addresses the tensions between profit maximization, client interests, and systemic risk mitigation.",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Implement a multi-stakeholder approach with independent oversight, transparent reporting, and ethical incentive structures", "correct": true},
+        {"key": "B", "text": "Rely on individual employees' moral compasses to guide ethical decision-making"},
+        {"key": "C", "text": "Prioritize short-term profit maximization to maintain competitiveness in the market"},
+        {"key": "D", "text": "Focus solely on compliance with existing regulations to ensure ethical behavior"}
+      ],
+      "correct_answer": "A",
+      "explanation": "A multi-stakeholder approach with oversight, transparency, and aligned incentives addresses profit, client, and systemic concerns.",
+      "concepts": ["ethics", "fiduciary", "systemic risk"],
+      "lesson": 4
+    },
+    {
+      "id": "m7-014",
+      "question": "Which regulatory measure was implemented to address fraudulent accounting practices in corporations?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Glass-Steagall Act"},
+        {"key": "B", "text": "Sarbanes-Oxley Act", "correct": true},
+        {"key": "C", "text": "Basel III Accord"},
+        {"key": "D", "text": "Dodd-Frank Act"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Sarbanes-Oxley was enacted after Enron and other scandals to address fraudulent accounting and CEO/CFO liability.",
+      "concepts": ["regulation", "Sarbanes-Oxley", "accounting fraud"],
+      "lesson": 3
+    },
+    {
+      "id": "m7-015",
+      "question": "Which of the following best describes the concept of duration in bond valuation?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The coupon rate of a bond"},
+        {"key": "B", "text": "The yield to maturity of a bond"},
+        {"key": "C", "text": "The time until a bond matures"},
+        {"key": "D", "text": "A measure of a bond's price sensitivity to changes in interest rates", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Duration measures the sensitivity of a bond's price to changes in interest rates (yield).",
+      "concepts": ["duration", "bond valuation", "interest rate risk"],
+      "lesson": 1
+    },
+    {
+      "id": "m7-016",
+      "question": "Analyze the impact of increased default correlation on the risk profile of a senior tranche in a structured finance product.",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The impact on the senior tranche is always beneficial"},
+        {"key": "B", "text": "The risk of the senior tranche remains unchanged"},
+        {"key": "C", "text": "The risk of the senior tranche decreases"},
+        {"key": "D", "text": "The risk of the senior tranche increases", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "High default correlation means all names tend to default together; the senior tranche then bears the same 'all or nothing' risk but paid for perceived safety.",
+      "concepts": ["default correlation", "tranches", "structured finance"],
+      "lesson": 2
+    }
+  ]
+}

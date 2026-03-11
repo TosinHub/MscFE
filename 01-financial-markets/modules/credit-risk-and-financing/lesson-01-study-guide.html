@@ -1,0 +1,615 @@
+<p><strong>Reading Time</strong>: 150 minutes<br />
+<strong>Keywords</strong>: Time Value of Money, Interest Rate, Principal, Time to Maturity, Spot Rate, Forward Rate, Simple Interest, Compound Interest, Yield Curve</p>
+<hr />
+<h2>1. Time Value of Money</h2>
+<h3>Core Concept</h3>
+<p><strong>The value of $1 today is worth more than the value of $1 in the future.</strong></p>
+<h3>Two Perspectives:</h3>
+<ol>
+<li><strong>Investment Opportunity</strong>: If we receive $1,000 today and invest it at 5%, we'd have $1,050 in 1 year. Therefore, $1,000 today ≈ $1,050 in one year.</li>
+<li><strong>Preference for Instant Gratification</strong>: We forego spending today only if we expect to spend more in the future.</li>
+</ol>
+<hr />
+<h2>2. Interest Rates</h2>
+<h3>Definition</h3>
+<p>Interest rates measure:<br />
+- <strong>For borrowers</strong>: The cost of a loan<br />
+- <strong>For lenders</strong>: Compensation for saving/investing instead of spending</p>
+<h3>Factors Affecting Interest Rates:</h3>
+<ul>
+<li>Purpose of the loan</li>
+<li>Market conditions</li>
+<li>Financial reputation of the borrower</li>
+<li>Amount of the loan</li>
+<li>Duration of the loan</li>
+<li>Economic conditions</li>
+<li>Competition among lenders</li>
+</ul>
+<h3>Components of Interest Rate:</h3>
+<ol>
+<li><strong>Compensation for delayed consumption</strong></li>
+<li><strong>Risk premium</strong> (default risk, economic uncertainty)</li>
+</ol>
+<hr />
+<h2>3. Mathematics of Present and Forward Values</h2>
+<h3>Simple Interest</h3>
+<p><strong>Formula:</strong></p>
+<pre><code>Interest = P × r × t
+</code></pre>
+<p>Where:<br />
+- <code>P</code> = principal amount (amount borrowed/invested)<br />
+- <code>r</code> = annual interest rate (as decimal)<br />
+- <code>t</code> = term of the loan in years</p>
+<p><strong>Future Value with Simple Interest:</strong></p>
+<pre><code>FV = P(1 + rt)
+</code></pre>
+<p><strong>Key Characteristic</strong>: Interest earned only on the initial investment amount.</p>
+<h3>Example: Simple Interest Calculation</h3>
+<p><strong>Scenario:</strong><br />
+You borrow $10,000 at a simple interest rate of 6% per year for 3 years.</p>
+<p><strong>Step-by-Step Calculation:</strong></p>
+<p><strong>Step 1: Calculate Interest</strong><br />
+- Principal (P): $10,000<br />
+- Rate (r): 6% = 0.06<br />
+- Time (t): 3 years<br />
+- <strong>Interest = $10,000 × 0.06 × 3 = $1,800</strong></p>
+<p><strong>Step 2: Calculate Future Value</strong><br />
+- <strong>FV = $10,000 × (1 + 0.06 × 3)</strong><br />
+- <strong>FV = $10,000 × 1.18 = $11,800</strong></p>
+<p><strong>Breakdown:</strong><br />
+- Principal: $10,000<br />
+- Interest: $1,800<br />
+- <strong>Total owed: $11,800</strong></p>
+<p><strong>Key Observation:</strong><br />
+- Interest is calculated only on the original $10,000<br />
+- Each year earns: $10,000 × 0.06 = $600<br />
+- After 3 years: 3 × $600 = $1,800 total interest</p>
+<p><strong>Comparison with Compound Interest:</strong><br />
+- If this were compound interest: FV = $10,000 × (1.06)³ = $11,910.16<br />
+- <strong>Difference: $11,910.16 - $11,800 = $110.16</strong><br />
+- Compound interest earns more because interest earns interest</p>
+<hr />
+<h3>Compound Interest</h3>
+<p><strong>Formula:</strong></p>
+<pre><code>FV = P(1 + r)^t
+</code></pre>
+<p>Where:<br />
+- <code>P</code> = principal amount<br />
+- <code>r</code> = annual interest rate (as decimal)<br />
+- <code>t</code> = number of years</p>
+<p><strong>Key Characteristic</strong>: Interest earned on the initial investment amount AND on previously earned interest (interest earns interest).</p>
+<p><strong>Present Value (from FV):</strong></p>
+<pre><code>PV = FV / (1 + r)^t
+</code></pre>
+<p><strong>Interest Rate (from PV and FV):</strong></p>
+<pre><code>r = (FV/PV)^(1/t) - 1
+</code></pre>
+<p><strong>Note</strong>: Unless stated otherwise, assume compound interest in applications.</p>
+<h3>Example 1: Compound Interest - Investment Growth</h3>
+<p><strong>Scenario:</strong><br />
+You invest $5,000 at 8% annual compound interest for 10 years.</p>
+<p><strong>Step-by-Step Calculation:</strong></p>
+<p><strong>Year-by-Year Breakdown:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Beginning Balance</th>
+<th>Interest Earned</th>
+<th>Ending Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>$5,000.00</td>
+<td>$400.00</td>
+<td>$5,400.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$5,400.00</td>
+<td>$432.00</td>
+<td>$5,832.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$5,832.00</td>
+<td>$466.56</td>
+<td>$6,298.56</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$6,298.56</td>
+<td>$503.88</td>
+<td>$6,802.44</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$6,802.44</td>
+<td>$544.20</td>
+<td>$7,346.64</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$7,346.64</td>
+<td>$587.73</td>
+<td>$7,934.37</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$7,934.37</td>
+<td>$634.75</td>
+<td>$8,569.12</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$8,569.12</td>
+<td>$685.53</td>
+<td>$9,254.65</td>
+</tr>
+<tr>
+<td>9</td>
+<td>$9,254.65</td>
+<td>$740.37</td>
+<td>$9,995.02</td>
+</tr>
+<tr>
+<td>10</td>
+<td>$9,995.02</td>
+<td>$799.60</td>
+<td>$10,794.62</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Using Formula:</strong><br />
+- <strong>FV = $5,000 × (1.08)^10</strong><br />
+- <strong>FV = $5,000 × 2.1589 = $10,794.50</strong></p>
+<p><strong>Key Insights:</strong><br />
+- Total interest: $10,794.50 - $5,000 = <strong>$5,794.50</strong><br />
+- Money more than doubled in 10 years<br />
+- Notice how interest earned increases each year (compound effect)<br />
+- Year 1: $400 interest; Year 10: $799.60 interest</p>
+<h3>Example 2: Present Value - How Much to Invest Today?</h3>
+<p><strong>Scenario:</strong><br />
+You want to have $50,000 in 15 years. Current interest rate is 6% compounded annually. How much do you need to invest today?</p>
+<p><strong>Calculation:</strong><br />
+- Future Value (FV): $50,000<br />
+- Rate (r): 6% = 0.06<br />
+- Time (t): 15 years<br />
+- <strong>PV = $50,000 / (1.06)^15</strong><br />
+- <strong>PV = $50,000 / 2.3966 = $20,863.25</strong></p>
+<p><strong>Answer</strong>: You need to invest <strong>$20,863.25</strong> today to have $50,000 in 15 years.</p>
+<p><strong>Verification:</strong><br />
+- $20,863.25 × (1.06)^15 = $20,863.25 × 2.3966 = $50,000 ✅</p>
+<h3>Example 3: Finding Interest Rate</h3>
+<p><strong>Scenario:</strong><br />
+You invest $8,000 and it grows to $15,000 in 7 years. What annual interest rate did you earn?</p>
+<p><strong>Calculation:</strong><br />
+- Present Value (PV): $8,000<br />
+- Future Value (FV): $15,000<br />
+- Time (t): 7 years<br />
+- <strong>r = ($15,000 / $8,000)^(1/7) - 1</strong><br />
+- <strong>r = (1.875)^(1/7) - 1</strong><br />
+- <strong>r = 1.0943 - 1 = 0.0943 = 9.43%</strong></p>
+<p><strong>Answer</strong>: You earned approximately <strong>9.43%</strong> annual interest.</p>
+<p><strong>Verification:</strong><br />
+- $8,000 × (1.0943)^7 = $8,000 × 1.875 = $15,000 ✅</p>
+<h3>Example 4: Edge Case - Very Long Time Horizon</h3>
+<p><strong>Scenario:</strong><br />
+$1,000 invested at 7% for 50 years.</p>
+<p><strong>Calculation:</strong><br />
+- <strong>FV = $1,000 × (1.07)^50</strong><br />
+- <strong>FV = $1,000 × 29.457 = $29,457</strong></p>
+<p><strong>Key Insight:</strong><br />
+- Small amount ($1,000) becomes substantial ($29,457) over long period<br />
+- This is the power of compound interest over time<br />
+- <strong>Rule of 72</strong>: At 7%, money doubles approximately every 10.3 years<br />
+- In 50 years: approximately 5 doublings → $1,000 × 2^5 = $32,000 (close!)</p>
+<hr />
+<h3>Compounding Frequency Conversion</h3>
+<p><strong>Formula for converting between compounding frequencies:</strong></p>
+<pre><code>(1 + r₁/m₁)^(m₁) = (1 + r₂/m₂)^(m₂)
+</code></pre>
+<p>Where:<br />
+- <code>r₁</code> = periodic nominal rate compounded <code>m₁</code> times per period<br />
+- <code>r₂</code> = equivalent periodic nominal rate compounded <code>m₂</code> times per period<br />
+- <code>m₁, m₂</code> = compounding frequencies (1 = yearly, 4 = quarterly, 12 = monthly, etc.)</p>
+<p><strong>Example</strong>: Converting monthly (m₁=12) to quarterly (m₂=4) compounding:</p>
+<pre><code>(1 + r₁/12)^12 = (1 + r₂/4)^4
+</code></pre>
+<h3>Example: Compounding Frequency Impact</h3>
+<p><strong>Scenario:</strong><br />
+You invest $10,000 at 6% annual interest for 5 years. Compare:<br />
+- Annual compounding (m=1)<br />
+- Semi-annual compounding (m=2)<br />
+- Quarterly compounding (m=4)<br />
+- Monthly compounding (m=12)<br />
+- Daily compounding (m=365)<br />
+- Continuous compounding</p>
+<p><strong>Calculations:</strong></p>
+<p><strong>Annual (m=1):</strong><br />
+- FV = $10,000 × (1 + 0.06/1)^(1×5) = $10,000 × (1.06)^5 = <strong>$13,382.26</strong></p>
+<p><strong>Semi-Annual (m=2):</strong><br />
+- FV = $10,000 × (1 + 0.06/2)^(2×5) = $10,000 × (1.03)^10 = <strong>$13,439.16</strong></p>
+<p><strong>Quarterly (m=4):</strong><br />
+- FV = $10,000 × (1 + 0.06/4)^(4×5) = $10,000 × (1.015)^20 = <strong>$13,469.74</strong></p>
+<p><strong>Monthly (m=12):</strong><br />
+- FV = $10,000 × (1 + 0.06/12)^(12×5) = $10,000 × (1.005)^60 = <strong>$13,488.50</strong></p>
+<p><strong>Daily (m=365):</strong><br />
+- FV = $10,000 × (1 + 0.06/365)^(365×5) = <strong>$13,498.26</strong></p>
+<p><strong>Continuous:</strong><br />
+- FV = $10,000 × e^(0.06×5) = $10,000 × e^0.3 = $10,000 × 1.3499 = <strong>$13,498.59</strong></p>
+<p><strong>Comparison Table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Compounding</th>
+<th>Future Value</th>
+<th>Difference from Annual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual</td>
+<td>$13,382.26</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Semi-Annual</td>
+<td>$13,439.16</td>
+<td>+$56.90</td>
+</tr>
+<tr>
+<td>Quarterly</td>
+<td>$13,469.74</td>
+<td>+$87.48</td>
+</tr>
+<tr>
+<td>Monthly</td>
+<td>$13,488.50</td>
+<td>+$106.24</td>
+</tr>
+<tr>
+<td>Daily</td>
+<td>$13,498.26</td>
+<td>+$116.00</td>
+</tr>
+<tr>
+<td>Continuous</td>
+<td>$13,498.59</td>
+<td>+$116.33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Insights:</strong><br />
+- More frequent compounding = higher returns<br />
+- Difference between monthly and continuous is minimal ($0.09)<br />
+- For practical purposes, monthly compounding is often sufficient<br />
+- Continuous compounding gives the theoretical maximum</p>
+<hr />
+<h3>Continuous Compounding</h3>
+<p><strong>Formula:</strong></p>
+<pre><code>FV = P × e^(rt)
+</code></pre>
+<p>Where:<br />
+- <code>P</code> = principal<br />
+- <code>r</code> = annual interest rate<br />
+- <code>t</code> = time in years<br />
+- <code>e</code> = Euler's number (≈ 2.71828)</p>
+<p><strong>Derivation</strong>: As compounding frequency <code>n</code> approaches infinity:</p>
+<pre><code>lim(n→∞) P(1 + r/n)^(nt) = P × e^(rt)
+</code></pre>
+<p><strong>Time to Double Investment (Rule of 72 approximation):</strong></p>
+<pre><code>t = ln(2) / r ≈ 0.693 / r
+</code></pre>
+<p>For continuous compounding at 6%: <code>t = ln(2)/0.06 ≈ 11.55 years</code></p>
+<h3>Example: Continuous Compounding vs. Annual</h3>
+<p><strong>Scenario:</strong><br />
+Invest $20,000 at 8% for 10 years. Compare annual vs. continuous compounding.</p>
+<p><strong>Annual Compounding:</strong><br />
+- FV = $20,000 × (1.08)^10 = $20,000 × 2.1589 = <strong>$43,178.00</strong></p>
+<p><strong>Continuous Compounding:</strong><br />
+- FV = $20,000 × e^(0.08×10) = $20,000 × e^0.8 = $20,000 × 2.2255 = <strong>$44,510.00</strong></p>
+<p><strong>Difference: $44,510 - $43,178 = $1,332</strong> (3.1% more with continuous)</p>
+<p><strong>Time to Double (Rule of 72):</strong><br />
+- At 8%: 72 / 8 = <strong>9 years</strong> (approximation)<br />
+- Exact (continuous): ln(2) / 0.08 = 0.693 / 0.08 = <strong>8.66 years</strong></p>
+<p><strong>Key Insight:</strong><br />
+- Continuous compounding always gives the highest return for the same nominal rate<br />
+- Rule of 72 is a quick approximation: divide 72 by the interest rate to get doubling time</p>
+<hr />
+<h2>4. Yield Curve</h2>
+<h3>Definition</h3>
+<p>The relationship between short-term and long-term interest rates of fixed income securities (U.S. Treasury bonds).</p>
+<h3>Typical Shape</h3>
+<ul>
+<li><strong>Normal/Positive Slope</strong>: Short-term rates &lt; Long-term rates</li>
+<li>Longer maturities are riskier</li>
+<li>Investors require higher compensation for longer commitments</li>
+</ul>
+<h3>Inverted Yield Curve</h3>
+<ul>
+<li><strong>Inverted Slope</strong>: Short-term rates &gt; Long-term rates</li>
+<li><strong>Implication</strong>: Near-term investments are riskier than long-term ones</li>
+<li><strong>Economic Indicator</strong>: Often a leading indicator of approaching recession</li>
+</ul>
+<hr />
+<h2>5. Spot and Forward Rates</h2>
+<h3>Spot Rate (<code>r_t</code>)</h3>
+<p>The current interest rate for an investment that starts today and matures at time <code>t</code>.</p>
+<p><strong>Relationship:</strong></p>
+<pre><code>P(0,t) = 1 / (1 + r_t)^t
+</code></pre>
+<p>Where <code>P(0,t)</code> is the price at time 0 of a bond paying $1 at time <code>t</code>.</p>
+<hr />
+<h3>Forward Rate (<code>f_{t₁,t₂}</code>)</h3>
+<p>The interest rate for an investment that starts at time <code>t₁</code> and matures at time <code>t₂</code>.</p>
+<p><strong>Formula:</strong></p>
+<pre><code>(1 + r_{t₂})^t₂ = (1 + r_{t₁})^t₁ × (1 + f_{t₁,t₂})^(t₂ - t₁)
+</code></pre>
+<p>Solving for forward rate:</p>
+<pre><code>f_{t₁,t₂} = [(1 + r_{t₂})^t₂ / (1 + r_{t₁})^t₁]^(1/(t₂ - t₁)) - 1
+</code></pre>
+<p><strong>Notation</strong>: <code>f_{t₁,t₂}</code> = forward rate from time <code>t₁</code> to <code>t₂</code></p>
+<p><strong>Example</strong>: If <code>r₁ = 0.05</code> and <code>r₂ = 0.06</code>, then:</p>
+<pre><code>f_{1,2} = [(1.06)² / (1.05)¹]^1 - 1 = 0.0701 = 7.01%
+</code></pre>
+<h3>Example: Forward Rate Calculation</h3>
+<p><strong>Scenario:</strong><br />
+Current spot rates:<br />
+- 1-year spot rate (r₁): 4%<br />
+- 2-year spot rate (r₂): 5%<br />
+- 3-year spot rate (r₃): 6%</p>
+<p>Calculate the forward rate from year 1 to year 2.</p>
+<p><strong>Step-by-Step:</strong></p>
+<p><strong>Step 1: Understand What We're Finding</strong><br />
+- We want to know: What interest rate will apply from year 1 to year 2?<br />
+- This is the forward rate f₁,₂</p>
+<p><strong>Step 2: Apply Formula</strong><br />
+- r₁ = 0.04 (1-year rate)<br />
+- r₂ = 0.05 (2-year rate)<br />
+- t₁ = 1, t₂ = 2</p>
+<p><strong>f₁,₂ = [(1 + r₂)^t₂ / (1 + r₁)^t₁]^(1/(t₂ - t₁)) - 1</strong></p>
+<p><strong>f₁,₂ = [(1.05)² / (1.04)¹]^(1/(2-1)) - 1</strong></p>
+<p><strong>f₁,₂ = [1.1025 / 1.04]^1 - 1</strong></p>
+<p><strong>f₁,₂ = 1.0601 - 1 = 0.0601 = 6.01%</strong></p>
+<p><strong>Interpretation:</strong><br />
+- The market expects the 1-year rate in year 2 to be 6.01%<br />
+- This is higher than the current 1-year rate (4%)<br />
+- This makes sense: longer-term rates are typically higher</p>
+<p><strong>Verification:</strong><br />
+- Investing for 2 years at 5% should equal:<br />
+  - Investing 1 year at 4%, then 1 year at 6.01%<br />
+- (1.04) × (1.0601) = 1.1025 = (1.05)² ✅</p>
+<p><strong>Calculate Forward Rate from Year 2 to Year 3:</strong></p>
+<p><strong>f₂,₃ = [(1 + r₃)^t₃ / (1 + r₂)^t₂]^(1/(t₃ - t₂)) - 1</strong></p>
+<p><strong>f₂,₃ = [(1.06)³ / (1.05)²]^(1/(3-2)) - 1</strong></p>
+<p><strong>f₂,₃ = [1.1910 / 1.1025]^1 - 1</strong></p>
+<p><strong>f₂,₃ = 1.0803 - 1 = 0.0803 = 8.03%</strong></p>
+<p><strong>Key Insight:</strong><br />
+- Forward rates can be higher or lower than current spot rates<br />
+- They represent market expectations of future interest rates<br />
+- Upward-sloping yield curve (r₁ &lt; r₂ &lt; r₃) implies forward rates are higher than current rates</p>
+<hr />
+<h2>6. Variable Interest Rates</h2>
+<h3>Variable Rate CDs (Flex CDs)</h3>
+<ul>
+<li>Interest rate changes during the life of the security</li>
+<li>Typically based on a benchmark rate (e.g., federal funds rate) plus/minus a spread</li>
+<li><strong>Risk</strong>: Cannot calculate future value with certainty</li>
+</ul>
+<h3>Decision Factors:</h3>
+<ol>
+<li><strong>Amount of principal</strong> to deposit</li>
+<li><strong>Term to maturity</strong> (lock-up period)</li>
+<li><strong>Fixed vs. Variable rate</strong> choice<br />
+   - Variable: Benefit if rates increase<br />
+   - Fixed: Lock in rate if rates decrease</li>
+</ol>
+<h3>Considerations:</h3>
+<ul>
+<li>Future income and expenses</li>
+<li>Early withdrawal penalties</li>
+<li>Uncertainty about rate movements</li>
+<li>Opportunity to split deposits across different terms</li>
+</ul>
+<hr />
+<h2>7. Nominal Rates vs. Real Rates</h2>
+<h3>Nominal Interest Rate</h3>
+<p>The actual interest rate you earn (not adjusted for inflation).</p>
+<h3>Real Interest Rate</h3>
+<p>The inflation-adjusted interest rate (purchasing power).</p>
+<h3>Fisher Equation (Approximate):</h3>
+<pre><code>Real Rate ≈ Nominal Rate - Inflation Rate
+</code></pre>
+<h3>Fisher Equation (Exact):</h3>
+<pre><code>(1 + r_real) = (1 + r_nominal) / (1 + π)
+</code></pre>
+<p>Or equivalently:</p>
+<pre><code>r_real = (1 + r_nominal) / (1 + π) - 1
+</code></pre>
+<p>Where:<br />
+- <code>r_nominal</code> = nominal interest rate<br />
+- <code>r_real</code> = real interest rate<br />
+- <code>π</code> = expected inflation rate</p>
+<p><strong>Note</strong>: The approximate formula is usually sufficient when rates are small.</p>
+<h3>Fisher Effect</h3>
+<p>Nominal interest rates tend to change based on expected inflation because investors demand real returns, not nominal returns.</p>
+<h3>Key Insight:</h3>
+<ul>
+<li>If real rate &lt; 0: You lose purchasing power (inflation &gt; nominal rate)</li>
+<li>If real rate = 0: Purchasing power unchanged</li>
+<li>If real rate &gt; 0: Purchasing power increases</li>
+</ul>
+<h3>Example 1: Real vs. Nominal Rate - Approximate Formula</h3>
+<p><strong>Scenario:</strong><br />
+You earn 5% nominal interest. Inflation is 3%.</p>
+<p><strong>Using Approximate Formula:</strong><br />
+- Real rate ≈ 5% - 3% = <strong>2%</strong></p>
+<p><strong>Interpretation:</strong><br />
+- Your purchasing power increases by 2% per year<br />
+- You can buy 2% more goods/services than before</p>
+<h3>Example 2: Real vs. Nominal Rate - Exact Formula</h3>
+<p><strong>Scenario:</strong><br />
+You earn 8% nominal interest. Inflation is 6%.</p>
+<p><strong>Using Exact Formula:</strong><br />
+- Real rate = (1 + 0.08) / (1 + 0.06) - 1<br />
+- Real rate = 1.08 / 1.06 - 1<br />
+- Real rate = 1.0189 - 1 = <strong>0.0189 = 1.89%</strong></p>
+<p><strong>Using Approximate Formula:</strong><br />
+- Real rate ≈ 8% - 6% = 2%</p>
+<p><strong>Difference:</strong><br />
+- Exact: 1.89%<br />
+- Approximate: 2.00%<br />
+- <strong>Difference: 0.11%</strong> (small, but noticeable at higher rates)</p>
+<h3>Example 3: Negative Real Return</h3>
+<p><strong>Scenario:</strong><br />
+You earn 3% nominal interest. Inflation is 5%.</p>
+<p><strong>Calculation:</strong><br />
+- Real rate = (1.03) / (1.05) - 1 = 0.9810 - 1 = <strong>-0.0190 = -1.90%</strong></p>
+<p><strong>What This Means:</strong><br />
+- You have 3% more dollars<br />
+- But goods cost 5% more<br />
+- <strong>You lost 1.90% purchasing power</strong><br />
+- You're worse off in real terms!</p>
+<p><strong>Visual Example:</strong><br />
+- Year 0: $1,000 can buy 100 units at $10/unit<br />
+- Year 1: You have $1,030 (3% return)<br />
+- But units now cost $10.50 (5% inflation)<br />
+- $1,030 can buy: $1,030 / $10.50 = 98.1 units<br />
+- <strong>You can buy 1.9% fewer units</strong> (lost purchasing power)</p>
+<h3>Example 4: High Inflation Scenario</h3>
+<p><strong>Scenario:</strong><br />
+Nominal rate: 12%. Inflation: 10%.</p>
+<p><strong>Real Rate:</strong><br />
+- Real rate = (1.12) / (1.10) - 1 = 1.0182 - 1 = <strong>1.82%</strong></p>
+<p><strong>Key Insight:</strong><br />
+- Even with 12% nominal return, real return is only 1.82%<br />
+- High inflation erodes most of the nominal gains<br />
+- This is why central banks fight inflation!</p>
+<hr />
+<h2>8. Rate of Saving vs. Rate of Borrowing</h2>
+<h3>Key Observation</h3>
+<p><strong>Borrowing rates &gt; Saving rates</strong></p>
+<p><strong>Example</strong>:<br />
+- Savings account: 3% annual rate<br />
+- Loan: 7.5% annual rate<br />
+- Credit card: 18%+ annual rate</p>
+<h3>Why the Difference?</h3>
+<ol>
+<li><strong>Bank's Business Model</strong>: Banks pay less to borrow (deposits) and charge more to lend (loans)</li>
+<li><strong>Spread</strong>: The difference is the bank's profit margin</li>
+<li><strong>Services</strong>: Banks provide financial services and charge accordingly</li>
+</ol>
+<h3>Term Structure:</h3>
+<ul>
+<li><strong>Deposits</strong>: Typically short-term (savings accounts)</li>
+<li><strong>Loans</strong>: Often long-term (mortgages)</li>
+<li><strong>Term to maturity</strong> is a primary factor in determining interest rates</li>
+</ul>
+<hr />
+<h2>9. Term to Maturity</h2>
+<h3>Definition</h3>
+<p>The length of time from today until the principal is returned.</p>
+<p><strong>Examples</strong>:<br />
+- 3-month CD: term to maturity = 3 months<br />
+- 6-month CD: term to maturity = 6 months<br />
+- Savings account: no fixed term (can withdraw anytime, but lower rates)</p>
+<hr />
+<h2>10. Different Maturities Have Different Interest Rates</h2>
+<h3>General Rule</h3>
+<p><strong>Longer term to maturity → Higher interest rate</strong></p>
+<h3>Reasons:</h3>
+<ol>
+<li><strong>Time Preference</strong>: More desirable to spend money sooner</li>
+<li><strong>Uncertainty</strong>: Longer periods have more economic uncertainty</li>
+<li><strong>Inflation Risk</strong>: Longer periods face more inflation risk</li>
+<li><strong>Liquidity</strong>: Longer lock-up periods deserve higher compensation</li>
+</ol>
+<hr />
+<h2>11. Default</h2>
+<h3>Definition</h3>
+<p>Failure to repay a loan or meet financial obligations.</p>
+<h3>Impact on Interest Rates:</h3>
+<ul>
+<li><strong>Higher default risk → Higher interest rate</strong></li>
+<li>Longer-term loans have more default risk (more time for borrower's situation to worsen)</li>
+<li>Economic conditions affect default probability</li>
+</ul>
+<h3>Factors:</h3>
+<ul>
+<li>Borrower's ability to repay</li>
+<li>Economic conditions</li>
+<li>Loan duration</li>
+<li>Loan amount</li>
+</ul>
+<hr />
+<h2>12. Applied Problems</h2>
+<h3>Problem A: Retirement Planning (Fixed Target)</h3>
+<p><strong>Scenario</strong>: Save for retirement with a fixed target amount in today's dollars.</p>
+<p><strong>Steps</strong>:<br />
+1. Calculate future value of target amount using discount rate<br />
+2. Set up annuity equation for annual contributions<br />
+3. Solve for annual contribution amount</p>
+<p><strong>Key Formulas</strong>:<br />
+- Future value of target: <code>FV_target = PV_target × (1 + discount_rate)^years</code><br />
+- Annuity future value: <code>FV = PMT × [(1 + r)^n - 1] / r</code><br />
+- Solve for PMT (payment)</p>
+<h3>Problem B: Retirement Planning (Annual Spending)</h3>
+<p><strong>Scenario</strong>: Save to provide annual spending during retirement.</p>
+<p><strong>Approach</strong>: Use spreadsheets for complex cash flow calculations involving:<br />
+- Annual contributions during working years<br />
+- Annual withdrawals during retirement<br />
+- Different interest rates for accumulation vs. distribution phases</p>
+<hr />
+<h2>13. Key Takeaways</h2>
+<ol>
+<li><strong>Time Value of Money</strong>: Money today is worth more than money in the future</li>
+<li><strong>Compound Interest</strong>: "The eighth wonder of the world" - interest earns interest</li>
+<li><strong>Interest Rate Components</strong>: Compensation for time + risk premium</li>
+<li><strong>Yield Curve</strong>: Shows relationship between short and long-term rates</li>
+<li><strong>Spot vs. Forward Rates</strong>: Current rates vs. future implied rates</li>
+<li><strong>Real vs. Nominal</strong>: Always consider inflation when evaluating returns</li>
+<li><strong>Term Structure</strong>: Longer maturities typically have higher rates</li>
+<li><strong>Default Risk</strong>: Affects interest rates significantly</li>
+<li><strong>Decision Making</strong>: Finance involves making decisions under uncertainty</li>
+</ol>
+<hr />
+<h2>Important Formulas Summary</h2>
+<h3>Simple Interest</h3>
+<pre><code>FV = P(1 + rt)
+</code></pre>
+<h3>Compound Interest</h3>
+<pre><code>FV = P(1 + r)^t
+PV = FV / (1 + r)^t
+r = (FV/PV)^(1/t) - 1
+</code></pre>
+<h3>Continuous Compounding</h3>
+<pre><code>FV = P × e^(rt)
+</code></pre>
+<h3>Compounding Frequency Conversion</h3>
+<pre><code>(1 + r₁/m₁)^(m₁) = (1 + r₂/m₂)^(m₂)
+</code></pre>
+<h3>Forward Rate</h3>
+<pre><code>f_{t₁,t₂} = [(1 + r_{t₂})^t₂ / (1 + r_{t₁})^t₁]^(1/(t₂ - t₁)) - 1
+</code></pre>
+<h3>Real Interest Rate (Exact)</h3>
+<pre><code>r_real = (1 + r_nominal) / (1 + π) - 1
+</code></pre>
+<h3>Real Interest Rate (Approximate)</h3>
+<pre><code>r_real ≈ r_nominal - π
+</code></pre>
+<hr />
+<h2>Study Tips</h2>
+<ol>
+<li><strong>Practice Calculations</strong>: Work through all examples manually</li>
+<li><strong>Understand Context</strong>: Know when to use simple vs. compound interest</li>
+<li><strong>Visualize</strong>: Use spreadsheets or graphing tools to see exponential growth</li>
+<li><strong>Compare Scenarios</strong>: Always compare different investment/borrowing options</li>
+<li><strong>Consider Inflation</strong>: Always think about real returns, not just nominal</li>
+<li><strong>Time Matters</strong>: Longer periods amplify the effects of compounding</li>
+</ol>
+<hr />
+<h2>Next Lesson Preview</h2>
+<p>The next lesson will explore how the concept of default affects the ongoing relationship between borrower and lender.</p>

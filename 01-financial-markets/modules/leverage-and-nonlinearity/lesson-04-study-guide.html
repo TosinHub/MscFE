@@ -1,0 +1,181 @@
+<p>In the previous lesson we compared mortgaged homes to equity options (nonlinearity, recourse vs non-recourse). Here we discuss <strong>strategies and scenarios</strong> with options: <strong>exercise type</strong> (European vs American vs Bermudan), <strong>strike choice</strong> and <strong>moneyness</strong>, <strong>hedging</strong> with options (vs futures), <strong>speculating</strong> (buy calls, sell puts, bull spread), and <strong>arbitrage</strong> (equivalent portfolios, put-call parity). We also compare hedgers, speculators, and arbitrageurs and stress that options can lose 100% of their value and are intended to be used with care.</p>
+<hr />
+<h2>1. Options: Exercise Type</h2>
+<h3>1.1 Three Types of Exercise</h3>
+<p>There are three main <strong>exercise styles</strong> for options:</p>
+<ol>
+<li><strong>European options:</strong> Can be exercised <strong>only at expiration</strong>.</li>
+<li><strong>American options:</strong> Can be exercised <strong>at any time</strong> during the option’s life, including expiration.</li>
+<li><strong>Bermudan options:</strong> Can be exercised only on <strong>selected dates</strong> (e.g. certain business days). These are covered in a later course.</li>
+</ol>
+<h3>1.2 European vs American</h3>
+<ul>
+<li><strong>American</strong> is <strong>more flexible</strong> than European: the holder has the <strong>extra optionality</strong> to exercise early.</li>
+<li>So an <strong>American option</strong> is a <strong>superset</strong> of a European option: it includes the right to exercise at expiration plus the right to exercise earlier.</li>
+</ul>
+<h3>1.3 Value of Early Exercise: American Put Example</h3>
+<p><strong>Scenario:</strong> You hold a <strong>long put</strong> with strike <strong>K = $50</strong>. The stock price has fallen to <strong>nearly zero</strong>.</p>
+<ul>
+<li><strong>European put:</strong> You <strong>cannot</strong> exercise until expiration. If the stock rebounds before expiration, the put could <strong>expire worthless</strong>. You bear that risk.</li>
+<li><strong>American put:</strong> You <strong>can exercise early</strong>, receiving <strong>K − 0 = K dollars</strong> per share (e.g. $50 × 100 = $5,000 per contract). You can then invest that cash at the risk-free rate for the remainder of the option’s life. Early exercise can be <strong>optimal</strong> when a put is <strong>very deep in the money</strong>, as the payoff is near its maximum (K).</li>
+</ul>
+<p><strong>Takeaway:</strong> Early exercise can be valuable for <strong>puts</strong>, especially when the put is deep ITM. Pricing and optimal exercise timing are covered in a later course.</p>
+<hr />
+<h2>2. Option Strikes</h2>
+<h3>2.1 Elements When Trading Options</h3>
+<p>Beyond exercise style, key elements include:</p>
+<ul>
+<li><strong>Strike price</strong></li>
+<li><strong>Direction</strong> (calls or puts; assuming not volatility trading)</li>
+<li><strong>Timing</strong> (e.g. 1‑month, 2‑month, up to 12 months)</li>
+<li><strong>Size</strong> (number of contracts)</li>
+</ul>
+<h3>2.2 Strike Choice</h3>
+<ul>
+<li>Strikes are often listed at <strong>fixed increments</strong> (e.g. <strong>$2.50</strong>) above and below the current stock price, giving <strong>dozens of choices</strong>.</li>
+<li>Choosing the strike is often the <strong>most difficult</strong> choice: it amounts to choosing the <strong>size of the move</strong> you expect within the option’s life.</li>
+<li>A <strong>higher strike</strong> makes a <strong>call</strong> less expensive, but choosing <strong>too high</strong> a strike may mean the option <strong>never gets in the money</strong>.</li>
+</ul>
+<p><strong>Example:</strong> You buy a <strong>1‑month call</strong> with <strong>strike 110</strong> when the stock is <strong>100</strong>. In one month the stock is <strong>109</strong>. Strikes at 102.50, 105, 107.50 would be <strong>ITM</strong>; the call at <strong>110</strong> is <strong>not</strong>. There is <strong>no partial credit</strong>: getting <strong>direction</strong> (call) and <strong>timing</strong> (1 month) right does not help if the <strong>strike</strong> (size of move) is wrong.</p>
+<h3>2.3 Moneyness: ITM, ATM, OTM</h3>
+<p><strong>For calls:</strong></p>
+<ul>
+<li><strong>In the money (ITM):</strong> Strike <strong>&lt; current stock price</strong>.</li>
+<li><strong>At the money (ATM):</strong> Strike <strong>≈ current stock price</strong> (closest strike to spot).</li>
+<li><strong>Out of the money (OTM):</strong> Strike <strong>&gt; current stock price</strong>.</li>
+</ul>
+<p><strong>For puts:</strong></p>
+<ul>
+<li><strong>ITM:</strong> Strike <strong>&gt; current stock price</strong>.</li>
+<li><strong>ATM:</strong> Strike <strong>≈ current stock price</strong>.</li>
+<li><strong>OTM:</strong> Strike <strong>&lt; current stock price</strong>.</li>
+</ul>
+<p><strong>Value and risk:</strong></p>
+<ul>
+<li><strong>ITM</strong> options (calls and puts) are <strong>more expensive</strong> than ATM and OTM because they have <strong>greater intrinsic value</strong>.</li>
+<li><strong>OTM</strong> options are <strong>less expensive</strong> but <strong>higher risk</strong>: they expire worthless unless the stock moves enough. <strong>Only options that expire ITM</strong> have <strong>positive payoffs</strong>.</li>
+</ul>
+<hr />
+<h2>3. Hedging with Options</h2>
+<h3>3.1 Types of Traders</h3>
+<p>Traders who use options are often classified as:</p>
+<ul>
+<li><strong>Hedgers:</strong> Use options to <strong>reduce risk</strong> (volatility of outcomes).</li>
+<li><strong>Speculators:</strong> Use options to <strong>bet on direction</strong> (often with leverage).</li>
+<li><strong>Arbitrageurs:</strong> Use options (and other instruments) to capture <strong>riskless profit</strong> when equivalent payoffs are mispriced.</li>
+</ul>
+<h3>3.2 Hedger: Farmer Example (Call to Lock Input Price)</h3>
+<p><strong>Setup:</strong> A farmer needs to buy <strong>seed</strong> for the year. They are willing to pay <strong>$50 per bushel</strong>; paying more would make profitability uncertain. They want to <strong>lock in</strong> a maximum price of <strong>$50</strong>.</p>
+<p><strong>Using futures:</strong></p>
+<ul>
+<li>A futures contract might cost <strong>nothing to enter</strong> and lock in <strong>$50</strong> in three months.</li>
+<li><strong>Problem:</strong> If in three months the seed price <strong>drops to $30</strong>, the farmer is <strong>locked into $50</strong> while competitors buy at $30 and can sell crops cheaper. The farmer’s <strong>competitiveness</strong> suffers.</li>
+</ul>
+<p><strong>Using a call option:</strong></p>
+<ul>
+<li>Buy a <strong>call option</strong> struck at <strong>$50</strong> to buy seed in three months. Pay the <strong>premium</strong> upfront.</li>
+<li><strong>If seed price &gt; $50:</strong> Exercise the call; buy at <strong>$50</strong> (below market). Sell crops at a <strong>competitive</strong> price thanks to low input cost.</li>
+<li><strong>If seed price &lt; $50:</strong> Do <strong>not</strong> exercise; buy seed at the <strong>lower market price</strong> like everyone else. The option acted as <strong>insurance against seed price inflation</strong>; the only “cost” is the premium already paid.</li>
+</ul>
+<p><strong>Takeaway:</strong> Options provide a <strong>fixed cost (premium)</strong> paid <strong>now</strong>; the <strong>maximum loss</strong> is the premium. Futures can create a <strong>variable cost</strong> (difference between locked and market price) paid <strong>later</strong>, which can be <strong>unfavorable</strong> if the market moves against the locked-in level. For a hedger, an <strong>OTM</strong> option at expiration can be <strong>favorable</strong> (e.g. you bought at a lower market price than the strike).</p>
+<h3>3.3 Put for Output Price (Minimum Price)</h3>
+<p>A similar idea applies to <strong>outputs</strong>: someone who will <strong>sell</strong> a commodity can buy a <strong>put</strong> to guarantee a <strong>minimum price</strong>. Example: A farmer buys a <strong>put</strong> to sell corn at <strong>$90 per bushel</strong> for the cost of the premium. If the price is above $90, they sell in the spot market; if below $90, they exercise the put and receive $90.</p>
+<hr />
+<h2>4. Speculating with Options</h2>
+<h3>4.1 Speculator</h3>
+<p>A <strong>speculator</strong> bets on <strong>market direction</strong> and often uses <strong>derivatives</strong> (including options) for <strong>leverage</strong>. We consider strategies if you are <strong>very bullish</strong> on a stock.</p>
+<h3>4.2 Strategy 1: Buy Calls</h3>
+<ul>
+<li><strong>Action:</strong> <strong>Buy calls</strong> (pay the premium; no financing).</li>
+<li><strong>Profit:</strong> If the <strong>stock price goes up</strong>, within the option’s <strong>time frame</strong>, and <strong>past the strike</strong> you chose, the option is <strong>ITM</strong> and you profit (payoff minus premium).</li>
+<li><strong>Requirement:</strong> Pick the <strong>right strike</strong> and <strong>right expiration</strong>.</li>
+</ul>
+<h3>4.3 Strategy 2: Sell Puts</h3>
+<ul>
+<li><strong>Action:</strong> <strong>Sell puts</strong> (receive premium; selling generates <strong>cash flow</strong>).</li>
+<li><strong>Exposure:</strong> You are <strong>exposed</strong> if the stock price <strong>drops</strong> (short put loses when price &lt; strike).</li>
+<li><strong>Profit:</strong> If you <strong>strongly believe</strong> the stock will go up, you make money so long as the stock <strong>ends above the put’s strike</strong> at expiration (put expires worthless; you keep the premium).</li>
+<li><strong>Capital:</strong> No <strong>upfront</strong> capital except that if the price drops, <strong>margin</strong> may be required.</li>
+</ul>
+<h3>4.4 Strategy 3: Bull Call Spread</h3>
+<ul>
+<li><strong>Action:</strong> <strong>Buy a call</strong> at a <strong>lower strike</strong> (e.g. <strong>100</strong>) and <strong>sell a call</strong> at a <strong>higher strike</strong> (e.g. <strong>110</strong>). Same underlying and expiration.</li>
+<li><strong>Name:</strong> <strong>Bull call spread</strong> (or bull spread).</li>
+<li><strong>Mechanism:</strong> You <strong>pay</strong> for the first call and <strong>receive</strong> premium for the second; <strong>net cost</strong> is lower than buying the first call alone.</li>
+<li><strong>Upside:</strong> Your <strong>upside is capped</strong> at the <strong>difference between the two strikes</strong> (e.g. <strong>$10</strong>). At expiration, if S_T ≥ 110, the long call pays S_T − 100 and the short call costs −(S_T − 110); net payoff = <strong>10</strong>. So <strong>max payoff</strong> = 10; <strong>max P&amp;L</strong> = 10 − net premium.</li>
+<li><strong>Use case:</strong> Appropriate when you have <strong>bounded</strong> optimism (you expect the stock to rise but not beyond a certain level) rather than <strong>unbounded</strong> optimism.</li>
+</ul>
+<p><strong>P&amp;L at higher strike:</strong> At the second strike (e.g. 110), the two calls “offset” in the sense that the long call is (K2 − K1) = 10 in the money and the short call is at the money (payoff 0); your payoff from the spread is <strong>10</strong>. Above 110, payoff stays 10.</p>
+<h3>4.5 Comparison: Long Call vs Short Put vs Bull Spread</h3>
+<ul>
+<li><strong>Long call:</strong> <strong>Unlimited upside</strong> (above break-even); <strong>max loss</strong> = premium. <strong>Most upside</strong>, highest cost.</li>
+<li><strong>Short put:</strong> <strong>Upside capped</strong> at premium received; <strong>large downside</strong> if stock falls. No upfront premium paid (you receive premium).</li>
+<li><strong>Bull spread:</strong> <strong>Upside capped</strong> at (difference in strikes) − net premium; <strong>max loss</strong> = net premium paid. <strong>Cheaper</strong> than a long call alone; <strong>less upside</strong> than a long call.</li>
+</ul>
+<p><strong>Hedgers vs speculators:</strong></p>
+<ul>
+<li>For <strong>hedgers</strong>, an option that <strong>expires worthless</strong> can still be <strong>favorable</strong> (e.g. you bought at a lower market price).</li>
+<li>For <strong>speculators</strong>, a <strong>worthless</strong> option is a <strong>capital loss</strong> with no compensating benefit.</li>
+<li><strong>Options can lose 100%</strong> of their value; they are intended to be used with <strong>great care</strong>. A typical <strong>buy-and-hold</strong> strategy suited to stocks or bonds is <strong>generally inappropriate</strong> for options.</li>
+</ul>
+<hr />
+<h2>5. Seeking Arbitrage with Options</h2>
+<h3>5.1 Arbitrageur</h3>
+<p>An <strong>arbitrageur</strong> seeks <strong>riskless profit</strong> by exploiting <strong>mispricing</strong> between equivalent payoffs. Strategy: if two <strong>equivalent</strong> combinations have <strong>different costs</strong>, <strong>sell the expensive one</strong>, <strong>buy the cheap one</strong>, <strong>pocket the difference</strong>; the <strong>cash flows net out</strong> at expiration, so the profit is <strong>riskless</strong>. Such opportunities are <strong>fleeting</strong> and <strong>infrequent</strong> in liquid markets.</p>
+<h3>5.2 Two Equivalent Portfolios (Put-Call Parity Idea)</h3>
+<p><strong>Portfolio A:</strong> <strong>Long a call</strong> and <strong>short a put</strong>. Both have <strong>strike K</strong> and <strong>expiration T</strong>.</p>
+<p><strong>Portfolio B:</strong> <strong>Long the stock</strong> and <strong>short a bond</strong>. The bond has <strong>notional K</strong>, earns the <strong>risk-free rate r</strong>, and <strong>matures at T</strong>. The bond’s <strong>price today</strong> is <strong>K e^{−rT}</strong> (present value of K at T).</p>
+<p><strong>Payoff of Portfolio A (long call, short put) at expiration:</strong></p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>S_T &lt; K</th>
+<th>S_T = K</th>
+<th>S_T &gt; K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call</td>
+<td>0</td>
+<td>0</td>
+<td>S_T − K</td>
+</tr>
+<tr>
+<td>Short put</td>
+<td>−(K − S_T) = S_T − K</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>S_T − K</strong></td>
+<td><strong>0 = S_T − K</strong></td>
+<td><strong>S_T − K</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So in <strong>all states</strong>, Portfolio A’s payoff at T is <strong>S_T − K</strong>.</p>
+<p><strong>Payoff of Portfolio B at T:</strong> You own the stock (worth S_T) and owe K on the bond. Net payoff = <strong>S_T − K</strong>.</p>
+<p>So <strong>Portfolio A</strong> and <strong>Portfolio B</strong> have the <strong>same payoff</strong> at expiration: <strong>S_T − K</strong>. They are <strong>equivalent</strong> in terms of terminal payoff (synthetic long stock minus K in cash).</p>
+<h3>5.3 Arbitrage Example</h3>
+<ul>
+<li><strong>Suppose</strong> the <strong>cost</strong> of Portfolio A is <strong>$8</strong> and the <strong>cost</strong> of Portfolio B is <strong>$5</strong>.</li>
+<li><strong>Arbitrage:</strong> <strong>Sell</strong> Portfolio A (receive $8), <strong>buy</strong> Portfolio B (pay $5), <strong>pocket $3</strong>. At expiration the payoffs <strong>offset</strong> (both give S_T − K), so you have <strong>no further exposure</strong> and <strong>$3</strong> riskless profit.</li>
+<li>In practice this type of arbitrage is conducted in <strong>fractions of a second</strong> across bonds, stocks, and options; opportunities disappear quickly. The idea of <strong>no arbitrage</strong> (or <strong>absence of arbitrage</strong>) is <strong>vital</strong> when relating a <strong>derivative’s price</strong> to the <strong>underlying</strong>—a topic for a later course.</li>
+</ul>
+<h3>5.4 Forward Look</h3>
+<p>The <strong>next module</strong> will revisit <strong>mortgages</strong> and their role in the <strong>housing market</strong>.</p>
+<hr />
+<h2>Key Takeaways</h2>
+<ol>
+<li><strong>Exercise type:</strong> <strong>European</strong> (exercise only at expiration), <strong>American</strong> (exercise anytime), <strong>Bermudan</strong> (selected dates). American is a superset of European; early exercise can be valuable for <strong>deep ITM puts</strong>.</li>
+<li><strong>Strike and moneyness:</strong> Strike choice is critical (no partial credit for direction/timing if strike is wrong). <strong>ITM</strong> = more expensive, more intrinsic value; <strong>OTM</strong> = cheaper, higher risk; only <strong>ITM at expiration</strong> gives positive payoff.</li>
+<li><strong>Hedging:</strong> Options can <strong>insure</strong> against adverse price moves (e.g. call to cap input cost, put to floor output price). <strong>Fixed cost</strong> (premium) now; <strong>max loss</strong> = premium. <strong>Futures</strong> lock in a price but can create <strong>unfavorable variable cost</strong> later if the market moves against you.</li>
+<li><strong>Speculating:</strong> <strong>Buy calls</strong> (unlimited upside, pay premium), <strong>sell puts</strong> (capped upside, no upfront cost, downside risk), <strong>bull spread</strong> (capped upside, lower cost). Options can <strong>lose 100%</strong>; buy-and-hold is generally <strong>inappropriate</strong> for options.</li>
+<li><strong>Arbitrage:</strong> <strong>Long call + short put</strong> (same K, T) and <strong>long stock + short bond</strong> (K at T) have the <strong>same payoff</strong> <strong>S_T − K</strong>. If their <strong>costs</strong> differ, sell the expensive, buy the cheap, pocket the difference (riskless profit). <strong>No-arbitrage</strong> is foundational for derivative pricing (later course).</li>
+</ol>
+<hr />
+<h2>Next</h2>
+<p>The next module will revisit <strong>mortgages</strong> and the <strong>housing market</strong>.</p>

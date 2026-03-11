@@ -1,0 +1,105 @@
+<ul>
+<li>Bonds are <strong>fixed income</strong>: coupon size and timing are specified (except floating-rate bonds). Valuation is <strong>discounting cash flows</strong> at a single yield, the <strong>yield to maturity (YTM)</strong>.</li>
+<li><strong>Bond price</strong> at time ( t ) as a function of yield ( r ):<br />
+  [<br />
+  P_t(r) = \sum_{i=1}^{N} \frac{CF_i}{(1+r)^{t_i - t}}<br />
+  ]<br />
+  where ( CF_i ) = cash flow at time ( t_i ), ( t ) = current time, ( N ) = number of cash flows. For simplicity we neglect day-count conventions and work in <strong>periods</strong>.</li>
+<li><strong>Price and YTM determine each other</strong>: given maturity and coupon, either the market price or the yield can be used to derive the other. Example: 3% bond, 2-year maturity, 5 cash flows (e.g. semi-annual coupons + principal); the YTM is the rate that makes the discounted cash flows equal the market price.</li>
+</ul>
+<h3>1.1 Dollar Duration and Dollar Convexity</h3>
+<ul>
+<li><strong>Dollar duration</strong> = first derivative of bond price with respect to ( r ):<br />
+  [<br />
+  P'<em i="1">t(r) = \frac{dP_t(r)}{dr} = -\sum</em>}^{N} \frac{CF_i \cdot (t_i - t)}{(1+r)^{t_i - t + 1}<br />
+  ]</li>
+<li><strong>Dollar convexity</strong> = second derivative:<br />
+  [<br />
+  P''<em i="1">t(r) = \frac{d^2 P_t(r)}{dr^2} = \sum</em>}^{N} \frac{(t_i - t)(t_i - t + 1) \cdot CF_i}{(1+r)^{t_i - t + 2}<br />
+  ]</li>
+<li>These are used to assess <strong>interest rate risk</strong>. First-order Taylor approximation:<br />
+  [<br />
+  \Delta P_t(r) \approx P'_t(r)\,dr = \text{\$-duration} \times dr<br />
+  ]</li>
+<li>Second-order (more accurate for larger ( dr )):<br />
+  [<br />
+  \text{absolute gain/loss} \approx \text{\$-duration} \times dr + \frac{1}{2}\,\text{\$-convexity} \times (dr)^2<br />
+  ]</li>
+<li><strong>Modified duration (MD)</strong> is used for <strong>relative (percentage)</strong> change:<br />
+  [<br />
+  \text{relative gain/loss} \approx -MD \times dr<br />
+  ]</li>
+<li><strong>Quiz-relevant:</strong> Given <strong>\$-duration</strong> and <strong>MD</strong>, you should be able to compute absolute and percentage price change for a given ( dr ). Derivation of ( P'_t(r) ) and ( P''_t(r) ) is not tested; only <strong>use</strong> of the formulae.</li>
+</ul>
+<h3>1.2 Bond Sensitivity – Summary</h3>
+<ul>
+<li><strong>Inverse relationship:</strong> Rates up → bond prices down; rates down → bond prices up.</li>
+<li><strong>Approximations:</strong> First-order (duration only) or second-order (duration + convexity); accurate for small ( dr ) (e.g. a few basis points); for larger moves, duration + convexity is better.</li>
+<li><strong>Higher \$-duration</strong> → greater price sensitivity to rate changes → hedging interest rate risk is more important.</li>
+<li><strong>Yield curve:</strong> Duration assumes <strong>parallel</strong> shifts. Non-parallel moves (steepening, flattening, twist) are not fully captured; other techniques (e.g. principal components) can be used.</li>
+</ul>
+<hr />
+<h2>2. Stock Valuation in Normal Markets</h2>
+<ul>
+<li>Models include <strong>discounted cash flow</strong>, <strong>relative valuation</strong>, and <strong>dividend discount model (DDM)</strong>; here the focus is <strong>DDM</strong> for <strong>value stocks</strong> (income-oriented).</li>
+<li><strong>Bonds vs stocks:</strong><br />
+  1. <strong>Maturity:</strong> Bonds have a fixed maturity; stocks have no expiration—dividends can be modeled as perpetual (constant, constant growth, or increasing growth).<br />
+  2. <strong>Cash flow size:</strong> Bond coupons are specified; <strong>dividends are not guaranteed</strong> and can be modeled as random, with simplifications: <strong>constant</strong>, <strong>constant growth</strong>, or <strong>increasing growth</strong>.</li>
+<li><strong>Dividend yield</strong> is <strong>crucial</strong> for valuing a stock. If a company fails to pay or cuts the dividend, the stock price is negatively impacted (volatility).</li>
+<li><strong>DDM variants (for calculators):</strong></li>
+<li><strong>Constant dividend:</strong> ( V = D / r ) (required return ( r )).</li>
+<li><strong>Gordon growth:</strong> ( V = D_1 / (r - g) ) with ( D_1 ) = next expected dividend, ( g ) = constant growth rate.</li>
+</ul>
+<hr />
+<h2>3. Option Valuation in Normal Markets</h2>
+<ul>
+<li><strong>Fundamental assets</strong> (e.g. stocks, bonds) are valued from cash flows; <strong>derivatives</strong> are valued by <strong>replication</strong> (e.g. option as combination of stock and bond).</li>
+<li><strong>Six inputs</strong> for valuing a <strong>call option</strong> on a stock:<br />
+  1. Stock price<br />
+  2. Strike level<br />
+  3. Time to expiration<br />
+  4. Risk-free rate<br />
+  5. Dividend yield<br />
+  6. <strong>Volatility</strong> (the most difficult to observe; requires a model)</li>
+<li><strong>Volatility</strong> can be estimated by: standard deviation of returns over a recent window (e.g. 30 days), time-series models (mean-reverting, long-term volatility), or proprietary models. Underestimating volatility <strong>underprices</strong> options—costly if selling and hedging in high-volatility regimes. Distribution shape (e.g. <strong>kurtosis</strong>) can signal uncertainty in volatility.</li>
+</ul>
+<hr />
+<h2>4. ETF Valuation in Normal Markets</h2>
+<ul>
+<li>An <strong>ETF</strong> is a portfolio of securities. <strong>Return</strong> is linear in weights: <strong>portfolio expected return</strong> = weighted average of constituent expected returns.</li>
+<li><strong>Volatility</strong> is not linear: <strong>covariance matrix</strong> of historical returns is used to estimate future volatility. Under “normal” markets this matrix is a key input; in stress, variances and correlations can change (higher volatilities, higher correlations → less diversification).</li>
+</ul>
+<hr />
+<h2>5. Market Stress</h2>
+<ul>
+<li><strong>Covariance matrix</strong> can change in two ways: <strong>variances (volatilities) rise</strong> and <strong>correlations increase</strong> (less diversification than assumed).</li>
+<li><strong>5.1 Bond markets:</strong> Central banks move rates (e.g. to address inflation/unemployment); rate hikes or cuts can ripple to other assets (e.g. 2022 rate hikes and equity bear market). Relying only on a short history may miss expansion/tightening phases.</li>
+<li><strong>5.2 Equity markets:</strong> In normal markets returns are often close to Gaussian; in stress, volatilities can be much higher or returns can exhibit <strong>heavy tails</strong>, <strong>excess kurtosis</strong>, and <strong>jumps</strong>—more extreme events than Gaussian predicts (e.g. 3-sigma events more frequent than once every ~4 years).</li>
+<li><strong>5.3 Option markets:</strong> Volatility is the key input; in stress, volatilities rise and move quickly. Pricing and hedging become harder; volatilities can exceed 100% for many equities.</li>
+<li><strong>5.4 Sector markets:</strong> Diversification can fail when correlations rise in crises. <strong>Sector risk</strong> and <strong>factor exposure</strong> (e.g. supply chain fragility, regulation, geopolitics, pandemics) affect sectors differently; ETFs can pool idiosyncratic risk but are still exposed to common factors.</li>
+</ul>
+<hr />
+<h2>6. Interest Rate Risk – Duration and Convexity (Recap)</h2>
+<ul>
+<li><strong>Duration</strong> measures sensitivity of bond price to yield; <strong>convexity</strong> captures curvature. Use <strong>\$-duration</strong> and <strong>\$-convexity</strong> for <strong>absolute</strong> price change; <strong>modified duration</strong> for <strong>percentage</strong> change. Duration is a long-standing concept; modern tools also handle non-parallel yield curve movements.</li>
+</ul>
+<hr />
+<h2>7. Equity Risk with Heavy Tails</h2>
+<ul>
+<li>Equity volatility may not be constant; returns may <strong>deviate from Gaussian</strong> (<strong>heavy tails</strong>). In a Gaussian world, 3-sigma events are rare (e.g. ~0.3% of the time; with 250 trading days/year, about three events every four years). In practice, <strong>extreme events</strong> occur more often. <strong>Risk premium</strong> is not directly observable and varies over time; in stress, risk appetite falls and valuations change.</li>
+</ul>
+<hr />
+<h2>8. Option Risk with Underestimated Volatility</h2>
+<ul>
+<li><strong>Underestimated volatility</strong> = inferring too small a value from data (e.g. from a calm period). This leads to <strong>underpricing</strong> options and <strong>underestimating hedging cost</strong>. Hedging (e.g. shorting the underlying to hedge a put) involves <strong>financing costs</strong> that can spike. Assumptions of <strong>Gaussian returns</strong>, <strong>symmetry</strong>, and <strong>no jumps</strong> can understate tail risk and hedging complexity.</li>
+</ul>
+<hr />
+<h2>9. Sector Risk with Factor Exposure</h2>
+<ul>
+<li>Sectors are affected by <strong>factors</strong> such as pandemics, regulation, geopolitics, inflation. Example: <strong>COVID-19</strong>—supply chain fragility (e.g. autos, microchips), demand shifts (e.g. less business travel, more remote work), and sector-specific impacts. <strong>ETFs</strong> can offer diversification across names but remain exposed to common factors; robust ETFs held up relatively well in the pandemic due to diversification of idiosyncratic risk.</li>
+</ul>
+<hr />
+<h2>10. Conclusion</h2>
+<ul>
+<li>This lesson reviewed <strong>valuation</strong> of <strong>bonds</strong>, <strong>stocks</strong>, <strong>options</strong>, and <strong>ETFs</strong> in <strong>normal</strong> markets and how <strong>stress</strong> (rate moves, heavy tails, volatility, sector/factor risk) affects pricing and risk. The next lesson will connect these asset classes with related financial concepts.</li>
+</ul>

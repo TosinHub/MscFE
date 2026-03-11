@@ -1,0 +1,568 @@
+{
+  "module": "credit-risk-and-financing",
+  "course": "01-financial-markets",
+  "title": "Credit Risk and Financing - Quiz Questions",
+  "description": "Multiple-choice quiz questions from the module assessment. Ready for database seeding.",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "q1",
+      "lesson": 2,
+      "topic": "credit-risk-mitigation",
+      "question": "Propose a new type of financial institution that could help mitigate credit risk. Describe how it would function.",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "A financial institution that provides insurance to lenders against borrower default. Lenders pay premiums and are compensated if a borrower fails to repay a loan.",
+          "correct": true
+        },
+        {
+          "key": "b",
+          "text": "A financial institution that operates without any regulations or oversight to minimize costs associated with compliance.",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "A financial institution that invests in high-risk, high-return assets to offset the potential losses from borrower defaults.",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "A financial institution that provides loans to borrowers without requiring any collateral or credit checks.",
+          "correct": false
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Credit insurance directly mitigates credit risk by transferring it to an insurance provider, similar to deposit insurance (FDIC) that protects depositors. Lenders pay premiums for protection, reducing uncertainty about loan repayment.",
+      "concepts": ["credit risk", "risk mitigation", "insurance", "financial institutions"]
+    },
+    {
+      "id": "q2",
+      "lesson": 1,
+      "topic": "compound-interest",
+      "question": "How does the compound interest formula differ from the simple interest formula?",
+      "type": "multiple-choice",
+      "difficulty": "beginner",
+      "options": [
+        {
+          "key": "a",
+          "text": "Compound interest and simple interest use the same formula",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "Compound interest is calculated on the initial principal only",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "Compound interest is calculated on the initial principal and the accumulated interest",
+          "correct": true
+        },
+        {
+          "key": "d",
+          "text": "Compound interest is always less than simple interest",
+          "correct": false
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Compound interest is calculated on both the principal and accumulated interest (interest on interest), while simple interest is calculated only on the principal amount. This is why compound interest grows faster over time.",
+      "concepts": ["compound interest", "simple interest", "time value of money"]
+    },
+    {
+      "id": "q3",
+      "lesson": 3,
+      "topic": "bond-pricing",
+      "question": "Bond JKL has a face value of $100,000, an annual coupon rate of 6%, pays semi-annually, 3 years to maturity, and is currently trading at $98,000. What is the implied YTM of the bond?",
+      "type": "multiple-choice",
+      "difficulty": "advanced",
+      "options": [
+        {
+          "key": "a",
+          "text": "7.55%",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "8.50%",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "6.25%",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "6.75%",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "The bond is trading at a discount ($98,000 < $100,000), so YTM must be higher than the coupon rate (6%). Using trial and error or numerical methods, the YTM is approximately 6.75%.",
+      "concepts": ["yield to maturity", "bond pricing", "discount", "semi-annual coupons"]
+    },
+    {
+      "id": "q4",
+      "lesson": 3,
+      "topic": "bonds",
+      "question": "An investor purchases a bond with a face value of $5,000 and a maturity of 4 years. If the investor holds the bond to maturity, how much principal will they receive at the end of the 4 years?",
+      "type": "multiple-choice",
+      "difficulty": "beginner",
+      "options": [
+        {
+          "key": "a",
+          "text": "$5,000",
+          "correct": true
+        },
+        {
+          "key": "b",
+          "text": "$4,000",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "$2,500",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "$1,000",
+          "correct": false
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "By definition, the face value (also called par value or principal) is the amount the issuer promises to repay at maturity. Regardless of purchase price, the bondholder receives the full face value if held to maturity (assuming no default).",
+      "concepts": ["bonds", "face value", "maturity", "principal repayment"]
+    },
+    {
+      "id": "q5",
+      "lesson": 3,
+      "topic": "bonds",
+      "question": "An investor purchases a bond that pays 5% annual interest, with a face value of $1,000 and a term of 3 years. If the investor sells the bond after 2 years for $950, what is the investor's realized annual compound return?",
+      "type": "multiple-choice",
+      "difficulty": "advanced",
+      "options": [
+        {
+          "key": "a",
+          "text": "3.50%",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "4.25%",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "2.47%",
+          "correct": true
+        },
+        {
+          "key": "d",
+          "text": "5.00%",
+          "correct": false
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "The investor receives $50 in coupons each year for 2 years ($100 total) plus $950 from sale, totaling $1,050. If purchased at $1,000, this represents a $50 gain over 2 years. The annual compound return is approximately 2.47%, reflecting both coupon income and the capital loss from selling below face value.",
+      "concepts": ["realized return", "bond pricing", "compound return", "capital gain/loss"]
+    },
+    {
+      "id": "q6",
+      "lesson": 3,
+      "topic": "shorting",
+      "question": "Evaluate the statement: 'Shorting is a low-risk investment strategy because the potential losses are limited.'",
+      "type": "true-false",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "False - Shorting has limited potential losses but unlimited potential gains",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "True - Shorting has limited potential losses because the price of a security can only fall to zero",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "True - Shorting is low-risk because it allows investors to profit from falling prices",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "False - Shorting can lead to unlimited potential losses if the price of the security increases",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "Shorting is a HIGH-risk strategy because potential losses are UNLIMITED (the price can theoretically rise to infinity), while potential gains are limited (the price can only fall to zero). This is the opposite of buying long, where losses are limited to 100% but gains are unlimited.",
+      "concepts": ["shorting", "risk", "unlimited losses", "market risk"]
+    },
+    {
+      "id": "q7",
+      "lesson": 4,
+      "topic": "central-banking",
+      "question": "According to 'Introduction to Central Banking', which of the following is NOT one of the two proposed forms for implementing Central Bank Digital Currency (CBDC)?",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "Offering a digital token currency that would circulate in a decentralized way without central ledger",
+          "correct": true
+        },
+        {
+          "key": "b",
+          "text": "Using complex cryptographic technique when offering a digital token currency",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "Offering interest-bearing digital currency directly to banks only",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "Offering deposit accounts with the central bank to all households and corporates",
+          "correct": false
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "CBDCs are by definition CENTRALIZED, so a decentralized currency without a central ledger is not a form of CBDC. The two proposed forms are: (1) Retail CBDC - deposit accounts for all households/corporates, and (2) Wholesale CBDC - interest-bearing digital currency for banks only. Cryptographic techniques are implementation details, not a form.",
+      "concepts": ["CBDC", "central banking", "digital currency", "centralized systems"]
+    },
+    {
+      "id": "q8",
+      "lesson": 3,
+      "topic": "market-microstructure",
+      "question": "Compare and contrast the credit risk mitigation methods used by exchanges and OTC markets.",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "Exchanges take on credit risk, while OTC markets leave it to the counterparties",
+          "correct": true
+        },
+        {
+          "key": "b",
+          "text": "OTC markets have better credit risk mitigation than exchanges",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "Neither exchanges nor OTC markets have credit risk mitigation methods",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "Exchanges and OTC markets use the same credit risk mitigation methods",
+          "correct": false
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "In exchange-traded markets, a central clearing counterparty (CCP) steps in between buyers and sellers, becoming the counterparty to both and taking on the credit risk. In OTC markets, transactions are bilateral, and credit risk remains directly between the two counterparties, who must manage it themselves through agreements like ISDA master agreements and collateral.",
+      "concepts": ["exchanges", "OTC markets", "credit risk", "clearing", "counterparties"]
+    },
+    {
+      "id": "q9",
+      "lesson": 2,
+      "topic": "bankruptcy",
+      "question": "How do bankruptcy laws today differ from historical practices?",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "They require defaulters to pay back the full amount owed",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "They do not allow defaulters to continue operating their business",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "They send defaulters to 'debtor's prison'",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "They protect borrowers and allow them to continue operating their business",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "Modern bankruptcy laws are designed to PROTECT borrowers, potentially reducing the amount owed and allowing individuals or businesses to reorganize and continue operations. This is a significant departure from historical practices, which often involved harsher penalties like 'debtor's prison' and less opportunity for recovery.",
+      "concepts": ["bankruptcy", "debt", "legal protection", "business continuation"]
+    },
+    {
+      "id": "q10",
+      "lesson": 1,
+      "topic": "yield-curves",
+      "question": "Create a scenario where an inverted yield curve could be observed in the bond market.",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "When the central bank raises short-term interest rates aggressively to combat inflation",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "When investors anticipate a recession and expect short-term interest rates to decline in the future",
+          "correct": true
+        },
+        {
+          "key": "c",
+          "text": "When investors expect economic growth and inflation to increase in the near future",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "When there is high demand for long-term bonds, driving their yields lower than short-term bonds",
+          "correct": false
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "When investors anticipate a recession, they buy long-term bonds (flight to safety), driving long-term yields DOWN, while short-term rates remain HIGH (due to current economic conditions or central bank policy). This creates an inverted yield curve where long-term rates are lower than short-term rates. The high demand for long-term bonds (option d) describes the MECHANISM, but option b describes the UNDERLYING REASON/SCENARIO.",
+      "concepts": ["yield curve", "inverted yield curve", "recession", "flight to safety", "interest rates"]
+    },
+    {
+      "id": "q11",
+      "lesson": 1,
+      "topic": "time-value-of-money",
+      "question": "Calculate the future value of $5,000 invested at an annual interest rate of 6%, compounded monthly for 3 years.",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "$6,522.70",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "$5,778.50",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "$5,420.20",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "$5,983.40",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "Using the formula FV = P × (1 + r/n)^(n×t): FV = $5,000 × (1 + 0.06/12)^(12×3) = $5,000 × (1.005)^36 = $5,000 × 1.1966805 = $5,983.40. Monthly compounding yields more than annual compounding.",
+      "concepts": ["future value", "compound interest", "monthly compounding", "time value of money"]
+    },
+    {
+      "id": "q12",
+      "lesson": 2,
+      "topic": "commercial-real-estate",
+      "question": "Based on the information provided in the lesson, analyze why commercial real estate properties may remain vacant for extended periods.",
+      "type": "multiple-choice",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "Commercial real estate properties have high maintenance costs",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "Shorting commercial real estate is not allowed",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "Commercial real estate properties are not in demand",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "The offer price for commercial real estate often exceeds the bid price by a large amount leading to a lack of transactions",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "When sellers (offer price) are asking for much more than buyers (bid price) are willing to pay, transactions become difficult or impossible. This large bid-ask spread prevents deals from closing, causing properties to remain vacant for extended periods. Sellers hold out for high ask prices while buyers won't pay them, creating a transaction deadlock.",
+      "concepts": ["bid-ask spread", "market microstructure", "transaction costs", "liquidity"]
+    },
+    {
+      "id": "q13",
+      "lesson": 2,
+      "topic": "financial-covenants",
+      "question": "What is the main purpose of financial covenants in lending agreements?",
+      "type": "multiple-choice",
+      "difficulty": "beginner",
+      "options": [
+        {
+          "key": "a",
+          "text": "To allow the company to borrow as much money as possible",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "To encourage the company to take on more debt",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "To protect the company from having to repay the loans",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "To ensure that the company operates within certain rules set by the lenders",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "Financial covenants are restrictions that lenders impose on borrowers to ensure the company operates within certain rules. They help prevent excessive borrowing, maintain financial health, protect lenders' interests, and reduce credit risk. They limit risky behavior, not encourage it.",
+      "concepts": ["financial covenants", "lending agreements", "credit risk", "borrower restrictions"]
+    },
+    {
+      "id": "q14",
+      "lesson": 1,
+      "topic": "interest-rates",
+      "question": "Evaluate the following statement: 'In an inflationary environment, the real interest rate is always lower than the nominal interest rate.'",
+      "type": "true-false",
+      "difficulty": "intermediate",
+      "options": [
+        {
+          "key": "a",
+          "text": "The statement is true",
+          "correct": true
+        },
+        {
+          "key": "b",
+          "text": "Inflation has no impact on the relationship between real and nominal interest rates",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "The statement is partially true",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "The statement is false",
+          "correct": false
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Using the Fisher equation: Real rate = (1 + Nominal rate) / (1 + Inflation rate) - 1. When inflation is positive and nominal rate is positive, the real rate is always lower than the nominal rate. Even if inflation equals or exceeds the nominal rate, the real rate is still 'lower than' the nominal rate (zero or negative is still lower).",
+      "concepts": ["real interest rate", "nominal interest rate", "inflation", "Fisher equation"]
+    },
+    {
+      "id": "q15",
+      "lesson": 3,
+      "topic": "bond-pricing",
+      "question": "What is the price of a bond with the following characteristics: Face value: $10,000, Annual coupon rate: 5%, Coupon payments: Semi-annual, Years to maturity: 4 years, Current annual market interest rate: 6%?",
+      "type": "multiple-choice",
+      "difficulty": "advanced",
+      "options": [
+        {
+          "key": "a",
+          "text": "$10,000",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "$7,553",
+          "correct": false
+        },
+        {
+          "key": "c",
+          "text": "$8,725",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "$9,649",
+          "correct": true
+        }
+      ],
+      "correct_answer": "d",
+      "explanation": "The bond is trading at a discount because the coupon rate (5%) is less than the market yield (6%). Using the bond pricing formula with semi-annual payments: 8 periods, period yield = 3%, period coupon = $250. PV of coupons ≈ $1,754.93, PV of principal ≈ $7,894.09, Total price ≈ $9,649.02.",
+      "concepts": ["bond pricing", "discount", "present value", "semi-annual coupons"]
+    },
+    {
+      "id": "q16",
+      "lesson": 3,
+      "topic": "bonds",
+      "question": "How much will the US Treasury pay in each coupon payment for a bond with the following characteristics: Face value: $50,000,000, Coupon rate: 3%, Maturity: 10 years, Coupon payments: Semi-annual?",
+      "type": "multiple-choice",
+      "difficulty": "beginner",
+      "options": [
+        {
+          "key": "a",
+          "text": "$3,000,000",
+          "correct": false
+        },
+        {
+          "key": "b",
+          "text": "$750,000",
+          "correct": true
+        },
+        {
+          "key": "c",
+          "text": "$1,500,000",
+          "correct": false
+        },
+        {
+          "key": "d",
+          "text": "$375,000",
+          "correct": false
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Annual coupon payment = $50,000,000 × 0.03 = $1,500,000. Semi-annual coupon payment = $1,500,000 / 2 = $750,000. The Treasury pays $750,000 every 6 months.",
+      "concepts": ["bonds", "coupon payments", "semi-annual", "Treasury bonds"]
+    }
+  ],
+  "metadata": {
+    "total_questions": 16,
+    "topics_covered": [
+      "credit risk",
+      "compound interest",
+      "bond pricing",
+      "yield to maturity",
+      "shorting",
+      "CBDC",
+      "market microstructure",
+      "bankruptcy",
+      "yield curves",
+      "time value of money",
+      "commercial real estate",
+      "financial covenants",
+      "interest rates"
+    ],
+    "difficulty_distribution": {
+      "beginner": 4,
+      "intermediate": 9,
+      "advanced": 3
+    },
+    "lesson_distribution": {
+      "1": 4,
+      "2": 4,
+      "3": 7,
+      "4": 1
+    },
+    "created_date": "2026-01-XX",
+    "source": "Module assessment quiz"
+  }
+}

@@ -1,0 +1,1001 @@
+{
+  "module": "liquidity-and-regulation",
+  "course": "01-financial-markets",
+  "title": "Liquidity and Regulation - Quiz Questions",
+  "description": "Quiz questions covering Lessons 1–4: securitization, 5 Cs, MBS, liens, LTV/DTI, PD/LGD/EL, credit spread, CDS, liquidity, leverage, wealth effect, credit-price effect, regulation, moral hazard",
+  "version": "1.3",
+  "questions": [
+    {
+      "id": "liquidity-001",
+      "question": "What is credit risk in the context of a mortgage?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The risk that interest rates will rise"},
+        {"key": "B", "text": "The risk that the lender does not receive the money owed in full and on time", "correct": true},
+        {"key": "C", "text": "The risk that the property value will fall"},
+        {"key": "D", "text": "The risk that the borrower will prepay the loan"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Credit risk is the risk that the lender does not receive the money owed in full and on time. For a mortgage, it is the risk that the borrower does not repay.",
+      "concepts": ["credit risk", "mortgage"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-002",
+      "question": "Which of the following is NOT one of the 5 Cs of credit analysis?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Capacity"},
+        {"key": "B", "text": "Capital"},
+        {"key": "C", "text": "Credit score", "correct": true},
+        {"key": "D", "text": "Collateral"}
+      ],
+      "correct_answer": "C",
+      "explanation": "The 5 Cs are Capacity, Capital, Character, Collateral, and Conditions. Credit score is a metric used within these (e.g. for character/capacity), not a separate C.",
+      "concepts": ["5 Cs", "credit analysis"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-003",
+      "question": "In the 5 Cs, which factor refers to the borrower's history of repaying debt?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Capacity"},
+        {"key": "B", "text": "Capital"},
+        {"key": "C", "text": "Character", "correct": true},
+        {"key": "D", "text": "Conditions"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Character refers to the borrower's history of repaying debts and their reliability.",
+      "concepts": ["5 Cs", "character"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-004",
+      "question": "Why might a bank wish to sell a mortgage to an investment bank?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "To increase the mortgage interest rate"},
+        {"key": "B", "text": "To transfer liquidity risk and concentration risk off its balance sheet", "correct": true},
+        {"key": "C", "text": "To avoid regulatory capital requirements entirely"},
+        {"key": "D", "text": "To convert the mortgage into equity"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Selling the mortgage allows the bank to transfer liquidity risk (illiquid asset) and concentration risk (too much in one borrower) to the investment bank/SPE.",
+      "concepts": ["liquidity risk", "concentration risk", "securitization"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-005",
+      "question": "What does the investment bank motto \"We are in the moving business, not the storage business\" mean?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Investment banks only move physical goods"},
+        {"key": "B", "text": "Investment banks move mortgages into an SPE rather than holding them on their balance sheet", "correct": true},
+        {"key": "C", "text": "Investment banks do not use storage facilities"},
+        {"key": "D", "text": "Investment banks store mortgages for retail banks"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The investment bank transfers mortgages into an SPE and does not keep the liquidity or concentration risks on its own balance sheet.",
+      "concepts": ["investment bank", "SPE", "securitization"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-006",
+      "question": "In the securitization process, where do the monthly mortgage payments from borrowers ultimately end up?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "They stay with the retail bank only"},
+        {"key": "B", "text": "They flow through the SPE to pay the MBS investors (bond payments)", "correct": true},
+        {"key": "C", "text": "They are retained by the investment bank"},
+        {"key": "D", "text": "They are paid to the government"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Mortgage payments flow from borrowers through the structure (servicer, SPE) and are used to pay interest and principal to MBS investors.",
+      "concepts": ["securitization", "waterfall", "MBS"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-007",
+      "question": "An MBS is backed by many thousands of individual mortgages. What happens to concentration risk in a single borrower?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "It increases"},
+        {"key": "B", "text": "It is diversified away; there is no meaningful concentration in one borrower", "correct": true},
+        {"key": "C", "text": "It is transferred to the government"},
+        {"key": "D", "text": "It disappears for all asset classes"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Concentration in a single mortgage borrower is diversified away in an MBS. The MBS remains concentrated in the mortgage asset class.",
+      "concepts": ["MBS", "diversification", "concentration risk"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-008",
+      "question": "A borrower has a $400,000 loan on a $500,000 property. What is the LTV (loan-to-value) ratio?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "80%", "correct": true},
+        {"key": "B", "text": "125%"},
+        {"key": "C", "text": "20%"},
+        {"key": "D", "text": "400%"}
+      ],
+      "correct_answer": "A",
+      "explanation": "LTV = Loan amount / Property value = $400,000 / $500,000 = 80%.",
+      "concepts": ["LTV", "mortgage"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-009",
+      "question": "What does a high FICO score indicate to a lender?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The borrower has a high income"},
+        {"key": "B", "text": "The borrower is creditworthy and more likely to repay debts", "correct": true},
+        {"key": "C", "text": "The borrower has substantial collateral"},
+        {"key": "D", "text": "The loan has a low interest rate"}
+      ],
+      "correct_answer": "B",
+      "explanation": "FICO is a credit score; a high FICO indicates a creditworthy borrower who is more likely to repay.",
+      "concepts": ["FICO", "credit score"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-010",
+      "question": "In credit tranching, which tranche absorbs losses first?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Senior tranche"},
+        {"key": "B", "text": "Mezzanine tranche"},
+        {"key": "C", "text": "Equity tranche", "correct": true},
+        {"key": "D", "text": "All tranches equally"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Equity (junior) tranche absorbs losses first; then mezzanine; then senior. This is subordination.",
+      "concepts": ["credit tranching", "tranche", "subordination"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-011",
+      "question": "An SPE has Senior $100M, Mezzanine $40M, Equity $20M. Defaults total $35 million. How much does the Senior tranche lose?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$35 million"},
+        {"key": "B", "text": "$20 million"},
+        {"key": "C", "text": "$0", "correct": true},
+        {"key": "D", "text": "$15 million"}
+      ],
+      "correct_answer": "C",
+      "explanation": "Equity absorbs $20M, Mezzanine absorbs $15M. Total losses = $35M. Senior is protected; it loses $0.",
+      "concepts": ["tranche", "waterfall", "loss absorption"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-012",
+      "question": "What is prepayment risk?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The risk that the borrower will default"},
+        {"key": "B", "text": "The risk that principal is repaid early, forcing reinvestment at possibly lower rates", "correct": true},
+        {"key": "C", "text": "The risk that the lender will call the loan"},
+        {"key": "D", "text": "The risk that interest rates will fall"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Prepayment risk is the risk that principal is repaid earlier than scheduled; the lender must reinvest at current (possibly lower) rates, leading to reinvestment risk.",
+      "concepts": ["prepayment risk", "reinvestment risk"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-013",
+      "question": "Why is the SPE important in bankruptcy?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The SPE can declare bankruptcy first"},
+        {"key": "B", "text": "The bankruptcy of the originator or arranger does not extend to the SPE; collateral is ring-fenced for bondholders", "correct": true},
+        {"key": "C", "text": "The SPE holds no assets"},
+        {"key": "D", "text": "The SPE is always government-owned"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The SPE is a separate legal entity; its assets are not part of the arranger's bankruptcy estate, so bondholders are protected.",
+      "concepts": ["SPE", "bankruptcy", "ring-fencing"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-014",
+      "question": "What is an underwater mortgage?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "A mortgage with a floating rate"},
+        {"key": "B", "text": "A mortgage where the borrower owes more than the current market value of the home", "correct": true},
+        {"key": "C", "text": "A mortgage secured by a boat"},
+        {"key": "D", "text": "A mortgage with no down payment"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Underwater means the loan balance exceeds the current value of the property; the borrower may walk away.",
+      "concepts": ["underwater", "mortgage"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-015",
+      "question": "Which U.S. agency sets the conforming loan limits for mortgages purchased by Fannie Mae and Freddie Mac?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The Federal Reserve"},
+        {"key": "B", "text": "The Federal Housing Finance Agency (FHFA)", "correct": true},
+        {"key": "C", "text": "The FDIC"},
+        {"key": "D", "text": "The Treasury"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The FHFA sets the limits and assigns them to the two GSEs, Fannie Mae and Freddie Mac.",
+      "concepts": ["FHFA", "GSE", "conforming limit"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-016",
+      "question": "In a default, who is paid first from the sale of the house?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The second-lien lender"},
+        {"key": "B", "text": "The first-lien lender", "correct": true},
+        {"key": "C", "text": "The borrower"},
+        {"key": "D", "text": "The rating agency"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The first lien has priority; the first-lien lender is paid first from sale proceeds, then the second-lien lender.",
+      "concepts": ["first lien", "second lien", "priority"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-017",
+      "question": "Higher LTV and higher DTI are associated with:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Lower default probability"},
+        {"key": "B", "text": "Higher default probability", "correct": true},
+        {"key": "C", "text": "Higher recovery rate"},
+        {"key": "D", "text": "Lower prepayment risk"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Empirical evidence shows that higher LTV and higher DTI are associated with higher probability of default.",
+      "concepts": ["LTV", "DTI", "default probability"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-018",
+      "question": "In a non-recourse mortgage, the bank's position is analogous to:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A long call on the house"},
+        {"key": "B", "text": "A short put on the house", "correct": true},
+        {"key": "C", "text": "A long put on the house"},
+        {"key": "D", "text": "A short call on the house"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The bank loses when house value falls below the loan balance (strike); the payoff shape is that of a short put.",
+      "concepts": ["non-recourse", "short put", "option analogy"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-019",
+      "question": "Expected Loss (EL) is given by:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "PD + LGD + EAD"},
+        {"key": "B", "text": "PD × LGD × EAD", "correct": true},
+        {"key": "C", "text": "EAD / (PD × LGD)"},
+        {"key": "D", "text": "LGD − PD × EAD"}
+      ],
+      "correct_answer": "B",
+      "explanation": "EL = PD × LGD × EAD (in currency); it is the average loss expected from credit risk.",
+      "concepts": ["expected loss", "PD", "LGD", "EAD"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-020",
+      "question": "Recovery Rate (RR) and Loss Given Default (LGD) are related by:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "LGD = RR"},
+        {"key": "B", "text": "LGD = 1 − RR", "correct": true},
+        {"key": "C", "text": "LGD = 1 / RR"},
+        {"key": "D", "text": "LGD = RR × EAD"}
+      ],
+      "correct_answer": "B",
+      "explanation": "As fractions, LGD and RR are complementary: LGD = 1 − RR.",
+      "concepts": ["recovery rate", "LGD"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-021",
+      "question": "A NINJA loan is one where the borrower provides:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Verified income and verified assets"},
+        {"key": "B", "text": "No income, no job or assets information", "correct": true},
+        {"key": "C", "text": "Stated income and verified assets"},
+        {"key": "D", "text": "No income but verified job"}
+      ],
+      "correct_answer": "B",
+      "explanation": "NINJA = No Income, No Job or Assets; the lender relies heavily on credit score (character).",
+      "concepts": ["NINJA", "information asymmetry", "liar loans"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-022",
+      "question": "Moral hazard in a non-recourse mortgage refers to:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The bank taking too much risk"},
+        {"key": "B", "text": "The borrower having an incentive to walk away when underwater because the lender bears the loss", "correct": true},
+        {"key": "C", "text": "The SPE going bankrupt"},
+        {"key": "D", "text": "The rating agency overstating recovery"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The borrower does not bear the full cost of a decline in house value; they can walk away, creating moral hazard.",
+      "concepts": ["moral hazard", "non-recourse", "walk-away"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-023",
+      "question": "Why do rating agencies face a conflict of interest?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "They are government-owned"},
+        {"key": "B", "text": "They are paid by the issuers of the debt they rate", "correct": true},
+        {"key": "C", "text": "They hold the bonds they rate"},
+        {"key": "D", "text": "They are regulated by the SEC only"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Being paid by issuers can create an incentive to give favorable ratings to retain business.",
+      "concepts": ["conflicts of interest", "rating agencies"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-024",
+      "question": "CLTV (Combined Loan-to-Value) measures:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Only the first-lien balance relative to property value"},
+        {"key": "B", "text": "The sum of all loan balances secured by the property divided by appraised value", "correct": true},
+        {"key": "C", "text": "The borrower's debt-to-income ratio"},
+        {"key": "D", "text": "The recovery rate on default"}
+      ],
+      "correct_answer": "B",
+      "explanation": "CLTV includes first and second (and other) liens on the property, divided by appraised value.",
+      "concepts": ["CLTV", "leverage", "collateral"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-025",
+      "question": "\"All models are wrong but some are useful\" suggests that credit risk models (PD, LGD, EL) should be:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Discarded because they are wrong"},
+        {"key": "B", "text": "Used judiciously, with awareness of inputs and assumptions (model risk)", "correct": true},
+        {"key": "C", "text": "Replaced entirely by rating agency ratings"},
+        {"key": "D", "text": "Used only for regulatory capital"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Models are simplifications; they are useful for structuring thinking and quantifying risk, but inputs and assumptions matter (model risk).",
+      "concepts": ["model risk", "PD", "LGD", "EL"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-026",
+      "question": "Credit spread is defined as:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Bid price minus ask price"},
+        {"key": "B", "text": "Bond yield minus risk-free rate for the same maturity", "correct": true},
+        {"key": "C", "text": "Recovery rate minus probability of default"},
+        {"key": "D", "text": "CDS spread minus bond yield"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Credit spread is the yield premium for credit risk: CS = Bond Yield − Risk-Free Rate.",
+      "concepts": ["credit spread", "bond yield", "risk-free rate"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-027",
+      "question": "If bond yield = 5%, risk-free rate = 1%, and recovery rate = 75%, what is the implied probability of default?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "4%"},
+        {"key": "B", "text": "16%", "correct": true},
+        {"key": "C", "text": "25%"},
+        {"key": "D", "text": "75%"}
+      ],
+      "correct_answer": "B",
+      "explanation": "CS = 5% − 1% = 4%. PD = CS / (1 − RR) = 0.04 / (1 − 0.75) = 0.16 = 16%.",
+      "concepts": ["credit spread", "PD", "recovery rate"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-028",
+      "question": "In a Credit Default Swap, who pays the premium and who pays in the event of default?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Protection seller pays premium; protection buyer pays on default"},
+        {"key": "B", "text": "Protection buyer pays premium; protection seller pays on default", "correct": true},
+        {"key": "C", "text": "Reference entity pays both"},
+        {"key": "D", "text": "Premium and default payment are swapped at maturity"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Protection buyer pays premium to protection seller; if a credit event occurs, protection seller pays the buyer.",
+      "concepts": ["CDS", "protection buyer", "protection seller"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-029",
+      "question": "What is the reference entity in a CDS?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The protection seller"},
+        {"key": "B", "text": "The issuer of the bonds whose credit risk is being transferred", "correct": true},
+        {"key": "C", "text": "The central clearing house"},
+        {"key": "D", "text": "The rating agency"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The reference entity is the borrower/issuer of the bonds; the CDS transfers that entity's credit risk.",
+      "concepts": ["CDS", "reference entity"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-030",
+      "question": "Bonds rated BBB or better are typically called:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Junk bonds"},
+        {"key": "B", "text": "Investment grade", "correct": true},
+        {"key": "C", "text": "High yield"},
+        {"key": "D", "text": "Speculative grade"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Investment grade = BBB or better. Below BBB is junk/high yield.",
+      "concepts": ["credit rating", "investment grade"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-031",
+      "question": "Liquidity risk, as defined in the lesson, is:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The risk that interest rates will rise"},
+        {"key": "B", "text": "The risk that investors won't find a market for the bond when they want to buy or sell", "correct": true},
+        {"key": "C", "text": "The risk that the issuer will default"},
+        {"key": "D", "text": "The risk that the recovery rate will be zero"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Liquidity risk is the risk of not being able to trade when desired (SEC-style definition).",
+      "concepts": ["liquidity risk"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-032",
+      "question": "A smaller bid-ask spread typically indicates:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Higher default risk"},
+        {"key": "B", "text": "Higher liquidity", "correct": true},
+        {"key": "C", "text": "Lower credit spread"},
+        {"key": "D", "text": "Higher recovery rate"}
+      ],
+      "correct_answer": "B",
+      "explanation": "A smaller bid-ask spread means tighter quotes and usually higher liquidity.",
+      "concepts": ["bid-ask spread", "liquidity"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-033",
+      "question": "Which of the following is fungible?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "A specific house"},
+        {"key": "B", "text": "One share of Apple stock", "correct": true},
+        {"key": "C", "text": "A used watch"},
+        {"key": "D", "text": "A unique painting"}
+      ],
+      "correct_answer": "B",
+      "explanation": "One share of Apple is interchangeable with any other; houses and used watches are not fungible.",
+      "concepts": ["fungibility", "liquidity"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-034",
+      "question": "The formula PD_{y−x} = (y × PD_y − x × PD_x) / (y − x) is used to find:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "The probability of default at maturity y"},
+        {"key": "B", "text": "The average probability of default between year x and year y", "correct": true},
+        {"key": "C", "text": "The credit spread for tenor y"},
+        {"key": "D", "text": "The recovery rate"}
+      ],
+      "correct_answer": "B",
+      "explanation": "PD_{y−x} approximates the average (or forward) default probability between horizons x and y.",
+      "concepts": ["PD", "CDS", "forward PD"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-035",
+      "question": "Why is the PD formula PD = CS / (1 − RR) said to be highly sensitive when RR is close to 100%?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Because CS is then very large"},
+        {"key": "B", "text": "Because (1 − RR) becomes very small, so PD can explode or exceed 1", "correct": true},
+        {"key": "C", "text": "Because recovery rate is always 100% at default"},
+        {"key": "D", "text": "Because credit spread is zero when RR = 100%"}
+      ],
+      "correct_answer": "B",
+      "explanation": "As RR → 1, the denominator (1 − RR) → 0, so PD → ∞; probabilities cannot exceed 1, so the model breaks down.",
+      "concepts": ["PD", "recovery rate", "model risk"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-036",
+      "question": "CDS spreads are often said to move before official rating changes. This implies:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Rating agencies cause CDS spread changes"},
+        {"key": "B", "text": "The market anticipates rating changes; ratings can be lagged", "correct": true},
+        {"key": "C", "text": "CDS and ratings are unrelated"},
+        {"key": "D", "text": "Only protection sellers react to ratings"}
+      ],
+      "correct_answer": "B",
+      "explanation": "CDS spreads reflect market perception and often move before rating agencies change ratings.",
+      "concepts": ["CDS", "credit rating", "rating lag"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-037",
+      "question": "Credit spread (yield over benchmark) and bid-ask spread are:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The same concept"},
+        {"key": "B", "text": "Not the same; one measures credit risk premium, the other trading cost/liquidity", "correct": true},
+        {"key": "C", "text": "Both set by the reference entity"},
+        {"key": "D", "text": "Both measured in basis points only"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Credit spread = yield premium for credit risk; bid-ask spread = liquidity/trading cost. They are different.",
+      "concepts": ["credit spread", "bid-ask spread"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-038",
+      "question": "The wealth effect refers to:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "The effect of interest rates on bond prices"},
+        {"key": "B", "text": "Changes in wealth leading to changes in consumption; people spend more when they feel richer", "correct": true},
+        {"key": "C", "text": "The effect of leverage on credit spread"},
+        {"key": "D", "text": "The effect of CDS on default probability"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The wealth effect is the tendency to spend more when wealth (actual or perceived) increases.",
+      "concepts": ["wealth effect", "consumption"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-039",
+      "question": "The credit-price effect suggests that rising real estate prices allow firms with real estate to:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Sell assets at a loss"},
+        {"key": "B", "text": "Borrow more or at lower rates because real estate provides collateral", "correct": true},
+        {"key": "C", "text": "Avoid regulation"},
+        {"key": "D", "text": "Reduce their DTI"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Rising collateral values (real estate) improve credit terms for firms that hold such assets.",
+      "concepts": ["credit-price effect", "collateral"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-040",
+      "question": "Why is leverage said to be 'very helpful or very dangerous'?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "It only affects bonds"},
+        {"key": "B", "text": "It amplifies both gains and losses; it can boost profits when prices rise but increase vulnerability when prices fall", "correct": true},
+        {"key": "C", "text": "It is illegal in some countries"},
+        {"key": "D", "text": "It has no effect on real estate"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Leverage magnifies returns in both directions—helpful in good times, dangerous in bad.",
+      "concepts": ["leverage", "risk"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-041",
+      "question": "\"Skin in the game\" (Taleb) means:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Investors must hold physical assets"},
+        {"key": "B", "text": "Decision-makers are exposed to the adverse consequences of their choices; they bear the downside", "correct": true},
+        {"key": "C", "text": "Regulation must be centralised"},
+        {"key": "D", "text": "Banks must hold more equity"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Skin in the game means having something to lose—accountability for one's risks.",
+      "concepts": ["skin in the game", "moral hazard", "Taleb"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-042",
+      "question": "How does the 'mortgage as a call option' analogy help explain moral hazard?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Borrowers always lose money"},
+        {"key": "B", "text": "Borrowers have limited downside but large upside, incentivising them to take many mortgages while lenders bear most risk", "correct": true},
+        {"key": "C", "text": "Lenders have unlimited upside"},
+        {"key": "D", "text": "Call options are illegal in mortgages"}
+      ],
+      "correct_answer": "B",
+      "explanation": "The call-like payoff (limited loss, large gain) encourages excessive borrowing; lenders bear the downside.",
+      "concepts": ["moral hazard", "mortgage", "call option"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-043",
+      "question": "In the GFC context, 'banks lent against increasing collateral values' is linked to:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Model risk only"},
+        {"key": "B", "text": "The wealth effect (rising house prices increased collateral and encouraged more lending)", "correct": true},
+        {"key": "C", "text": "Lower DTI"},
+        {"key": "D", "text": "Higher recovery rates"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Rising collateral values (wealth/credit-price effect) led to more lending; when prices fell, collateral was insufficient.",
+      "concepts": ["wealth effect", "GFC", "collateral"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-044",
+      "question": "Underestimating the risk of defaults in the housing crisis is an example of:",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Wealth effect"},
+        {"key": "B", "text": "Model risk", "correct": true},
+        {"key": "C", "text": "Credit-price effect"},
+        {"key": "D", "text": "Skin in the game"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Models (and incentives) failed to adequately capture default risk—model risk.",
+      "concepts": ["model risk", "GFC"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-045",
+      "question": "Schoen and Taleb both agree that moral hazard harms society. They differ on:",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Whether leverage exists"},
+        {"key": "B", "text": "Whether regulation is the right antidote; Schoen sees regulation as antidote, Taleb sees it as potentially releasing people from responsibility", "correct": true},
+        {"key": "C", "text": "The definition of correlation"},
+        {"key": "D", "text": "The role of CDS"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Schoen: regulation as antidote to moral hazard. Taleb: regulation can remove responsibility (excuse to be unethical if legal).",
+      "concepts": ["regulation", "moral hazard", "Schoen", "Taleb"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-046",
+      "question": "In a rising stock market, the wealth effect suggests it is often a good time to ___ a house and a bad time to ___.",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Buy; sell"},
+        {"key": "B", "text": "Sell; buy", "correct": true},
+        {"key": "C", "text": "Rent; buy"},
+        {"key": "D", "text": "Insure; sell"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Rising stocks increase demand for housing (wealth effect), so prices rise—good to sell, bad to buy.",
+      "concepts": ["wealth effect", "housing"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-047",
+      "question": "Which of the following would be the most effective way to mitigate model risk in credit analysis?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Rely solely on rating agency models"},
+        {"key": "B", "text": "Use a single in-house model"},
+        {"key": "C", "text": "Ignore model outputs and rely on intuition"},
+        {"key": "D", "text": "Use multiple models and compare results", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Using multiple models and comparing results reduces reliance on any single flawed assumption.",
+      "concepts": ["model risk", "credit analysis"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-048",
+      "question": "How might an investment bank evaluate the credit risk of an MBS compared to a single mortgage?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "By ignoring individual mortgage characteristics entirely"},
+        {"key": "B", "text": "By only considering the geographical distribution of the mortgages"},
+        {"key": "C", "text": "By focusing solely on the average FICO score of borrowers"},
+        {"key": "D", "text": "By analyzing the diversification benefits and aggregate characteristics of the mortgage pool", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "MBS risk is evaluated via pool diversification and aggregate metrics (LTV, DTI, FICO, etc.).",
+      "concepts": ["MBS", "credit risk", "diversification"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-049",
+      "question": "According to 'Introduction to Credit Risk Management', a 5-year CDS has a notional principal of €200 million and a spread of 120 basis points per year. If no default occurs what is the total amount the buyer will pay over the life of the contract?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "€14 million"},
+        {"key": "B", "text": "€2.4 million"},
+        {"key": "C", "text": "€10 million"},
+        {"key": "D", "text": "€12 million", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Annual premium = 200M × 0.0120 = €2.4M; total over 5 years = €12 million.",
+      "concepts": ["CDS", "notional", "spread"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-050",
+      "question": "Based on the lesson's discussion of leverage and moral hazard, how might one evaluate the effectiveness of post-2008 financial regulations?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "By measuring the short-term profitability of financial institutions"},
+        {"key": "B", "text": "By assessing whether they address the misalignment of incentives and reduce systemic risk without stifling market function", "correct": true},
+        {"key": "C", "text": "By comparing them to pre-2008 regulations without considering changed market conditions"},
+        {"key": "D", "text": "By focusing solely on the number of new regulations implemented"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Effective regulation addresses incentive misalignment and systemic risk while preserving market function.",
+      "concepts": ["regulation", "moral hazard", "leverage"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-051",
+      "question": "Which of the following is NOT typically used as an indicator of liquidity?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "Bid-ask spread"},
+        {"key": "B", "text": "Time to execute a trade"},
+        {"key": "C", "text": "Trading volume"},
+        {"key": "D", "text": "The bond's coupon rate", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Coupon rate is a yield/interest characteristic; liquidity is measured by bid-ask, volume, time to execute.",
+      "concepts": ["liquidity", "bid-ask spread", "coupon"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-052",
+      "question": "According to 'Mortgage-Backed Securities III' video, if the MBS portfolio in a SPE has 15% default and 40% recovery rate when the mortgage borrowers are on schedule to pay 10% of their loans back every year. What is payout rate after adjusted for default/recovery information for MBS investors?",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "options": [
+        {"key": "A", "text": "9.10%", "correct": true},
+        {"key": "B", "text": "9.80%"},
+        {"key": "C", "text": "8.00%"},
+        {"key": "D", "text": "8.50%"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Adjusted payout = 10% × (1 - 15% × (1 - 40%)) = 10% × 0.91 = 9.10%.",
+      "concepts": ["MBS", "default", "recovery rate", "payout"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-053",
+      "question": "If a loan has a face value of $500,000, collateral worth $400,000, and a 70% recovery rate on the collateral, what is the LGD?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "20%"},
+        {"key": "B", "text": "30%"},
+        {"key": "C", "text": "56%"},
+        {"key": "D", "text": "44%", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Recovery = 400,000 × 0.70 = $280,000; LGD = (500,000 - 280,000) / 500,000 = 44%.",
+      "concepts": ["LGD", "recovery rate", "collateral"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-054",
+      "question": "According to 'Determination of Default Probability By Loss Given Default', which of the following best describes a limitation of the Market LGD approach?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "It requires a long time period to calculate accurate results"},
+        {"key": "B", "text": "It overestimates losses due to including a risk premium"},
+        {"key": "C", "text": "It does not account for the time value of money"},
+        {"key": "D", "text": "It cannot be used for instruments without a liquid market", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Market LGD relies on market prices, so it is not applicable when there is no liquid market.",
+      "concepts": ["LGD", "market LGD", "liquidity"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-055",
+      "question": "How does credit tranching in securitization affect the risk profile of different bond classes?",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "options": [
+        {"key": "A", "text": "It distributes risk equally among all bond classes"},
+        {"key": "B", "text": "It eliminates all risk from the securitization structure"},
+        {"key": "C", "text": "It increases the risk for all bond classes equally"},
+        {"key": "D", "text": "It creates a hierarchy of risk with senior tranches being less risky than junior tranches", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Credit tranching creates senior (less risky), mezzanine, and equity (junior, riskiest) tranches.",
+      "concepts": ["credit tranching", "tranches", "senior", "junior"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-056",
+      "question": "According to 'Introduction to Credit Risk Management', for a reference entity the 2-year CDS spread is 80 bps and the 4-year CDS spread is 110 bps. Assuming a recovery rate of 50% what is the estimated average probability of default between year 2 and year 4?",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "options": [
+        {"key": "A", "text": "2.20%"},
+        {"key": "B", "text": "1.90%"},
+        {"key": "C", "text": "1.60%"},
+        {"key": "D", "text": "2.80%", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Forward spread (2-4Y) = (110×4 - 80×2)/(4-2) = 140 bps; PD = 140/(1-0.5) = 2.80%.",
+      "concepts": ["CDS", "PD", "forward PD", "recovery rate"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-057",
+      "question": "According to 'The Role of Housing and Mortgage Markets in the Financial Crisis', how did mortgage default patterns change during the financial crisis compared to pre-crisis periods?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Default rates remained stable for prime borrowers but increased for subprime borrowers"},
+        {"key": "B", "text": "Default rates increased uniformly across all borrower types"},
+        {"key": "C", "text": "Middle and high-income borrowers, as well as prime borrowers, accounted for a larger fraction of defaults than in normal times", "correct": true},
+        {"key": "D", "text": "Only subprime borrowers experienced a significant increase in default rates"}
+      ],
+      "correct_answer": "C",
+      "explanation": "During the crisis, defaults spread to prime and middle/high-income borrowers, not just subprime.",
+      "concepts": ["GFC", "mortgage defaults", "prime", "subprime"],
+      "lesson": 4
+    },
+    {
+      "id": "liquidity-058",
+      "question": "According to 'What Are High-Yield Corporate Bonds?', how might an investor best mitigate the unique risks associated with high-yield bonds while still seeking higher returns?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Only invest in high-yield bonds from large well-known companies"},
+        {"key": "B", "text": "Avoid high-yield bonds entirely and stick to investment-grade bonds"},
+        {"key": "C", "text": "Focus on purchasing bonds with the highest yields regardless of other factors"},
+        {"key": "D", "text": "Invest in a diversified high-yield bond mutual fund or ETF to spread risk across multiple issuers", "correct": true}
+      ],
+      "correct_answer": "D",
+      "explanation": "Diversification across issuers reduces idiosyncratic risk while retaining high-yield exposure.",
+      "concepts": ["high-yield", "diversification", "risk mitigation"],
+      "lesson": 3
+    },
+    {
+      "id": "liquidity-059",
+      "question": "A bank originates a $300,000 mortgage at 4% interest for 30 years with monthly payment. What is the approximate monthly payment?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$1,432.25", "correct": true},
+        {"key": "B", "text": "$678.50"},
+        {"key": "C", "text": "$1,524.00"},
+        {"key": "D", "text": "$5,325.25"}
+      ],
+      "correct_answer": "A",
+      "explanation": "PMT = P × [r(1+r)^n]/[(1+r)^n - 1]; P=300000, r=0.04/12, n=360 → ~$1,432.25.",
+      "concepts": ["mortgage", "amortization", "monthly payment"],
+      "lesson": 1
+    },
+    {
+      "id": "liquidity-060",
+      "question": "If a bank has a loan with an EAD of $1,000,000, a PD of 3%, and an LGD of 45%, what is the expected loss?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "$13,500", "correct": true},
+        {"key": "B", "text": "$45,000"},
+        {"key": "C", "text": "$11,000"},
+        {"key": "D", "text": "$30,000"}
+      ],
+      "correct_answer": "A",
+      "explanation": "EL = EAD × PD × LGD = 1,000,000 × 0.03 × 0.45 = $13,500.",
+      "concepts": ["expected loss", "EAD", "PD", "LGD"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-061",
+      "question": "Which of the following would help address the conflict of interest where rating agencies are paid by issuers?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Implement a system where investors pay for ratings instead of issuers", "correct": true},
+        {"key": "B", "text": "Allow issuers to choose which agency rates them"},
+        {"key": "C", "text": "Reduce the number of rating agencies"},
+        {"key": "D", "text": "Eliminate credit ratings entirely"}
+      ],
+      "correct_answer": "A",
+      "explanation": "Investor-pay model aligns rating agency incentives with investors rather than issuers.",
+      "concepts": ["rating agencies", "conflicts of interest"],
+      "lesson": 2
+    },
+    {
+      "id": "liquidity-062",
+      "question": "Which tranches in a securitization might be more sensitive to interest rate changes?",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "options": [
+        {"key": "A", "text": "Senior tranches only"},
+        {"key": "B", "text": "Junior tranches might be more sensitive to interest rate changes due to their higher risk profile", "correct": true},
+        {"key": "C", "text": "All tranches equally"},
+        {"key": "D", "text": "Neither; only credit risk matters"}
+      ],
+      "correct_answer": "B",
+      "explanation": "Junior tranches have higher duration/risk and can be more sensitive to rate changes.",
+      "concepts": ["tranches", "interest rate sensitivity", "junior tranche"],
+      "lesson": 1
+    }
+  ]
+}

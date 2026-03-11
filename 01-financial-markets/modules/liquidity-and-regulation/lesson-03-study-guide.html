@@ -1,0 +1,247 @@
+<p>Lesson 2 applied the <strong>5 Cs</strong> of credit to MBS offerings, the <strong>non-linearity</strong> of mortgages (call and put options), <strong>model risk</strong> in the Great Financial Crisis, and <strong>moral hazards</strong> (information asymmetry, conflicts of interest) that led to <strong>Dodd-Frank</strong> and related regulation.</p>
+<p>This lesson focuses on the <strong>credit market</strong> and <strong>liquidity</strong>. You will learn to:</p>
+<ul>
+<li>Quantify the <strong>size</strong> of the credit market (outstanding bonds and issuance, overall and by country).</li>
+<li><strong>Calculate</strong> credit spread from bond yield and risk-free rate, and <strong>back out</strong> (infer) <strong>Probability of Default</strong> from credit spread and recovery rate.</li>
+<li>Understand <strong>Credit Default Swaps (CDS)</strong> and how they isolate and commodify credit risk.</li>
+<li>Relate <strong>credit ratings</strong> to <strong>PD</strong> and to <strong>credit spread</strong>, and recognise limitations of ratings and risk measures.</li>
+<li>Define <strong>liquidity</strong> and <strong>liquidity risk</strong> and use <strong>bid-ask spread</strong>, <strong>transaction volume</strong>, and <strong>fungibility</strong> to assess liquidity.</li>
+</ul>
+<p>An <strong>interactive app</strong> (“Probability of Default, Credit Risk, Credit Spread”) lets you explore whether the impact of changes in inputs is <strong>linear or nonlinear</strong>; see <em>SHINING_APP_SPEC.md</em> for build documentation.</p>
+<hr />
+<h2>1. The Credit Market and Its Components</h2>
+<h3>1.1 Definition</h3>
+<p>The <strong>credit market</strong> is synonymous with the <strong>debt market</strong> and often the <strong>bond market</strong>. It is where borrowers issue debt (bonds) and investors buy and sell them.</p>
+<h3>1.2 Market Size: Outstanding Bond Value</h3>
+<p>The bond market is <strong>very large</strong>—often larger than the global equity market in terms of outstanding value and issuance.</p>
+<p><strong>Figure 2: Outstanding Bond Value</strong> (source: Kolchin et al., <em>2021 Capital Markets Fact Book</em>, SIFMA, July 2021) reports:</p>
+<ul>
+<li><strong>Outstanding bond value</strong> in <strong>$ billions</strong> by country/region (e.g. United States, EU27, China, Japan, United Kingdom, Australia, Canada, Hong Kong, Singapore, Other Developed, Emerging Markets) from <strong>2006 to 2020</strong>.</li>
+<li><strong>Summary rows:</strong> Average (2006–2020), <strong>Y/Y % Change</strong> (e.g. 2020 vs 2019), <strong>5-Year CAGR</strong>, <strong>10-Year CAGR</strong>.</li>
+</ul>
+<p><strong>Largest outstanding bond values (2020, treating EU as one):</strong> United States (~$47 trillion, ~38% of global total), EU27 (~$25 trillion, ~20%), China (~$19 trillion, ~15%), Japan (~$15 trillion, ~12%), United Kingdom (~$7 trillion, ~6%). <strong>Total</strong> global outstanding in 2020 is on the order of <strong>$123 trillion</strong>.</p>
+<p><strong>Takeaway:</strong> Investors seeking <strong>lower liquidity risk</strong> often start with the <strong>largest bond markets</strong> (e.g. US, EU, China, Japan, UK), but must still assess the <strong>liquidity of specific bonds</strong> within those markets.</p>
+<h3>1.3 Liquidity Risk (Definition)</h3>
+<p><strong>Liquidity risk</strong> (SEC): <em>The risk that investors won’t find a market for the bond, potentially preventing them from buying or selling when they want.</em></p>
+<p>Liquidity is discussed in more detail in <strong>Section 4</strong> below.</p>
+<h3>1.4 Bond Issuance: Global Comparison</h3>
+<p><strong>Figure 3: Global Bond Issuance</strong> shows <strong>annual long-term bond issuance</strong> in <strong>$ billions</strong> by country/region (2006–2020), with <strong>Average</strong>, <strong>Y/Y % Change</strong>, <strong>5-Year CAGR</strong>, and <strong>10-Year CAGR</strong>.</p>
+<ul>
+<li><strong>2020 vs 2018:</strong> Issuance in 2020 was about <strong>1.5×</strong> that in 2018, indicating a strong bond market despite the pandemic.</li>
+<li><strong>Growth and “struggling” markets:</strong> High <strong>Y/Y % Change</strong> or <strong>CAGR</strong> can indicate a <strong>healthy, growing</strong> credit market; low or negative growth may indicate <strong>struggling</strong> markets. Example comparisons: Australia and UK showed strong Y/Y growth (e.g. 92%, 81%); Singapore showed negative growth (e.g. −26%) in one period—interpretation depends on the exact year and metric.</li>
+<li><strong>Use:</strong> Compare where to invest to <strong>minimise liquidity risk</strong> (e.g. larger, more active markets such as Australia vs Hong Kong) versus where to accept <strong>higher liquidity risk</strong> for <strong>potential compensation</strong> (e.g. Canada vs Singapore), illustrating that “there is no such thing as a free lunch.”</li>
+</ul>
+<hr />
+<h2>2. Credit Spreads and Probability of Default</h2>
+<h3>2.1 Credit Spread (Definition)</h3>
+<p>The <strong>credit spread</strong> is the <strong>difference in yield</strong> between a <strong>particular bond</strong> and the <strong>risk-free rate</strong> for the <strong>same maturity</strong>. It is the <strong>yield premium</strong> investors require for bearing credit risk.</p>
+<p><strong>Formula:</strong> <strong>CS = Bond Yield (BY) − Risk-Free Rate (RFR)</strong></p>
+<p>Risky bonds must offer a <strong>higher yield</strong> than risk-free bonds; otherwise investors would only hold risk-free debt. The credit spread is therefore a <strong>good indicator of the riskiness</strong> of the bond.</p>
+<p><strong>Clarification:</strong> The <strong>yield spread over the benchmark curve</strong> (sometimes called “SP” in readings) is the same as the <strong>credit spread</strong> discussed here. It is <strong>not</strong> the same as the <strong>bid-ask spread</strong> (which measures liquidity).</p>
+<h3>2.2 Using Credit Spread to Calculate Probability of Default (PD)</h3>
+<p>The credit spread can be used to <strong>calculate</strong> (or infer) a <strong>probability of default (PD)</strong>. The relationship depends on the <strong>recovery rate (RR)</strong>.</p>
+<p><strong>Recovery rate (RR):</strong> The proportion of the exposure that the creditor <strong>expects to recover</strong> if the borrower defaults (e.g. from collateral or restructuring).</p>
+<p><strong>Simplified formula (single period):</strong><br />
+<strong>PD = CS / (1 − RR)</strong></p>
+<p>where <strong>CS</strong> and <strong>RR</strong> are in <strong>decimal form</strong> (e.g. 4% → 0.04, 75% → 0.75).</p>
+<p><strong>Example (Nushi):</strong></p>
+<ul>
+<li>One-month loan: Nushi repays 4,200 (4,000 principal + 200 interest). Bond yield = <strong>5%</strong>, risk-free rate = <strong>1%</strong> → <strong>CS = 5% − 1% = 4%</strong>.</li>
+<li>If <strong>RR = 75%</strong>: <strong>PD = 0.04 / (1 − 0.75) = 0.04 / 0.25 = 0.16</strong>, i.e. <strong>16%</strong> probability of default.</li>
+</ul>
+<p><strong>Nushi collateral example (from earlier lesson):</strong> Loan 4,000 Naira, watch valued at 4,500. If she defaults and the watch sells for only 3,000 (illiquidity), <strong>RR = 3,000 / 4,000 = 75%</strong>.</p>
+<h3>2.3 Rearranging for Credit Spread</h3>
+<p>If we <strong>assume</strong> a PD, we can find the <strong>required credit spread</strong>:</p>
+<p><strong>CS = PD × (1 − RR)</strong></p>
+<ul>
+<li><strong>Nushi’s PD = 25%:</strong> CS = 0.25 × (1 − 0.75) = <strong>6.25%</strong> → required yield = RFR + CS = 1% + 6.25% = <strong>7.25%</strong> (e.g. 290 Naira on 4,000).</li>
+<li><strong>Nushi’s PD = 10%:</strong> CS = 0.10 × (1 − 0.75) = <strong>2.5%</strong> (lower spread than 25% PD).</li>
+</ul>
+<h3>2.4 Sensitivity of PD to Recovery Rate</h3>
+<p><strong>Important:</strong> <strong>PD = CS / (1 − RR)</strong> is <strong>highly sensitive</strong> to <strong>RR</strong> when RR is close to 100%.</p>
+<ul>
+<li>Example: CS = 3%, RFR = 2%, so bond yield = 5%.</li>
+<li><strong>RR = 90%:</strong> PD = 3% / (1 − 90%) = 3% / 10% = <strong>0.30</strong> (30%)—reasonable.</li>
+<li><strong>RR = 99%:</strong> PD = 3% / (1 − 99%) = 3% / 1% = <strong>3</strong> (300%)—impossible for a probability. This shows that <strong>CS and RR are not independent</strong> in practice; the formula is a simplification, and <strong>PD cannot exceed 1</strong>. Very high RR assumptions lead to nonsensical PDs and indicate model limitations.</li>
+</ul>
+<p><strong>Interactive app:</strong> The “Probability of Default, Credit Risk, Credit Spread” app plots <strong>PD (%)</strong> versus <strong>Recovery Rate</strong> for a given <strong>Interest rate</strong> and <strong>Risk-Free Rate</strong> (hence a given CS). It shows that the curve <strong>rises sharply</strong> as RR approaches 100%—the impact of changes is <strong>nonlinear</strong>. See <em>SHINING_APP_SPEC.md</em>.</p>
+<hr />
+<h2>3. Ratings and Credit Spread</h2>
+<h3>3.1 Rating and PD</h3>
+<p>A <strong>higher probability of default</strong> implies a <strong>higher credit spread</strong>. <strong>Credit ratings</strong> are a function of <strong>PD</strong> (or “probability of bankruptcy”).</p>
+<ul>
+<li><strong>AAA</strong> is reserved for bonds with <strong>almost no risk</strong> of default (PD at or very near zero).</li>
+<li><strong>Investment grade:</strong> Bonds rated <strong>BBB or better</strong>.</li>
+<li><strong>“Junk” (high yield):</strong> Bonds rated <strong>below BBB</strong>. The term is market jargon, not disparagement; these bonds offer higher yield to compensate for higher default risk.</li>
+</ul>
+<h3>3.2 Figure 5: Ratings and Probabilities of Default</h3>
+<p><strong>Source:</strong> Pirogova et al., “The Algorithms for the Environmental Finance Based on Adjusted Present Value Models,” <em>E3S Web of Conferences</em>, 2019, vol. 91, p. 9.</p>
+<table>
+<thead>
+<tr>
+<th>Credit rating</th>
+<th>Probability of bankruptcy, %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AAA</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>AA</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>A+</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>A-</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>BBB</td>
+<td>7.54</td>
+</tr>
+<tr>
+<td>BB</td>
+<td>16.63</td>
+</tr>
+<tr>
+<td>B+</td>
+<td>25.0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>36.8</td>
+</tr>
+<tr>
+<td>B-</td>
+<td>45.0</td>
+</tr>
+<tr>
+<td>CCC</td>
+<td>59.01</td>
+</tr>
+<tr>
+<td>CC</td>
+<td>70.0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>80.0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>100.0</td>
+</tr>
+</tbody>
+</table>
+<p>Rating agencies base ratings on <strong>PDs</strong> from their models. Different agencies use different assumptions, so <strong>PDs can differ</strong> for the same bond. <strong>Low PD</strong> ↔ <strong>high rating</strong>; <strong>high PD</strong> ↔ <strong>low rating</strong>.</p>
+<h3>3.3 Credit Spread by Rating and Maturity (Figure 6)</h3>
+<p><strong>Figure 6: Ratings, Probabilities of Default, and Time to Maturity</strong> (source: Bloomberg; Montesi et al., <em>Journal of Risk and Financial Management</em>, 2020) gives <strong>credit spread (%)</strong> by <strong>rating</strong> (BBB, BBB-, BB+, BB, BB-, B+, B, B-) and <strong>tenor</strong> (1Y, 3Y, 5Y, 10Y).</p>
+<ul>
+<li><strong>Spread increases</strong> as <strong>rating worsens</strong> (e.g. BBB → B-).</li>
+<li><strong>Spread increases</strong> as <strong>time to maturity increases</strong> (e.g. 1Y → 10Y).</li>
+<li><strong>Correlation:</strong> Credit spread, time to maturity, and PD are <strong>positively correlated</strong>.</li>
+</ul>
+<p><strong>Check:</strong> Would the spread of an <strong>A-rated 1-year</strong> bond be higher or lower than 0.78%? <strong>Lower.</strong> Would the spread of a <strong>BB-rated 30-year</strong> bond be higher or lower than 3.83%? <strong>Higher.</strong></p>
+<p><strong>Model vs market:</strong> If a B1/B+ bond has a <strong>market</strong> credit spread of <strong>400 bps</strong> but your <strong>PD-based</strong> estimate implies a spread of <strong>200 bps</strong>, the market may be pricing in more risk than your model—highlighting <strong>model risk</strong> or differing views.</p>
+<h3>3.4 Rating Lag and CDS (Figure 7 and Figure 8)</h3>
+<p><strong>Figure 7: Credit Spread vs. Credit Rating over Time</strong> plots <strong>Ln(CDS spread, bps)</strong> and <strong>S&amp;P Credit Rating</strong> over time for several firms (e.g. Ford, Citigroup, Marriott, Avon). The <strong>CDS spread</strong> (market’s view of credit risk) often <strong>moves well before</strong> the rating agency changes the rating. So ratings can be <strong>lagged</strong> relative to market-implied credit quality.</p>
+<p><strong>Figure 8: Credit Spread vs. Credit Rating Change</strong> shows <strong>cumulative % change in CDS spread</strong> around <strong>rating upgrades</strong> and <strong>downgrades</strong> (e.g. −90 to +90 days around the event). The spread <strong>stabilises at a new level before</strong> the official rating change—the market <strong>anticipates</strong> rating changes.<br />
+<strong>Source:</strong> Lee et al., “CDS Momentum: Slow-Moving Credit Ratings and Cross-Market Spillovers,” <em>Review of Asset Pricing Studies</em>, 2021.</p>
+<p><strong>Implication:</strong> Market participants may use a <strong>higher PD</strong> in their own models if they trust their view more than the rating, potentially identifying <strong>undervalued</strong> or <strong>overvalued</strong> bonds.</p>
+<hr />
+<h2>4. Credit Default Swaps (CDS)</h2>
+<h3>4.1 Mechanics: Protection Buyer, Protection Seller, Reference Entity</h3>
+<p><strong>Figure 4: Credit Default Swap</strong> illustrates:</p>
+<ul>
+<li><strong>Reference entity:</strong> The <strong>issuer of the bonds</strong> (the borrower whose credit risk is being transferred).</li>
+<li><strong>Protection buyer:</strong> Pays a <strong>premium</strong> to the protection seller. They <strong>may or may not</strong> hold bonds of the reference entity.</li>
+<li><strong>Protection seller:</strong> Receives the premium and, if a <strong>credit event</strong> (e.g. default) occurs, <strong>pays</strong> the protection buyer (typically the face value of the bonds or the loss given default).</li>
+</ul>
+<p><strong>Before credit event:</strong> Protection buyer → pays <strong>premium</strong> → Protection seller.<br />
+<strong>After credit event (default):</strong> Protection seller → pays <strong>all bonds at face value</strong> (or equivalent) → Protection buyer.</p>
+<p><strong>Effect:</strong> If you <strong>own</strong> a bond and <strong>buy CDS protection</strong>, you keep <strong>interest rate risk</strong> but <strong>transfer credit risk</strong> to the protection seller. CDSs <strong>commodify</strong> credit risk: they allow buying and selling the credit risk of a specific borrower in a standardised way.</p>
+<h3>4.2 Speculation vs Hedging</h3>
+<ul>
+<li><strong>Hedging:</strong> Owning a bond and buying CDS to protect against default.</li>
+<li><strong>Speculation:</strong> <strong>Buying protection on a bond you do not own</strong>—you profit if the reference entity defaults. You can also <strong>sell</strong> protection (take on credit risk for premium). This is analogous to <strong>buying a put</strong> (or selling a call) on a stock <strong>without owning the stock</strong>.</li>
+</ul>
+<h3>4.3 Moral Hazard</h3>
+<p>CDS can create <strong>moral hazard</strong>: e.g. buying fire insurance on <strong>someone else’s house</strong> can incentivise excessive risk-taking because the buyer does not bear the full cost of a fire. Similarly, having protection on a borrower you don’t lend to can distort incentives. This echoes the moral hazard discussed in Lesson 2 (e.g. rating agencies, non-recourse walk-away).</p>
+<h3>4.4 PD from CDS Spreads and Recovery Rate</h3>
+<p>The same type of relationship applies: <strong>PD ≈ CDS spread / (1 − RR)</strong> (simplified). So CDS spreads can be used to <strong>infer</strong> market-implied PD.</p>
+<h3>4.5 Intermediate Average PD Between Two Horizons (PD_{y−x})</h3>
+<p>A <strong>probability cannot exceed 1</strong>. Also, <strong>CS and RR are correlated</strong> in practice, so the simple PD formula has limitations.</p>
+<p>For <strong>two horizons</strong>, <strong>x</strong> and <strong>y</strong> years, with <strong>PD_x</strong> and <strong>PD_y</strong> (e.g. from 2-year and 5-year CDS spreads and a common RR), the <strong>average probability of default between year x and year y</strong> can be approximated by:</p>
+<p><strong>PD_{y−x} = (y × PD_y − x × PD_x) / (y − x)</strong></p>
+<p><strong>Worked example:</strong></p>
+<ul>
+<li>2-year CDS spread = <strong>80 bps</strong>, 5-year CDS spread = <strong>125 bps</strong>, <strong>RR = 60%</strong> for both.</li>
+<li><strong>PD_2</strong> = 0.80% / (1 − 0.6) = <strong>2.00%</strong>.</li>
+<li><strong>PD_5</strong> = 1.25% / (1 − 0.6) = <strong>3.125%</strong>.</li>
+<li><strong>PD_{5−2}</strong> = (5 × 3.125% − 2 × 2.00%) / (5 − 2) = (15.625% − 4%) / 3 = <strong>3.875%</strong>.</li>
+</ul>
+<p>This formula is useful for inferring <strong>forward</strong> or <strong>marginal</strong> default probability between two maturities. See <em>CALCULATOR_REQUIREMENTS.md</em> and <em>SHINING_APP_SPEC.md</em> for calculator/app implementation.</p>
+<hr />
+<h2>5. Liquidity and Liquidity Risk</h2>
+<h3>5.1 Definition of Liquidity Risk (Recap)</h3>
+<p><strong>Liquidity risk:</strong> The risk that investors <strong>won’t find a market</strong> for the bond, potentially <strong>preventing</strong> them from buying or selling when they want. The question is: <strong>how do we measure or estimate</strong> liquidity, given that default risk (PD) is relatively straightforward to model?</p>
+<h3>5.2 Definition of Liquidity</h3>
+<p><strong>Liquidity</strong> can be thought of as how close the <strong>price at which you can sell</strong> an asset is to its <strong>“real” or fair value</strong>. If an asset’s true value is <strong>CHF 100</strong> but you can only sell it for <strong>CHF 90</strong>, the <strong>CHF 10</strong> difference reflects <strong>illiquidity</strong>. The <strong>more liquid</strong> the asset, the <strong>closer</strong> the selling price is to its value.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><strong>High liquidity:</strong> Selling <strong>FAANG</strong> (e.g. Meta, Amazon, Apple, Netflix, Alphabet) stocks during <strong>NYSE trading hours</strong>—bid price is typically close to the market (mid) price.</li>
+<li><strong>Low liquidity:</strong> Selling an <strong>unknown stock</strong> in the <strong>after-hours</strong> market—<strong>bid-ask spread</strong> can be wide because of fewer market makers and lower activity.</li>
+</ul>
+<h3>5.3 Bid-Ask Spread as a Liquidity Measure</h3>
+<p>The <strong>bid-ask spread</strong> is the difference between the <strong>lowest offer (ask)</strong> to sell and the <strong>highest bid</strong> to buy. A <strong>smaller</strong> spread usually means <strong>higher liquidity</strong>.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><strong>House ($250,000):</strong> Buyer offers $200,000 → spread <strong>$50,000</strong> (~22.5% of average price). <strong>Illiquid</strong>; impatience may force the seller to accept the lower bid.</li>
+<li><strong>Apple stock:</strong> Buy at $160, sell at $159 → spread <strong>$1</strong> (~0.6%). <strong>Liquid</strong>.</li>
+<li><strong>Nushi’s watch:</strong> Ideal value 4,000 Naira; highest bid 3,000 → spread <strong>1,000 Naira</strong> (~30% of average). <strong>Illiquid</strong> (e.g. used luxury item, one-off sale).</li>
+</ul>
+<h3>5.4 Transaction Volume as a Liquidity Indicator</h3>
+<p><strong>Volume</strong> is frequently used in liquidity research (e.g. <strong>Amihud illiquidity</strong> factor). <strong>Lower</strong> traded volume is associated with <strong>less</strong> liquidity.</p>
+<ul>
+<li><strong>House:</strong> Bought and sold <strong>infrequently</strong>.</li>
+<li><strong>Apple shares:</strong> Trade in the <strong>tens of millions</strong> daily.</li>
+<li><strong>Nushi’s watch:</strong> <strong>Unique</strong> item, sold <strong>once</strong>.</li>
+</ul>
+<p>Volume correlates with the liquidity we observe in these markets.</p>
+<h3>5.5 Fungibility</h3>
+<p><strong>Fungibility</strong> is the ease with which one unit of an asset can be <strong>interchanged</strong> with another unit of the <strong>same type</strong>. It affects <strong>liquidity</strong>: more fungible assets tend to be easier to trade.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><strong>Houses:</strong> <strong>Not fungible.</strong> Location, view, sunlight, and other features make each property unique; they are not easily interchangeable.</li>
+<li><strong>Apple stock:</strong> <strong>Fungible.</strong> One share of Apple is interchangeable with any other; history or origin does not affect value to the holder.</li>
+<li><strong>Used watches:</strong> <strong>Not fungible.</strong> Same make and model can differ in condition, battery life, or hidden damage; establishing true condition takes effort.</li>
+</ul>
+<hr />
+<h2>6. Rating Agencies, Model Risk, and Moral Hazard</h2>
+<h3>6.1 “Rear-View Mirror” and VaR</h3>
+<p>Rating agency models are often criticised for being <strong>backward-looking</strong> (“rear-view mirror”): they rely on <strong>past</strong> data and events. <strong>Value-at-Risk (VaR)</strong> and similar risk measures are also criticised for depending on <strong>historical</strong> data. More robust risk estimation methods are covered in <strong>later courses</strong>.</p>
+<h3>6.2 Moral Hazard and Rating Agencies</h3>
+<p>Rating agencies <strong>do not bear the direct financial loss</strong> if they misrate a bond, which can create <strong>moral hazard</strong>—their incentives may not align with investors’. They do face <strong>reputational risk</strong> and potential <strong>revenue loss</strong> if they are seen as unreliable.<br />
+<strong>Reading:</strong> “Stakes Sensitivity and Credit Rating: A New Challenge for Regulators” (focus on the section “A Challenge for Regulators”).</p>
+<hr />
+<h2>7. Conclusion</h2>
+<p>This lesson covered:</p>
+<ul>
+<li><strong>Sizing the credit market:</strong> Outstanding bond value and annual issuance, overall and by country (Figures 2 and 3); liquidity risk definition.</li>
+<li><strong>Credit spread:</strong> Definition (BY − RFR); calculation of <strong>PD</strong> from <strong>CS</strong> and <strong>RR</strong> (PD = CS / (1 − RR)); rearrangement to <strong>CS = PD × (1 − RR)</strong>; <strong>nonlinear sensitivity</strong> of PD to RR (especially near RR = 100%).</li>
+<li><strong>Credit Default Swaps:</strong> Protection buyer, protection seller, reference entity; premium and default payoff; <strong>commodification</strong> of credit risk; speculation vs hedging; <strong>PD_{y−x}</strong> formula for average PD between two horizons.</li>
+<li><strong>Ratings and risk:</strong> Relationship between <strong>credit rating</strong> and <strong>PD</strong> (Figure 5); <strong>investment grade</strong> vs <strong>junk</strong>; <strong>credit spread by rating and maturity</strong> (Figure 6); <strong>rating lag</strong> vs <strong>CDS</strong> (Figures 7 and 8); possibility of <strong>model vs market</strong> spread (e.g. 400 bps vs 200 bps).</li>
+<li><strong>Limitations:</strong> Ratings and risk calculations (e.g. VaR) can be <strong>backward-looking</strong>; <strong>moral hazard</strong> in rating agencies.</li>
+<li><strong>Liquidity:</strong> Definition; <strong>bid-ask spread</strong>, <strong>volume</strong>, and <strong>fungibility</strong> as liquidity indicators; examples (house, Apple stock, Nushi’s watch).</li>
+</ul>
+<p><strong>Interactive app:</strong> Use the “Probability of Default, Credit Risk, Credit Spread” app to <strong>manipulate</strong> interest rate and risk-free rate (hence credit spread) and <strong>observe</strong> whether the impact of changes is <strong>linear or nonlinear</strong> (see <em>SHINING_APP_SPEC.md</em>). Discuss findings in the forum.</p>
+<p><strong>CDS curve viewer:</strong> A separate interactive tool (e.g. “CDS Curve Viewer”) can plot <strong>CDS spread (bps)</strong> vs <strong>tenor (years)</strong> for a chosen <strong>company</strong> and <strong>date</strong>, showing actual data points and an <strong>interpolated curve</strong>. See <em>SHINING_APP_SPEC.md</em>.</p>

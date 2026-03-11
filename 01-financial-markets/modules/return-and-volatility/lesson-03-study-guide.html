@@ -1,0 +1,464 @@
+<p>In the previous lesson, we examined categories and comparisons of stocks and cryptocurrencies. In this lesson, we will measure how to compute the expected returns and standard deviations of returns. We will also spend time investigating whether we should use arithmetic or logarithmic returns.</p>
+<hr />
+<h2>1. Returns: An Introduction</h2>
+<p>The notion of return on an investment is fundamental for those who work in finance because a lot of what we do deals with returns. Returns are a measure of the performance of our investments and allow us to compare performances from different investments. Therefore, it is important to have a clear understanding of this notion and the related nuances.</p>
+<h3>1.1 Arithmetic Returns</h3>
+<p><strong>Scenario:</strong> Assume that we buy a share of company STV at time t₁ and sell it at time t₂ (obviously t₂ &gt; t₁). What is the return from our investment in stock STV over the period t₂ - t₁?</p>
+<p><strong>Formula for Arithmetic (Percent) Return:</strong></p>
+<p>If we call S_{t₁} and S_{t₂} the price of the stock at time t₁ and t₂, respectively, then the simplest formula to calculate the return from owning this stock over the period t₂ - t₁ is:</p>
+<pre><code>r_{t₁,t₂} = (S_{t₂} - S_{t₁}) / S_{t₁} = (S_{t₂} / S_{t₁}) - 1
+</code></pre>
+<p>Where:<br />
+- <strong>r_{t₁,t₂}</strong> = arithmetic or percent return over period t₁ to t₂<br />
+- <strong>S_{t₁}</strong> = stock price at time t₁ (purchase price)<br />
+- <strong>S_{t₂}</strong> = stock price at time t₂ (sale price)</p>
+<p><strong>What this formula describes:</strong> The percent stock's price change over the period.</p>
+<p><strong>Example: Basic Arithmetic Return</strong></p>
+<p><strong>Scenario:</strong> You buy a stock on January 2, 2024, paying $125. On February 28, 2024, the stock is valued at $153.</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>r = (S_{t₂} - S_{t₁}) / S_{t₁}
+r = ($153 - $125) / $125
+r = $28 / $125
+r = 0.224 = 22.4%
+</code></pre>
+<p><strong>Answer:</strong> The arithmetic return is 22.40%.</p>
+<h3>Accounting for Dividends: Total Return</h3>
+<p><strong>The Problem:</strong> The basic formula is insufficient because a stock S might pay a dividend D_u at time u (where t₁ &lt; u &lt; t₂).</p>
+<p><strong>Arithmetic or Percent Total Return (with dividends):</strong></p>
+<pre><code>r_{t₁,t₂} = (S_{t₂} + D_u - S_{t₁}) / S_{t₁}
+</code></pre>
+<p>Where:<br />
+- <strong>D_u</strong> = dividend paid at time u (between t₁ and t₂)</p>
+<p><strong>Key Points:</strong><br />
+- This gives us the complete picture of investment performance<br />
+- Commissions and fees should technically be included but are typically much smaller than capital gains and dividends, so they're often ignored at this level<br />
+- When a stock pays no dividends, this formula reduces to the basic arithmetic return formula</p>
+<p><strong>Dollar Total Return:</strong></p>
+<p>Instead of a percentage, we can compute total return as a dollar amount:</p>
+<pre><code>Dollar Total Return = S_{t₂} + D_u - S_{t₁}
+</code></pre>
+<p><strong>Terminology:</strong><br />
+- "Total return" and "return" are used interchangeably<br />
+- The specific formula indicates whether it's percent or dollar return<br />
+- When no dividends are paid, the percent and dollar formulas are equivalent (just different units)</p>
+<p><strong>Example: Total Return with Dividend</strong></p>
+<p><strong>Scenario:</strong><br />
+- Buy stock at t₁: $100<br />
+- Receive dividend D_u: $7 at time u<br />
+- Sell stock at t₂: $115</p>
+<p><strong>Percent Total Return:</strong></p>
+<pre><code>r = (S_{t₂} + D_u - S_{t₁}) / S_{t₁}
+r = ($115 + $7 - $100) / $100
+r = $22 / $100
+r = 0.22 = 22%
+</code></pre>
+<p><strong>Dollar Total Return:</strong></p>
+<pre><code>Dollar Return = S_{t₂} + D_u - S_{t₁}
+Dollar Return = $115 + $7 - $100 = $22
+</code></pre>
+<h3>Net Return (Including Commissions)</h3>
+<p><strong>General Formula:</strong></p>
+<pre><code>Net Return = (Money Earned from Investment - Money Invested) / Money Invested
+</code></pre>
+<p><strong>Example with Commission:</strong><br />
+- Initial investment: $100<br />
+- Commission to buy: $2<br />
+- Total invested: $102<br />
+- Sale proceeds: $115<br />
+- Dividend received: $7<br />
+- Total received: $122</p>
+<p><strong>Net Return:</strong></p>
+<pre><code>Net Return = ((115 + 7) - (100 + 2)) / (100 + 2)
+Net Return = (122 - 102) / 102
+Net Return = 20 / 102 = 0.196 = 19.6%
+</code></pre>
+<p><strong>Important Note:</strong> The $2 commission is a cost to enter the investment and must be included among the cash outflows.</p>
+<p><strong>Taxes:</strong> Taxes are excluded from this discussion because tax rates vary widely by country and tax bracket. Keep in mind that taxes will lower actual returns.</p>
+<hr />
+<h2>1.2 Logarithmic Returns</h2>
+<p><strong>Definition:</strong> The second way to compute returns is using logarithmic (log) returns.</p>
+<p><strong>Formula for Logarithmic Return:</strong></p>
+<pre><code>r̃_{t₁,t₂} = ln(S_{t₂} / S_{t₁})
+</code></pre>
+<p>Where:<br />
+- <strong>r̃_{t₁,t₂}</strong> = logarithmic return (note the tilde ~ to distinguish from arithmetic return)<br />
+- <strong>ln(.)</strong> = natural logarithm function<br />
+- <strong>S_{t₂}</strong> = stock price at time t₂<br />
+- <strong>S_{t₁}</strong> = stock price at time t₁</p>
+<p><strong>With Dividends:</strong></p>
+<pre><code>r̃_{t₁,t₂} = ln((S_{t₂} + D_u) / S_{t₁})
+</code></pre>
+<p><strong>Key Points:</strong><br />
+- The tilde symbol (~) differentiates log returns from arithmetic returns<br />
+- The two formulas (percent and log) tend to yield similar numbers but are not the same<br />
+- Log returns are particularly useful for certain financial models</p>
+<p><strong>Example: Comparing Arithmetic and Log Returns</strong></p>
+<p><strong>Scenario:</strong> You buy a stock on January 2, 2024, paying $125. On February 28, 2024, the stock is valued at $153.</p>
+<p><strong>Arithmetic Return:</strong></p>
+<pre><code>r = 153/125 - 1 = 1.224 - 1 = 0.224 = 22.40%
+</code></pre>
+<p><strong>Logarithmic Return:</strong></p>
+<pre><code>r̃ = ln(153/125) = ln(1.224) = 0.2021 = 20.21%
+</code></pre>
+<p><strong>Observation:</strong> The log return (20.21%) is slightly lower than the arithmetic return (22.40%). This difference becomes more significant for larger returns.</p>
+<hr />
+<h2>1.3 Logarithmic Returns or Arithmetic Returns?</h2>
+<h3>The Question</h3>
+<p>Which method is most appropriate for computing returns?</p>
+<h3>Cumulative Returns with Compounding</h3>
+<p><strong>Scenario:</strong> Suppose we invest an amount S₀ dollars into an asset and earn the following sequence of returns at times t₁, t₂, ..., tₙ. We assume t₀ = 0. Let's call these returns r₁, r₂, ..., rₙ.</p>
+<p><strong>Meaning:</strong><br />
+- r₁ = arithmetic return between time 0 and time t₁<br />
+- r₂ = percent return over the period between t₁ and t₂<br />
+- And so on...</p>
+<p><strong>Cumulative Return with Compounding:</strong></p>
+<p>As investors, we are interested in the cumulative return between time 0 and time tₙ:</p>
+<pre><code>r_{0,tₙ} = (S₀ × Π_{i=1}^{n} (1 + r_i)) / S₀ - 1
+</code></pre>
+<p>Simplifying:</p>
+<pre><code>r_{0,tₙ} = Π_{i=1}^{n} (1 + r_i) - 1
+</code></pre>
+<p>Or equivalently:</p>
+<pre><code>1 + r_{0,tₙ} = Π_{i=1}^{n} (1 + r_i)
+</code></pre>
+<p><strong>What this means:</strong> We are letting the returns compound continuously - reinvesting any gains between the time periods considered.</p>
+<p><strong>Taking the Natural Logarithm:</strong></p>
+<p>Taking ln on both sides:</p>
+<pre><code>ln(1 + r_{0,tₙ}) = Σ_{i=1}^{n} ln(1 + r_i)
+</code></pre>
+<p><strong>Substituting the definition of r_i:</strong></p>
+<p>Recall: r_i = S_i / S_{i-1} - 1</p>
+<p>Replacing into the formula above:</p>
+<pre><code>ln(1 + r_{0,tₙ}) = Σ_{i=1}^{n} ln(S_i / S_{i-1})
+</code></pre>
+<p><strong>Key Relationship:</strong></p>
+<p>Furthermore, we have:</p>
+<pre><code>ln(1 + r_{0,tₙ}) = ln(1 + S_{tₙ}/S₀ - 1) = ln(S_{tₙ}/S₀) = r̃_{0,tₙ}
+</code></pre>
+<p><strong>In other words:</strong> The total return using continuous compounding is equal to the sum of the log returns in the subperiods:</p>
+<pre><code>r̃_{0,tₙ} = Σ_{i=1}^{n} r̃_{t_{i-1},t_i}
+</code></pre>
+<p><strong>This property is one of the reasons for preferring log returns.</strong></p>
+<h3>Approximation for Small Returns</h3>
+<p><strong>Mathematical Approximation:</strong></p>
+<pre><code>ln(1 + x) ≈ x
+</code></pre>
+<p>When x is close to zero, when returns are sufficiently small, the two ways to compute returns tend to produce similar results.</p>
+<p><strong>Example:</strong><br />
+- For small returns (e.g., 1%), arithmetic and log returns are nearly identical<br />
+- For larger returns (e.g., 20%), the difference becomes noticeable</p>
+<h3>Another Argument for Log Returns</h3>
+<p><strong>Statistical Property:</strong> If prices are log-normally distributed, then returns would be normally distributed. This is important for several models used in quantitative finance (to be explained in detail in the Derivative Pricing course).</p>
+<h3>Cumulative Returns Without Compounding (Rebalancing)</h3>
+<p><strong>Scenario:</strong> Profit is removed between periods, ensuring the investment always starts each subperiod at the initial level S₀.</p>
+<p><strong>Formula:</strong></p>
+<pre><code>R_{0,tₙ} = (S₀ + S₀ × Σ_{i=1}^{n} r_i) / S₀ - 1 = Σ_{i=1}^{n} r_i
+</code></pre>
+<p><strong>Key Points:</strong><br />
+- Uses R instead of r to distinguish this situation<br />
+- Called "total returns with rebalancing"<br />
+- <strong>Rebalancing</strong> = taking out positive returns or adding money for negative returns to maintain investment at S₀<br />
+- No compounding occurs</p>
+<p><strong>Which Type Resembles Reality?</strong></p>
+<p>The question: "Which type of cumulative return is the one that resembles the reality of investors most?"</p>
+<p><strong>Answer:</strong> Typically, cumulative returns with compounding (r_{0,tₙ}) better represent real-world investing, where gains are reinvested. However, rebalancing (R_{0,tₙ}) is used in certain portfolio management strategies.</p>
+<hr />
+<h2>2. Return: Time-Specific Returns</h2>
+<h3>Daily, Weekly, Monthly Returns</h3>
+<p><strong>Given:</strong> Daily closing prices (time indices t represent days)</p>
+<p><strong>Daily Returns:</strong> We can easily calculate daily returns using the formulas above.</p>
+<p><strong>Weekly Returns:</strong> To compute weekly returns from daily data, we can calculate returns using closing prices on Fridays:</p>
+<pre><code>Weekly Return (week t+1) = ln(Friday's price week t+1 / Friday's price week t)
+</code></pre>
+<p><strong>Note:</strong> There's nothing special about Fridays - we could use Mondays, Tuesdays, etc.</p>
+<p><strong>Monthly Returns:</strong> Similarly, for monthly returns:</p>
+<pre><code>Monthly Return (month t+1) = ln(Price last trading day in month t+1 / Price last trading day in month t)
+</code></pre>
+<p><strong>Quarterly and Annual Returns:</strong><br />
+- <strong>Quarterly:</strong> Often use March 31, June 30, September 30, December 31<br />
+- <strong>Annual:</strong> Use December 31 from one year to the next</p>
+<h3>Data Availability Considerations</h3>
+<p><strong>Stocks:</strong><br />
+- Closing prices collected Monday to Friday (when markets are active)<br />
+- For weekends/holidays, data providers might extend Friday's price<br />
+- This can artificially reduce volatility in daily datasets<br />
+- Less of an issue for weekly or monthly data</p>
+<p><strong>Cryptocurrencies:</strong><br />
+- Trade 24/7, so they don't have this data availability problem<br />
+- Always have data for every day</p>
+<p><strong>Important:</strong> Pay attention to data availability differences when working with both types of assets.</p>
+<h3>Number of Returns from Data Points</h3>
+<p><strong>From N Daily Closing Prices:</strong><br />
+- Can compute <strong>N - 1</strong> daily returns<br />
+- (First day requires a preceding price)</p>
+<p><strong>From N Closing Prices for Weekly Returns:</strong><br />
+- Can compute approximately <strong>N/7</strong> returns</p>
+<p><strong>Key Considerations:</strong><br />
+- Need a good number of data points for reliable parameter estimates<br />
+- Long series of yearly closing prices are feasible<br />
+- But underlying models might change over very long periods</p>
+<h3>Annualizing Returns</h3>
+<p><strong>The Problem:</strong> Comparing returns over different time intervals requires making them directly comparable.</p>
+<p><strong>Example Scenario:</strong><br />
+- Trader A: 3% monthly returns<br />
+- Trader B: 20% yearly returns<br />
+- <strong>Question:</strong> Who is doing better?</p>
+<p><strong>Solution:</strong> Annualize all returns to make them comparable.</p>
+<p><strong>Example: Annualizing a 6-Month Return</strong></p>
+<p><strong>Scenario:</strong> Assets in Fund X were $100,000 on July 1 and $110,000 on December 31.</p>
+<p><strong>Step 1: Calculate the return</strong></p>
+<pre><code>Return = ($110,000 - $100,000) / $100,000 = 10%
+</code></pre>
+<p>This 10% return was achieved over 6 months.</p>
+<p><strong>Step 2: Annualize</strong></p>
+<pre><code>Number of 6-month periods in 12 months = 12/6 = 2
+Annualized Return = 10% × 2 = 20%
+</code></pre>
+<p><strong>Answer:</strong> It is a 20% gain annualized.</p>
+<p><strong>General Formula for Annualization:</strong></p>
+<p>If you have a return r over T periods, and there are N such periods in a year:</p>
+<pre><code>Annualized Return = r × (N / T)
+</code></pre>
+<p>Or using compounding:</p>
+<pre><code>Annualized Return = (1 + r)^{N/T} - 1
+</code></pre>
+<p><strong>When to Use Each:</strong><br />
+- Simple multiplication: For short periods, approximate<br />
+- Compounding formula: More accurate, especially for longer periods</p>
+<hr />
+<h2>3. Moving from Returns to Volatility</h2>
+<h3>Why We Need Volatility</h3>
+<p><strong>Returns tell us:</strong> What we are expected to make (or lose)</p>
+<p><strong>The Problem:</strong> Since we're investing in risky assets, we're not sure if we're going to achieve that return.</p>
+<p><strong>Key Insight:</strong> Expected return is nothing more than an average. When you think about an average, you're really thinking of an expected value from a random distribution.</p>
+<p><strong>The Question:</strong> Since the distribution of results can vary, what is the expected distance we are likely to be from that average?</p>
+<p><strong>Answer:</strong> We are interested in the <strong>volatility</strong> around the average. This is known as the <strong>standard deviation</strong>.</p>
+<p><strong>Definition:</strong> Standard deviation is the expected distance you are from the average.</p>
+<hr />
+<h2>4. Volatility: An Introduction</h2>
+<p><strong>Broader Concept:</strong> While standard deviation is a central measure, volatility is a much broader concept, addressing the fluctuation of a series itself.</p>
+<p><strong>Why Markets Are Volatile:</strong></p>
+<p>Financial markets are complex systems with:<br />
+- Diverse participants<br />
+- Different models<br />
+- Varying risk tolerances<br />
+- Different cash flow needs<br />
+- Different tax consequences</p>
+<p><strong>What Causes Price Fluctuations:</strong></p>
+<p>Market prices fluctuate because participants have different views on when to buy or sell. A significant influence on market volatility is <strong>news</strong>, which can:<br />
+- Impact participants differently<br />
+- Lead to varied decisions<br />
+- Be processed by algorithms (fast reactions to headlines)<br />
+- Be processed by professional managers (slower decisions)<br />
+- Cause others to pause and reflect</p>
+<p><strong>Key Insight:</strong> Volatility changes because financial news is not absorbed equally by different participants across different time scales.</p>
+<hr />
+<h2>5. Volatility: Measures</h2>
+<h3>5.1 Price Range</h3>
+<p><strong>Definition:</strong> The difference between the high price ("the high") and the low price ("the low") during a trading day.</p>
+<p><strong>Formula:</strong></p>
+<pre><code>Daily Price Range = Daily High Price - Daily Low Price
+</code></pre>
+<p><strong>Units:</strong> Measured in units of price (dollars, euros, etc.)</p>
+<p><strong>Terminology:</strong><br />
+- <strong>High-water mark:</strong> Highest point reached<br />
+- <strong>Low-water mark:</strong> Lowest point reached</p>
+<p><strong>Example:</strong><br />
+- Friday's high: $105, low: $99 → Price range = $6<br />
+- Monday's high: $106, low: $104 → Price range = $2</p>
+<p><strong>Conclusion:</strong> Using price range, Friday was more volatile than Monday.</p>
+<p><strong>Note:</strong> Calculating price range requires knowing the day's high and low prices, not just closing prices.</p>
+<p><strong>Trading Insight:</strong> A lucky day trader buying at the low and selling at the high would capture the full price range as profit.</p>
+<h3>5.2 Volatility Using Returns and Standard Deviation</h3>
+<p><strong>Alternative Method:</strong> Assess volatility by using returns instead of prices.</p>
+<p><strong>Process:</strong><br />
+1. Compute daily returns over a period (e.g., last 20 days)<br />
+2. Calculate the standard deviation of these returns</p>
+<p><strong>Note:</strong> To get 20 returns, you need 21 trading days (roughly one month on NYSE).</p>
+<p><strong>Interpretation:</strong><br />
+- <strong>High volatility stocks:</strong> High standard deviation of return<br />
+- <strong>Less volatile stocks:</strong> Low standard deviation of return</p>
+<p><strong>Units:</strong> When standard deviation is computed from returns, its units are in return units (percentages), offering a different perspective on volatility than price range.</p>
+<p><strong>Definition:</strong> Standard deviation is "the expected distance you are from the average."</p>
+<p><strong>Example: Standard Deviation Interpretation</strong></p>
+<p><strong>Given:</strong><br />
+- Average daily returns: 0.2%<br />
+- Standard deviation: 0.5%<br />
+- Returns are normally distributed</p>
+<p><strong>Interpretation:</strong><br />
+- 68% of returns will fall between:<br />
+  - Lower bound: 0.2% - 0.5% = -0.3%<br />
+  - Upper bound: 0.2% + 0.5% = 0.7%</p>
+<p><strong>This means:</strong> Most of the time (68% of the time), daily returns will be between -0.3% and 0.7%.</p>
+<h3>5.3 Variance</h3>
+<p><strong>Definition:</strong> Variance is the square of standard deviation.</p>
+<p><strong>Formula:</strong></p>
+<pre><code>Variance = (Standard Deviation)²
+</code></pre>
+<p><strong>Important:</strong> Do not use variance and standard deviation interchangeably, despite some people doing so.</p>
+<p><strong>Alternative Definition:</strong> Variance is "the average squared deviation from the average."</p>
+<p><strong>Units:</strong> Variance has units of "squared returns" (e.g., %²), which are harder to interpret than standard deviation.</p>
+<p><strong>Why We Square (Then Take Square Root):</strong></p>
+<p><strong>The Problem:</strong> Deviations can be:<br />
+- <strong>Positive</strong> (return above average)<br />
+- <strong>Negative</strong> (return below average)</p>
+<p><strong>The Solution:</strong> To focus on the <em>size</em> of fluctuation (volatility) rather than the sign, we need to eliminate negative and positive signs.</p>
+<p><strong>Method 1: Squaring</strong><br />
+- Squaring deviations eliminates the sign<br />
+- Variance measures "squared deviations"<br />
+- This is the "easy way" to handle signs</p>
+<p><strong>Method 2: Absolute Values</strong><br />
+- Another option, but less commonly used in finance</p>
+<p><strong>Returning to Correct Units:</strong><br />
+- To return to the "correct units" (distance), we take the square root<br />
+- This yields the standard deviation</p>
+<p><strong>Relationship:</strong></p>
+<pre><code>Standard Deviation = √Variance
+</code></pre>
+<p><strong>Standard deviation gives:</strong> "The expected distance we will be from the expected value."</p>
+<p><strong>Key Point:</strong> People discussing volatility usually refer to standard deviations because they have the same units as returns.</p>
+<p><strong>Example:</strong><br />
+- Standard deviation: 20%<br />
+- Variance: (20%)² = 4%² = 0.04</p>
+<p><strong>Important:</strong> Be conscious of which measure (standard deviation or variance) is being utilized.</p>
+<hr />
+<h2>6. Volatility Divided by Return: The Coefficient of Variation</h2>
+<h3>The Investment Decision Problem</h3>
+<p><strong>Ideal Goal:</strong> Have a lot of return for as little volatility as possible.</p>
+<p><strong>Why:</strong><br />
+- <strong>More expected return</strong> = Higher profits<br />
+- <strong>Less volatility</strong> = More likely to achieve those high profits<br />
+- <strong>Lowering returns</strong> = Reduces profits<br />
+- <strong>Raising volatility</strong> = Increases likelihood of being far below profits (to the point where they become losses)</p>
+<h3>Combining Return and Volatility</h3>
+<p><strong>Coefficient of Variation:</strong></p>
+<pre><code>Coefficient of Variation = Volatility / Return
+</code></pre>
+<p>Where:<br />
+- <strong>Volatility</strong> = numerator (standard deviation of returns)<br />
+- <strong>Return</strong> = denominator (expected or average return)</p>
+<p><strong>What This Measures:</strong> How much volatility does an investment encounter to earn a given amount of return?</p>
+<p><strong>Interpretation:</strong> You are effectively seeing how much volatility costs per unit of return. Think of it as an exchange rate: "You have to spend x amount of volatility dollars to earn y amount of return units."</p>
+<p><strong>Example: Comparing Two Stocks</strong></p>
+<p><strong>Given:</strong><br />
+- <strong>Stock A:</strong> 50% volatility per unit of return<br />
+- <strong>Stock B:</strong> 25% volatility per unit of return</p>
+<p><strong>Question:</strong> Which seems like a better investment?</p>
+<p><strong>Analysis:</strong><br />
+- For Stock A: You have to spend 50 volatility units to earn return<br />
+- For Stock B: You only have to spend 25 volatility units to earn return</p>
+<p><strong>Answer:</strong> Stock B is a bargain. You do not have to encounter as much volatility to earn the same amount of return.</p>
+<p><strong>Key Principle:</strong> The lower the coefficient of variation, the more preferable the stock is because you don't expect to face as much volatility to earn the same amount of return.</p>
+<p><strong>Important Note:</strong> This assumes:<br />
+- Good samples of data<br />
+- Data are representative of future price changes<br />
+- Calculations are done correctly</p>
+<p>All these assumptions can be questioned and perhaps even validated.</p>
+<hr />
+<h2>7. Return Divided by Volatility: Sharpe Ratio</h2>
+<h3>The Sharpe Ratio</h3>
+<p><strong>Formula:</strong></p>
+<pre><code>Sharpe Ratio = (Stock Return - Risk-Free Rate) / Volatility
+</code></pre>
+<p>Or equivalently:</p>
+<pre><code>Sharpe Ratio = Market Premium / Volatility
+</code></pre>
+<p>Where:<br />
+- <strong>Market Premium</strong> = Stock Return - Risk-Free Rate<br />
+- <strong>Volatility</strong> = Standard deviation of returns</p>
+<p><strong>Key Difference from Coefficient of Variation:</strong><br />
+- <strong>Coefficient of Variation:</strong> Volatility / Return (volatility in numerator)<br />
+- <strong>Sharpe Ratio:</strong> Return / Volatility (return in numerator, adjusted for risk-free rate)</p>
+<p><strong>Why Include Risk-Free Rate:</strong></p>
+<p>The idea combines not only return and volatility but also the fixed-income market:<br />
+- <strong>Risk-free rate</strong> = Return for the most conservative investment<br />
+- <strong>Risky stocks</strong> should yield returns in excess of the risk-free rate<br />
+- Otherwise, a rational investor would choose risk-free investments</p>
+<p><strong>Interpretation:</strong> The numerator (market premium) represents the excess return above the risk-free rate. The Sharpe Ratio measures return per unit of volatility, adjusted for the risk-free alternative.</p>
+<p><strong>Example: Comparing Stocks Using Sharpe Ratio</strong></p>
+<p><strong>Given:</strong><br />
+- <strong>Stock C:</strong> Market premium = 7%, Volatility = 10%<br />
+- <strong>Stock D:</strong> Market premium = 8%, Volatility = 12%</p>
+<p><strong>Question:</strong> Which is the preferred investment?</p>
+<p><strong>Calculation for Stock D:</strong></p>
+<pre><code>Sharpe Ratio = Market Premium / Volatility
+Sharpe Ratio = 8% / 12% = 0.67 or 67%
+</code></pre>
+<p><strong>Analysis:</strong><br />
+- Stock C has a higher return per unit of volatility (risk) than Stock D does<br />
+- Preference is for investments with a higher amount of return per unit of risk</p>
+<p><strong>Key Insight:</strong><br />
+- For "volatility units per return" (Coefficient of Variation): Lower is better<br />
+- For "return units per volatility" (Sharpe Ratio): Higher is better</p>
+<p><strong>Application:</strong> This ratio is used extensively to compare investments, even across different asset classes.</p>
+<p><strong>Key Takeaway:</strong> Return and risk encapsulate key statistical properties of financial asset performance. The next lesson will delve deeper into these statistics.</p>
+<hr />
+<h2>8. Conclusion</h2>
+<p>In this lesson, we measured returns and standard deviations. These measures tell us:<br />
+- <strong>What we expect to earn (or lose)</strong> - through returns<br />
+- <strong>How volatile the actual value can be</strong> - through standard deviation</p>
+<p><strong>Next Lesson:</strong> We will assess if these returns come from a distribution that resembles a Gaussian or normal distribution.</p>
+<hr />
+<h2>Key Formulas Summary</h2>
+<h3>Returns</h3>
+<p><strong>Arithmetic Return (basic):</strong></p>
+<pre><code>r_{t₁,t₂} = (S_{t₂} - S_{t₁}) / S_{t₁} = (S_{t₂} / S_{t₁}) - 1
+</code></pre>
+<p><strong>Arithmetic Total Return (with dividend):</strong></p>
+<pre><code>r_{t₁,t₂} = (S_{t₂} + D_u - S_{t₁}) / S_{t₁}
+</code></pre>
+<p><strong>Logarithmic Return:</strong></p>
+<pre><code>r̃_{t₁,t₂} = ln(S_{t₂} / S_{t₁})
+</code></pre>
+<p><strong>Logarithmic Return (with dividend):</strong></p>
+<pre><code>r̃_{t₁,t₂} = ln((S_{t₂} + D_u) / S_{t₁})
+</code></pre>
+<p><strong>Cumulative Return (with compounding):</strong></p>
+<pre><code>r_{0,tₙ} = Π_{i=1}^{n} (1 + r_i) - 1
+</code></pre>
+<p><strong>Cumulative Return (log returns):</strong></p>
+<pre><code>r̃_{0,tₙ} = Σ_{i=1}^{n} r̃_{t_{i-1},t_i}
+</code></pre>
+<p><strong>Cumulative Return (without compounding/rebalancing):</strong></p>
+<pre><code>R_{0,tₙ} = Σ_{i=1}^{n} r_i
+</code></pre>
+<h3>Volatility</h3>
+<p><strong>Price Range:</strong></p>
+<pre><code>Daily Price Range = Daily High Price - Daily Low Price
+</code></pre>
+<p><strong>Variance:</strong></p>
+<pre><code>Variance = (Standard Deviation)²
+</code></pre>
+<p><strong>Standard Deviation:</strong></p>
+<pre><code>Standard Deviation = √Variance
+</code></pre>
+<h3>Risk-Adjusted Metrics</h3>
+<p><strong>Coefficient of Variation:</strong></p>
+<pre><code>Coefficient of Variation = Volatility / Return
+</code></pre>
+<p><strong>Sharpe Ratio:</strong></p>
+<pre><code>Sharpe Ratio = (Stock Return - Risk-Free Rate) / Volatility
+Sharpe Ratio = Market Premium / Volatility
+</code></pre>
+<h3>Annualization</h3>
+<p><strong>Simple Annualization:</strong></p>
+<pre><code>Annualized Return = Return × (Periods per Year / Actual Periods)
+</code></pre>
+<p><strong>Compounded Annualization:</strong></p>
+<pre><code>Annualized Return = (1 + Return)^{Periods per Year / Actual Periods} - 1
+</code></pre>
+<hr />
+<h2>Practice Problems</h2>
+<p>See <code>lesson-03-practice-questions.md</code> for:<br />
+- Return calculation exercises (arithmetic and log)<br />
+- Cumulative return problems<br />
+- Volatility and standard deviation calculations<br />
+- Coefficient of variation and Sharpe ratio comparisons<br />
+- Annualization exercises</p>
+<hr />
+<h2>Next Steps</h2>
+<p>In the next lesson, we'll explore:<br />
+- Normal distribution and returns<br />
+- Statistical properties of financial returns<br />
+- Advanced risk metrics<br />
+- Portfolio-level analysis</p>

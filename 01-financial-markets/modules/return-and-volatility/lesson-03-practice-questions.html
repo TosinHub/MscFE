@@ -1,0 +1,316 @@
+<h1>Lesson 3: Measuring the Performance of Stocks and Cryptocurrencies - Practice Questions</h1>
+<h2>Arithmetic Returns</h2>
+<h3>Question 1</h3>
+<p>You buy a stock on March 1, 2024, for $80 per share. On June 15, 2024, you sell it for $95 per share. Calculate the arithmetic return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r = (S_{t₂} - S_{t₁}) / S_{t₁}
+r = ($95 - $80) / $80
+r = $15 / $80
+r = 0.1875 = 18.75%
+</code></pre>
+<hr />
+<h3>Question 2</h3>
+<p>A stock was purchased for $50 and sold for $42. Calculate the arithmetic return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r = ($42 - $50) / $50
+r = -$8 / $50
+r = -0.16 = -16%
+</code></pre>
+<p><strong>Key insight:</strong> Negative returns represent losses.</p>
+<hr />
+<h2>Total Return with Dividends</h2>
+<h3>Question 3</h3>
+<p>You buy a stock for $100. During the holding period, you receive a dividend of $3. You sell the stock for $110. Calculate:<br />
+a) The arithmetic total return<br />
+b) The dollar total return</p>
+<p><strong>Answer:</strong></p>
+<pre><code>a) Percent Total Return:
+   r = (S_{t₂} + D_u - S_{t₁}) / S_{t₁}
+   r = ($110 + $3 - $100) / $100
+   r = $13 / $100 = 13%
+
+b) Dollar Total Return:
+   Dollar Return = S_{t₂} + D_u - S_{t₁}
+   Dollar Return = $110 + $3 - $100 = $13
+</code></pre>
+<hr />
+<h3>Question 4</h3>
+<p>Calculate the net return if:<br />
+- Purchase price: $75<br />
+- Purchase commission: $1.50<br />
+- Sale price: $88<br />
+- Dividend received: $2<br />
+- Sale commission: $1.50</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Total invested = $75 + $1.50 = $76.50
+Total received = $88 + $2 - $1.50 = $88.50
+
+Net Return = (Total Received - Total Invested) / Total Invested
+Net Return = ($88.50 - $76.50) / $76.50
+Net Return = $12 / $76.50 = 0.1569 = 15.69%
+</code></pre>
+<hr />
+<h2>Logarithmic Returns</h2>
+<h3>Question 5</h3>
+<p>Using the same data as Question 1 (buy $80, sell $95), calculate the logarithmic return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r̃ = ln(S_{t₂} / S_{t₁})
+r̃ = ln($95 / $80)
+r̃ = ln(1.1875)
+r̃ = 0.1717 = 17.17%
+</code></pre>
+<p><strong>Comparison:</strong><br />
+- Arithmetic return: 18.75%<br />
+- Logarithmic return: 17.17%<br />
+- Difference: 1.58 percentage points</p>
+<hr />
+<h3>Question 6</h3>
+<p>Calculate the logarithmic return with dividend:<br />
+- Purchase price: $60<br />
+- Sale price: $72<br />
+- Dividend: $1.50</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r̃ = ln((S_{t₂} + D_u) / S_{t₁})
+r̃ = ln(($72 + $1.50) / $60)
+r̃ = ln($73.50 / $60)
+r̃ = ln(1.225)
+r̃ = 0.2033 = 20.33%
+</code></pre>
+<hr />
+<h2>Cumulative Returns</h2>
+<h3>Question 7</h3>
+<p>An investment earns the following returns over 4 periods:<br />
+- Period 1: 5%<br />
+- Period 2: -3%<br />
+- Period 3: 8%<br />
+- Period 4: 2%</p>
+<p>Calculate the cumulative return with compounding.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>r_{0,t₄} = Π_{i=1}^{4} (1 + r_i) - 1
+r_{0,t₄} = (1.05) × (0.97) × (1.08) × (1.02) - 1
+r_{0,t₄} = 1.1207 - 1
+r_{0,t₄} = 0.1207 = 12.07%
+</code></pre>
+<p><strong>Step-by-step:</strong><br />
+- After period 1: 1.05<br />
+- After period 2: 1.05 × 0.97 = 1.0185<br />
+- After period 3: 1.0185 × 1.08 = 1.09998<br />
+- After period 4: 1.09998 × 1.02 = 1.1207<br />
+- Cumulative return: 12.07%</p>
+<hr />
+<h3>Question 8</h3>
+<p>Using the same returns as Question 7, calculate the cumulative return without compounding (rebalancing).</p>
+<p><strong>Answer:</strong></p>
+<pre><code>R_{0,t₄} = Σ_{i=1}^{4} r_i
+R_{0,t₄} = 5% + (-3%) + 8% + 2%
+R_{0,t₄} = 12%
+</code></pre>
+<p><strong>Comparison:</strong><br />
+- With compounding: 12.07%<br />
+- Without compounding: 12.00%<br />
+- Difference: 0.07 percentage points</p>
+<hr />
+<h2>Annualization</h2>
+<h3>Question 9</h3>
+<p>A fund shows a return of 4% over 3 months. What is the annualized return using:<br />
+a) Simple annualization<br />
+b) Compounded annualization</p>
+<p><strong>Answer:</strong></p>
+<pre><code>a) Simple Annualization:
+   Periods per year = 12 months / 3 months = 4
+   Annualized Return = 4% × 4 = 16%
+
+b) Compounded Annualization:
+   Annualized Return = (1 + 0.04)^4 - 1
+   Annualized Return = (1.04)^4 - 1
+   Annualized Return = 1.1699 - 1 = 0.1699 = 16.99%
+</code></pre>
+<p><strong>Key insight:</strong> Compounded annualization gives a slightly higher result because it accounts for reinvestment.</p>
+<hr />
+<h3>Question 10</h3>
+<p>An investment earns 15% over 8 months. Calculate the annualized return.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Periods per year = 12 / 8 = 1.5
+
+Compounded Annualization:
+Annualized Return = (1 + 0.15)^{1.5} - 1
+Annualized Return = (1.15)^{1.5} - 1
+Annualized Return = 1.2311 - 1 = 0.2311 = 23.11%
+</code></pre>
+<hr />
+<h2>Volatility: Price Range</h2>
+<h3>Question 11</h3>
+<p>Calculate the daily price range for the following trading days:<br />
+- Monday: High = $52, Low = $48<br />
+- Tuesday: High = $54, Low = $51<br />
+- Wednesday: High = $53, Low = $50</p>
+<p>Which day was most volatile?</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Monday: $52 - $48 = $4
+Tuesday: $54 - $51 = $3
+Wednesday: $53 - $50 = $3
+</code></pre>
+<p><strong>Answer:</strong> Monday was most volatile with a $4 price range.</p>
+<hr />
+<h2>Volatility: Standard Deviation and Variance</h2>
+<h3>Question 12</h3>
+<p>Calculate the variance and standard deviation for the following daily returns:<br />
+- Day 1: 0.5%<br />
+- Day 2: -0.3%<br />
+- Day 3: 1.2%<br />
+- Day 4: -0.8%<br />
+- Day 5: 0.4%</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Step 1: Calculate mean return
+Mean = (0.5% + (-0.3%) + 1.2% + (-0.8%) + 0.4%) / 5
+Mean = 1.0% / 5 = 0.2%
+
+Step 2: Calculate squared deviations
+Day 1: (0.5% - 0.2%)² = (0.3%)² = 0.0009
+Day 2: (-0.3% - 0.2%)² = (-0.5%)² = 0.0025
+Day 3: (1.2% - 0.2%)² = (1.0%)² = 0.01
+Day 4: (-0.8% - 0.2%)² = (-1.0%)² = 0.01
+Day 5: (0.4% - 0.2%)² = (0.2%)² = 0.0004
+
+Step 3: Calculate variance (average squared deviation)
+Variance = (0.0009 + 0.0025 + 0.01 + 0.01 + 0.0004) / 5
+Variance = 0.0238 / 5 = 0.00476
+
+Step 4: Calculate standard deviation
+Standard Deviation = √Variance = √0.00476 = 0.069 = 6.9%
+</code></pre>
+<hr />
+<h3>Question 13</h3>
+<p>If the standard deviation of returns is 15%, what is the variance?</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Variance = (Standard Deviation)²
+Variance = (15%)² = 225%² = 0.0225
+</code></pre>
+<p><strong>Note:</strong> Variance units (%²) are harder to interpret than standard deviation units (%).</p>
+<hr />
+<h2>Coefficient of Variation</h2>
+<h3>Question 14</h3>
+<p>Compare two investments:<br />
+- <strong>Stock X:</strong> Expected return = 12%, Volatility = 18%<br />
+- <strong>Stock Y:</strong> Expected return = 8%, Volatility = 10%</p>
+<p>Calculate the coefficient of variation for each and determine which is preferable.</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Stock X:
+Coefficient of Variation = Volatility / Return
+CV = 18% / 12% = 1.5
+
+Stock Y:
+Coefficient of Variation = Volatility / Return
+CV = 10% / 8% = 1.25
+</code></pre>
+<p><strong>Analysis:</strong><br />
+- Stock Y has a lower coefficient of variation (1.25 vs 1.5)<br />
+- Stock Y is preferable because it requires less volatility per unit of return<br />
+- Even though Stock X has higher return, Stock Y is more efficient in terms of risk per return</p>
+<hr />
+<h2>Sharpe Ratio</h2>
+<h3>Question 15</h3>
+<p>Calculate the Sharpe Ratio for the following stocks. The risk-free rate is 3%.<br />
+- <strong>Stock A:</strong> Return = 15%, Volatility = 20%<br />
+- <strong>Stock B:</strong> Return = 12%, Volatility = 15%<br />
+- <strong>Stock C:</strong> Return = 10%, Volatility = 8%</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Stock A:
+Market Premium = 15% - 3% = 12%
+Sharpe Ratio = 12% / 20% = 0.60
+
+Stock B:
+Market Premium = 12% - 3% = 9%
+Sharpe Ratio = 9% / 15% = 0.60
+
+Stock C:
+Market Premium = 10% - 3% = 7%
+Sharpe Ratio = 7% / 8% = 0.875
+</code></pre>
+<p><strong>Analysis:</strong><br />
+- Stock C has the highest Sharpe Ratio (0.875)<br />
+- Stocks A and B have the same Sharpe Ratio (0.60)<br />
+- Stock C is the best investment on a risk-adjusted basis<br />
+- Even though Stock A has the highest return, Stock C provides the best return per unit of risk</p>
+<hr />
+<h3>Question 16</h3>
+<p>Stock D has a market premium of 8% and volatility of 12%. Stock E has a market premium of 7% and volatility of 10%. Which stock is preferred?</p>
+<p><strong>Answer:</strong></p>
+<pre><code>Stock D:
+Sharpe Ratio = 8% / 12% = 0.667
+
+Stock E:
+Sharpe Ratio = 7% / 10% = 0.70
+</code></pre>
+<p><strong>Answer:</strong> Stock E is preferred because it has a higher Sharpe Ratio (0.70 vs 0.667), meaning it provides more return per unit of volatility.</p>
+<hr />
+<h2>Comprehensive Problems</h2>
+<h3>Question 17</h3>
+<p>An investor holds a stock for one year with the following data:<br />
+- Purchase price: $100<br />
+- Sale price: $115<br />
+- Dividends received: $4 (paid quarterly, $1 each)<br />
+- Purchase commission: $2<br />
+- Sale commission: $2</p>
+<p>Calculate:<br />
+a) Gross return (ignoring commissions)<br />
+b) Net return (including commissions)<br />
+c) Logarithmic return (ignoring commissions)</p>
+<p><strong>Answer:</strong></p>
+<pre><code>a) Gross Return:
+   r = (S_{t₂} + D_u - S_{t₁}) / S_{t₁}
+   r = ($115 + $4 - $100) / $100
+   r = $19 / $100 = 19%
+
+b) Net Return:
+   Total invested = $100 + $2 = $102
+   Total received = $115 + $4 - $2 = $117
+   Net Return = ($117 - $102) / $102 = $15 / $102 = 14.71%
+
+c) Logarithmic Return:
+   r̃ = ln((S_{t₂} + D_u) / S_{t₁})
+   r̃ = ln(($115 + $4) / $100)
+   r̃ = ln(1.19) = 0.1738 = 17.38%
+</code></pre>
+<hr />
+<h3>Question 18</h3>
+<p>A portfolio has monthly returns over 6 months:<br />
+- Month 1: 2%<br />
+- Month 2: -1%<br />
+- Month 3: 3%<br />
+- Month 4: 1%<br />
+- Month 5: -2%<br />
+- Month 6: 4%</p>
+<p>Calculate:<br />
+a) Cumulative return with compounding<br />
+b) Cumulative return without compounding<br />
+c) Average monthly return<br />
+d) Annualized return (using compounded method)</p>
+<p><strong>Answer:</strong></p>
+<pre><code>a) Cumulative Return with Compounding:
+   r = (1.02) × (0.99) × (1.03) × (1.01) × (0.98) × (1.04) - 1
+   r = 1.0704 - 1 = 7.04%
+
+b) Cumulative Return without Compounding:
+   R = 2% + (-1%) + 3% + 1% + (-2%) + 4% = 7%
+
+c) Average Monthly Return:
+   Average = 7% / 6 = 1.167%
+
+d) Annualized Return:
+   Periods per year = 12 / 6 = 2
+   Annualized = (1 + 0.0704)^2 - 1
+   Annualized = (1.0704)^2 - 1 = 1.1458 - 1 = 14.58%
+</code></pre>
+<hr />
+<h2>Next Steps</h2>
+<p>After completing these practice questions, you should be able to:<br />
+- Calculate arithmetic and logarithmic returns<br />
+- Compute total returns including dividends<br />
+- Calculate cumulative returns with and without compounding<br />
+- Annualize returns over different time periods<br />
+- Calculate price range volatility<br />
+- Compute standard deviation and variance<br />
+- Calculate coefficient of variation<br />
+- Calculate and interpret Sharpe Ratio<br />
+- Compare investments using risk-adjusted metrics</p>

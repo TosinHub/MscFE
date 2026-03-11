@@ -1,0 +1,657 @@
+<p>In the previous lesson, we learned how to measure returns and volatility. In this lesson, we will explore the statistical distributions that underlie financial returns. Understanding these distributions is crucial for financial modeling, risk management, and making informed investment decisions. We'll examine whether returns follow normal distributions, how to detect departures from normality, and what implications this has for volatility measurement and risk assessment.</p>
+<hr />
+<h2>1. Evolution of Prices over Time</h2>
+<h3>1.1 Graphing Stock Prices</h3>
+<p><strong>Basic Structure:</strong><br />
+- <strong>Y-axis:</strong> Represents the price range<br />
+- <strong>X-axis:</strong> Represents a period of time (e.g., two years)<br />
+- <strong>Time series graph:</strong> Plots the security's price over time</p>
+<p><strong>Key Differences from Bond Yields:</strong><br />
+- <strong>Stock prices:</strong> Never go below zero (limited downside)<br />
+- <strong>Bond yields:</strong> Can go negative (as we saw in Module 1)</p>
+<p><strong>Example: Netflix Stock During COVID-19</strong></p>
+<p>From January 2020 to January 2022, Netflix stock exhibited significant volatility:<br />
+- <strong>Starting Price (Jan 2020):</strong> ~$330-$340<br />
+- <strong>Trough (March-April 2020):</strong> ~$300 (pandemic shock)<br />
+- <strong>Peak (November 2021):</strong> ~$690<br />
+- <strong>Ending Price (Jan 2022):</strong> ~$600-$620</p>
+<p><strong>Observations:</strong><br />
+- Volatility can be visually assessed by examining the range of prices<br />
+- High and low points over the period indicate the volatility range<br />
+- Price rallies and corrections are clearly visible in the time series</p>
+<h3>1.2 Key Questions When Analyzing Price Plots</h3>
+<p>When examining a time series plot of prices, consider:</p>
+<ol>
+<li><strong>"How high does the series go?"</strong> - Identifies maximum value (high-water mark)</li>
+<li><strong>"How low does the series go?"</strong> - Identifies minimum value (low-water mark)</li>
+<li><strong>"Does it oscillate between these two points frequently?"</strong> - Indicates volatility and frequency of price swings</li>
+<li><strong>"Does the series tend to rise or fall over time, creating a trend?"</strong> - Reveals overall direction (bull/bear market)</li>
+<li><strong>"Does there tend to be more fluctuation at one time than another?"</strong> - Suggests changing volatility over time (non-constant volatility)</li>
+<li><strong>"Does the series rise more abruptly than it falls?"</strong> - Indicates skewness or asymmetry in price movements</li>
+</ol>
+<h3>1.3 Why Stock Prices Cannot Be Normally Distributed</h3>
+<p><strong>Question:</strong> Why is it not possible for stock prices to be normally distributed?</p>
+<p><strong>Answer:</strong> A normal distribution allows for negative values, but stock prices cannot become negative. Therefore, stock prices cannot follow a normal distribution.</p>
+<p><strong>Key Insight:</strong> While prices cannot be normally distributed, <strong>returns</strong> can be, which is why we analyze return distributions rather than price distributions.</p>
+<hr />
+<h2>2. Distribution of Returns</h2>
+<h3>2.1 Converting Prices to Returns</h3>
+<p>When we convert a price series to a daily return series:</p>
+<ul>
+<li><strong>Y-axis:</strong> Now in units of return (percentages)</li>
+<li><strong>Values:</strong> Some days are positive, others are negative</li>
+<li><strong>Center:</strong> Zero is approximately the center of the distribution</li>
+</ul>
+<p><strong>Characteristics of Return Charts:</strong></p>
+<ol>
+<li><strong>More volatile:</strong> Positive returns don't always follow positive returns (and vice versa)</li>
+<li><strong>Daily returns over time:</strong> Shows what the daily return is each day</li>
+<li><strong>Different from cumulative returns:</strong> <br />
+   - Cumulative return shows overall performance from a fixed starting point<br />
+   - Daily returns show each day's return without a fixed reference</li>
+</ol>
+<h3>2.2 Time Scales and Return Frequencies</h3>
+<p><strong>Critical Consideration:</strong> Pay close attention to timescales when visualizing financial time series.</p>
+<p><strong>Range of Timescales:</strong><br />
+- <strong>Intraday:</strong> Minutes within a trading day<br />
+- <strong>Daily:</strong> Within a trading day<br />
+- <strong>Weekly/Monthly/Quarterly:</strong> Over weeks, months, or quarters<br />
+- <strong>Long-term:</strong> Over 100+ years</p>
+<p><strong>Matching Time Horizons to Return Frequencies:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time Scale</th>
+<th>Appropriate Return Frequency</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very small (minutes)</td>
+<td>Intraday returns</td>
+<td>High-frequency trading, technical details</td>
+</tr>
+<tr>
+<td>Small (daily)</td>
+<td>Daily returns</td>
+<td>Emphasizing financial properties, short-term analysis</td>
+</tr>
+<tr>
+<td>Large (years)</td>
+<td>Quarterly/Annual returns</td>
+<td>Showing larger economic cycles, long-term trends</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Principle:</strong> Match the time horizon to the type of return being analyzed.</p>
+<h3>2.3 Data Frequency Trade-offs</h3>
+<p><strong>Daily Returns:</strong><br />
+- <strong>Advantages:</strong><br />
+  - Capture trading opportunities visible only at high frequency<br />
+  - Reveal technical details and market microstructure<br />
+  - Provide many data points for statistical analysis<br />
+- <strong>Disadvantages:</strong><br />
+  - Filled with noise from idiosyncratic news<br />
+  - Technical details may not affect long-term viability<br />
+  - Can be too granular for long-term analysis</p>
+<p><strong>Monthly/Quarterly Returns:</strong><br />
+- <strong>Advantages:</strong><br />
+  - Smooth out daily noise<br />
+  - Focus on fundamental trends<br />
+  - Better for showing economic cycles<br />
+- <strong>Disadvantages:</strong><br />
+  - May miss short-term trading opportunities<br />
+  - Fewer data points for statistical analysis<br />
+  - Less responsive to immediate market changes</p>
+<p><strong>Best Practice:</strong> Start with higher frequency data (daily), then aggregate as needed. It's always easier to extend the return interval (e.g., create monthly from daily) than to truncate it (cannot create daily from monthly).</p>
+<p><strong>Example:</strong><br />
+- <strong>With daily data:</strong> Can produce daily, weekly, monthly, quarterly, annual returns<br />
+- <strong>With monthly data only:</strong> Cannot construct daily returns</p>
+<p><strong>Application in Advanced Coursework:</strong><br />
+In Econometrics and other advanced courses, you'll learn that certain time series properties exist only when using daily returns and may not appear with monthly returns.</p>
+<h3>2.4 Time Series vs. Distribution Analysis</h3>
+<p><strong>Two Ways to Analyze Data:</strong></p>
+<ol>
+<li>
+<p><strong>Time Series Analysis:</strong><br />
+   - Keeps the time order of data<br />
+   - Graphs price or return over time<br />
+   - Does NOT condense data into a distribution<br />
+   - Focuses on temporal patterns and trends</p>
+</li>
+<li>
+<p><strong>Distribution Analysis:</strong><br />
+   - Drops observation times<br />
+   - Focuses exclusively on the return values<br />
+   - Analyzes data as a sample, not a time series<br />
+   - Examines the <strong>distribution of returns</strong></p>
+</li>
+</ol>
+<p><strong>Transition:</strong> While time series plots help us understand evolution over time, distribution analysis helps us understand the statistical properties of returns, which is the focus of the remainder of this lesson.</p>
+<hr />
+<h2>3. Normal Distribution and Its Benefits</h2>
+<h3>3.1 Why Normal Distribution Matters</h3>
+<p><strong>Question:</strong> When examining the distribution of returns, we often ask: "Are they normally distributed?"</p>
+<p><strong>Answer:</strong> Normal (Gaussian) distributions offer significant advantages for financial analysis.</p>
+<h3>3.2 Advantages of Normal Distribution</h3>
+<p><strong>Key Benefit: Simplicity</strong></p>
+<p>A normal distribution is an "easily managed distribution" with a powerful advantage:</p>
+<p><strong>Data Compression:</strong><br />
+- Thousands, millions, or billions of data points can be represented by just <strong>two parameters:</strong><br />
+  1. <strong>Mean (μ)</strong> - The average or expected value<br />
+  2. <strong>Standard deviation (σ)</strong> - The measure of spread</p>
+<p><strong>Analogy:</strong><br />
+Think of it like a political system where:<br />
+- <strong>Data points</strong> = Voters (individual observations)<br />
+- <strong>Mean and standard deviation</strong> = Elected representatives<br />
+- The representatives capture the essential information about all voters</p>
+<p><strong>Mathematical Convenience:</strong><br />
+These two parameters, combined with the properties of normal distribution, allow us to easily estimate:<br />
+- <strong>Percentiles</strong> - What percentage of returns fall below a certain value<br />
+- <strong>Probabilities</strong> - The likelihood of certain outcomes<br />
+- <strong>Confidence intervals</strong> - Ranges within which returns are likely to fall</p>
+<p><strong>Applications in Finance:</strong><br />
+- <strong>Trading strategies</strong> - Estimating probability of profit/loss<br />
+- <strong>Portfolio optimization</strong> - Balancing risk and return<br />
+- <strong>Risk management</strong> - Calculating Value at Risk (VaR)</p>
+<h3>3.3 Properties of Normal Distribution (Gaussian)</h3>
+<p><strong>Standard Normal Distribution:</strong><br />
+- <strong>Mean:</strong> 0<br />
+- <strong>Standard deviation:</strong> 1<br />
+- Denoted as N(0, 1)</p>
+<p><strong>Empirical Rules (68-95-99.7 Rule):</strong></p>
+<p>For a normal distribution:<br />
+- <strong>68%</strong> of observations fall within <strong>1 standard deviation</strong> of the mean<br />
+  - Range: [μ - σ, μ + σ]<br />
+- <strong>95.5%</strong> of observations fall within <strong>2 standard deviations</strong> of the mean<br />
+  - Range: [μ - 2σ, μ + 2σ]<br />
+- <strong>99.7%</strong> of observations fall within <strong>3 standard deviations</strong> of the mean<br />
+  - Range: [μ - 3σ, μ + 3σ]</p>
+<p><strong>Power of Normal Distribution:</strong><br />
+Think of the normal distribution as a "powerful zip file" that can:<br />
+- Condense any number of data points into just two parameters (mean and standard deviation)<br />
+- Recreate percentiles and probabilities using these two parameters<br />
+- Provide a simple framework for complex data analysis</p>
+<p><strong>Example: Interpreting Returns</strong></p>
+<p>Suppose daily returns have:<br />
+- Mean (μ) = 0.2% per day<br />
+- Standard deviation (σ) = 0.5% per day</p>
+<p>Assuming normality:<br />
+- <strong>68% of days:</strong> Returns between -0.3% and 0.7%<br />
+- <strong>95.5% of days:</strong> Returns between -0.8% and 1.2%<br />
+- <strong>99.7% of days:</strong> Returns between -1.3% and 1.7%</p>
+<hr />
+<h2>4. Central Limit Theorem and Financial Reality</h2>
+<h3>4.1 The Central Limit Theorem (CLT)</h3>
+<p><strong>Statement:</strong><br />
+If random variables come from "independent and identically distributed" (i.i.d.) distributions, their sum approaches a normal (Gaussian) distribution.</p>
+<p><strong>Implications:</strong><br />
+Much of science relies on the CLT to justify assuming normal distributions for data.</p>
+<h3>4.2 Does CLT Apply to Financial Data?</h3>
+<p><strong>Critical Questions:</strong><br />
+1. Are economic, financial, and individual decision-makers' results independent and identically distributed?<br />
+2. Does a stock's behavior on Monday come from the same type of random distribution as on Tuesday, Wednesday, etc.?</p>
+<p><strong>Answer: Unfortunately, NO.</strong></p>
+<p><strong>Why CLT Doesn't Apply:</strong></p>
+<ol>
+<li>
+<p><strong>Not Independent:</strong><br />
+   - Market events are interconnected<br />
+   - News on one day affects subsequent days<br />
+   - Investor sentiment persists across days</p>
+</li>
+<li>
+<p><strong>Not Identically Distributed:</strong><br />
+   - Market conditions change over time<br />
+   - Volatility varies (sometimes high, sometimes low)<br />
+   - Economic cycles affect distribution properties</p>
+</li>
+<li>
+<p><strong>Dynamic Nature:</strong><br />
+   - Market participants learn and adapt<br />
+   - Behavior changes based on past experiences<br />
+   - Models that worked before may not work now</p>
+</li>
+</ol>
+<p><strong>Conclusion:</strong><br />
+Trading days are generally <strong>NOT</strong> independent and identically distributed. Therefore, we <strong>cannot</strong> simply assume financial data is normally distributed.</p>
+<p><strong>Solution:</strong><br />
+We must <strong>assess whether the distribution is Gaussian</strong> by checking its basic features: symmetry, kurtosis, and other statistical properties.</p>
+<hr />
+<h2>5. Are Returns Symmetric?</h2>
+<h3>5.1 Definition of Symmetry</h3>
+<p><strong>Answer:</strong> Returns are symmetric <strong>IF</strong> we assume they are normally distributed.</p>
+<p><strong>Reason:</strong> Symmetry is built into the Gaussian (normal) distribution.</p>
+<p><strong>Visual Understanding:</strong><br />
+Consider a standard normal distribution N(0, 1):<br />
+- If you place a "mirror" along the y-axis (at x = 0)<br />
+- What you see on the left side is an <strong>exact match</strong> of what you see on the right side<br />
+- This is the <strong>definition of symmetry</strong></p>
+<p><strong>Mathematical Expression:</strong><br />
+For a symmetric distribution:<br />
+- Mean = Median = Mode<br />
+- The distribution is balanced around the center</p>
+<h3>5.2 Why Symmetry Matters</h3>
+<p><strong>For Normal Distribution:</strong><br />
+- Symmetry is guaranteed<br />
+- Standard deviation is an appropriate measure of risk<br />
+- Statistical tests and confidence intervals are reliable</p>
+<p><strong>For Non-Symmetric Distributions:</strong><br />
+- Standard deviation may not accurately represent risk<br />
+- Need to consider skewness<br />
+- Different statistical approaches may be required</p>
+<hr />
+<h2>6. Skewness: Departure from Symmetry</h2>
+<h3>6.1 What is Skewness?</h3>
+<p><strong>Definition:</strong> Skewness is a property of distributions that measures asymmetry.</p>
+<p><strong>The Problem:</strong> Many distributions are <strong>NOT</strong> symmetric.</p>
+<p><strong>Three Types of Skewness:</strong></p>
+<ol>
+<li>
+<p><strong>Positively Skewed (Long Right Tail)</strong><br />
+   - Mean &gt; Median<br />
+   - Long tail extends to the right<br />
+   - More extreme positive values than negative</p>
+</li>
+<li>
+<p><strong>Symmetric (No Skew)</strong><br />
+   - Mean = Median = Mode<br />
+   - Balanced tails on both sides<br />
+   - Normal distribution exhibits this</p>
+</li>
+<li>
+<p><strong>Negatively Skewed (Long Left Tail)</strong><br />
+   - Mean &lt; Median<br />
+   - Long tail extends to the left<br />
+   - More extreme negative values than positive</p>
+</li>
+</ol>
+<h3>6.2 Implications for Financial Returns</h3>
+<p><strong>Negative Skewness in Investment Returns:</strong><br />
+A negatively skewed distribution of returns implies:<br />
+- <strong>Potentially large losses</strong> (long left tail with extreme negative returns)<br />
+- <strong>Limited large gains</strong> (shorter right tail)</p>
+<p><strong>Critical Risk Insight:</strong><br />
+If we use a <strong>symmetric distribution</strong> (like normal) to model <strong>negatively skewed returns</strong>, we will:<br />
+- <strong>Grossly underestimate loss potential</strong><br />
+- Ignore extreme values in the left tail<br />
+- Create a <strong>false sense of security</strong></p>
+<p><strong>Real-World Example:</strong><br />
+Equity markets often experience:<br />
+- <strong>"Days of panic"</strong> - Large negative drops (e.g., -5%, -10% in a day)<br />
+- <strong>Rarely corresponding large gains</strong> - Positive days rarely match the magnitude of negative days<br />
+- This creates negative skewness in return distributions</p>
+<h3>6.3 Behavioral Finance Connection</h3>
+<p><strong>Psychological Bias:</strong><br />
+Humans are "hard-wired" to:<br />
+- <strong>Remember painful events</strong> (large stock drops) more than pleasant events (large stock gains)<br />
+- <strong>Avoid painful events</strong> at greater lengths than seek equivalent gains<br />
+- This contributes to the asymmetry we observe in financial markets</p>
+<p><strong>Implication:</strong><br />
+The fear of losses (represented by negative skewness) influences investor behavior and market dynamics.</p>
+<h3>6.4 Distributions That Allow for Skewness</h3>
+<p>Financial engineers use various distributions that can capture skewness:</p>
+<ol>
+<li><strong>F distribution</strong></li>
+<li><strong>Skew normal distribution</strong></li>
+<li><strong>Log-normal distribution</strong> (used for prices, not returns)</li>
+<li><strong>Student's t-distribution</strong> (with appropriate parameters)</li>
+<li><strong>And many others</strong></li>
+</ol>
+<p><strong>Formal Tests and Measures:</strong><br />
+- Statistical tests for skewness<br />
+- Robust measures focusing on ranks instead of values<br />
+- Measures using only one side of returns (e.g., semi-variance using only negative returns)</p>
+<h3>6.5 Visual Methods for Detecting Skewness</h3>
+<p><strong>Method 1: Histogram</strong><br />
+1. Draw a histogram of the returns<br />
+2. Check if bars are equally populated on both sides of the center<br />
+3. Asymmetry indicates skewness</p>
+<p><strong>Method 2: Density Plot</strong><br />
+1. Draw a density plot (smooth curve over histogram)<br />
+2. Imagine dropping sand on each data point<br />
+3. Observe if the aggregate shape resembles a normal distribution<br />
+4. Departures from symmetry should be easy to spot</p>
+<h3>6.6 Statistical Measures of Skewness</h3>
+<p><strong>Pearson's First Skewness Coefficient:</strong></p>
+<p><strong>Formula:</strong></p>
+<pre><code>Skewness = 3 × (Mean - Median) / Standard Deviation
+</code></pre>
+<p><strong>Interpretation:</strong><br />
+- For symmetric distributions: Mean = Median → Skewness = 0<br />
+- Positive skewness: Mean &gt; Median → Skewness &gt; 0<br />
+- Negative skewness: Mean &lt; Median → Skewness &lt; 0</p>
+<p><strong>Example Calculation:</strong></p>
+<p><strong>Given:</strong><br />
+- Mean return = 0.5%<br />
+- Median return = 0.3%<br />
+- Standard deviation = 2.0%</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>Skewness = 3 × (0.5% - 0.3%) / 2.0%
+Skewness = 3 × 0.2% / 2.0%
+Skewness = 0.6 / 2.0 = 0.3
+</code></pre>
+<p><strong>Interpretation:</strong> Positive skewness of 0.3 indicates a slight right tail.</p>
+<p><strong>Sample Skewness Formula:</strong></p>
+<p>For a sample of observations x₁, x₂, ..., xₙ:</p>
+<pre><code>Skewness = [1/n × Σ(x_i - x̄)³] / [1/(n-1) × Σ(x_i - x̄)²]^(3/2)
+</code></pre>
+<p>Where:<br />
+- <code>n</code> = number of observations<br />
+- <code>x_i</code> = i-th observation<br />
+- <code>x̄</code> = sample mean<br />
+- <code>Σ</code> = summation</p>
+<p><strong>Course Focus:</strong><br />
+This course emphasizes <strong>understanding the notions</strong> of:<br />
+- Symmetric distributions<br />
+- Positively skewed distributions<br />
+- Negatively skewed distributions<br />
+- Their implications for risk</p>
+<p>Rather than detailed mathematical applications.</p>
+<h3>6.7 Skewness and Risk Measurement</h3>
+<p><strong>Critical Insight:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Distribution Type</th>
+<th>Standard Deviation as Risk Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Symmetric</strong></td>
+<td>✅ Acceptable - Standard deviation is appropriate</td>
+</tr>
+<tr>
+<td><strong>Skewed</strong></td>
+<td>❌ NOT acceptable - Standard deviation is misleading</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why?</strong></p>
+<p>For <strong>skewed distributions:</strong><br />
+- Standard deviation treats positive and negative deviations equally<br />
+- But in finance, large losses (negative tail) are more concerning than large gains<br />
+- Negative skewness means risk is <strong>underestimated</strong> if we only use standard deviation<br />
+- We need additional measures like semi-variance or tail risk metrics</p>
+<hr />
+<h2>7. Kurtosis: Peakedness and Tailedness</h2>
+<h3>7.1 What is Kurtosis?</h3>
+<p><strong>Definition:</strong> Kurtosis measures the "shape of the distribution" - specifically whether it is <strong>peaked or flat</strong>.</p>
+<p><strong>Key Insight:</strong><br />
+- <strong>Peaked distribution</strong> → Lighter tails<br />
+- <strong>Flat distribution</strong> → Heavier tails</p>
+<p><strong>Importance for Risk:</strong><br />
+The tail behavior (light vs. heavy) is crucial for assessing the <strong>risk of extreme outcomes</strong> (both positive and negative).</p>
+<h3>7.2 Sample Kurtosis Formula</h3>
+<p>For a sample of observations x₁, x₂, ..., xₙ:</p>
+<pre><code>Kurtosis = [1/n × Σ(x_i - x̄)⁴] / [1/(n-1) × Σ(x_i - x̄)²]²
+</code></pre>
+<p>Where:<br />
+- <code>n</code> = number of observations<br />
+- <code>x_i</code> = i-th observation<br />
+- <code>x̄</code> = sample mean<br />
+- <code>Σ</code> = summation from i=1 to n</p>
+<p><strong>Note:</strong> This formula measures the fourth moment normalized by the square of the second moment.</p>
+<h3>7.3 Excess Kurtosis</h3>
+<p><strong>Standard Normal Distribution:</strong><br />
+For a standard normal distribution, kurtosis ≈ <strong>3</strong>.</p>
+<p><strong>Definition:</strong><br />
+<strong>Excess Kurtosis = Kurtosis - 3</strong></p>
+<p><strong>Interpretation:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Excess Kurtosis</th>
+<th>Distribution Type</th>
+<th>Tail Behavior</th>
+<th>Risk Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>= 0</strong></td>
+<td>Normal (Mesokurtic)</td>
+<td>Normal tails</td>
+<td>Standard risk measures appropriate</td>
+</tr>
+<tr>
+<td><strong>&gt; 0</strong></td>
+<td>Leptokurtic (Heavy tails)</td>
+<td>Heavier tails than normal</td>
+<td>Higher probability of extreme outcomes</td>
+</tr>
+<tr>
+<td><strong>&lt; 0</strong></td>
+<td>Platykurtic (Light tails)</td>
+<td>Thinner tails than normal</td>
+<td>Lower probability of extreme outcomes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practical Significance:</strong></p>
+<p><strong>Positive Excess Kurtosis (Leptokurtic):</strong><br />
+- Tails are <strong>heavier</strong> than normal distribution<br />
+- Higher probability of <strong>extreme outcomes</strong> (both large gains and large losses)<br />
+- More "outliers" than expected under normality<br />
+- <strong>Important for risk:</strong> Extreme losses are more likely than normal distribution suggests</p>
+<p><strong>Negative Excess Kurtosis (Platykurtic):</strong><br />
+- Tails are <strong>thinner</strong> than normal distribution<br />
+- Lower probability of extreme outcomes<br />
+- Fewer outliers than expected<br />
+- Less risk of extreme events</p>
+<h3>7.4 Example: Excess Kurtosis Calculation</h3>
+<p><strong>Scenario:</strong> Calculate excess kurtosis for a sample of returns.</p>
+<p><strong>Given:</strong><br />
+- Sample kurtosis = 5.2<br />
+- Standard normal kurtosis = 3.0</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>Excess Kurtosis = Kurtosis - 3
+Excess Kurtosis = 5.2 - 3.0
+Excess Kurtosis = 2.2
+</code></pre>
+<p><strong>Interpretation:</strong><br />
+- Positive excess kurtosis of 2.2<br />
+- Distribution has heavier tails than normal<br />
+- Higher probability of extreme returns (both positive and negative)<br />
+- Standard deviation <strong>underestimates</strong> the risk of extreme outcomes</p>
+<h3>7.5 Kurtosis Throughout the Course</h3>
+<p><strong>Importance:</strong><br />
+Kurtosis will be discussed throughout the program, particularly in:<br />
+- <strong>Tails and risk management</strong> - Understanding tail risk<br />
+- <strong>Portfolio problems</strong> - Managing extreme outcomes<br />
+- <strong>Options pricing</strong> - Tail risk affects option values<br />
+- <strong>Value at Risk (VaR)</strong> - Extreme tail probabilities</p>
+<hr />
+<h2>8. Is Volatility Constant?</h2>
+<h3>8.1 The Question</h3>
+<p><strong>Problem:</strong> Can we assume volatility (standard deviation) is constant over time?</p>
+<p><strong>Simple Case: Single Normal Distribution</strong><br />
+- Standard deviation yields a <strong>single number</strong><br />
+- No uncertainty about the variance<br />
+- Excess kurtosis = 0</p>
+<p><strong>Complex Case: Mixture of Normal Distributions</strong></p>
+<p><strong>Scenario:</strong><br />
+Consider a distribution that is a <strong>mixture</strong> of two normal distributions:</p>
+<ul>
+<li><strong>80%</strong> of the time: Returns follow Normal(0, 1) - Mean = 0, Std Dev = 1</li>
+<li><strong>20%</strong> of the time: Returns follow Normal(0, 4) - Mean = 0, Std Dev = 4</li>
+</ul>
+<p><strong>Result:</strong><br />
+When you compute the standard deviation of this <strong>combined mixture</strong>, you get approximately <strong>2</strong>.</p>
+<p><strong>Visual Representation:</strong></p>
+<p>Figure 3 shows three curves:</p>
+<ol>
+<li>
+<p><strong>Normal(0, 1)</strong> - Blue curve<br />
+   - Narrow, peaked (standard deviation = 1)<br />
+   - Most of the time (80%)</p>
+</li>
+<li>
+<p><strong>Normal(0, 4)</strong> - Orange curve<br />
+   - Wide, flat (standard deviation = 4)<br />
+   - Some of the time (20%)</p>
+</li>
+<li>
+<p><strong>Mixture (80% - 20%)</strong> - Green curve<br />
+   - Blend of the two distributions<br />
+   - Wider than Normal(0, 1) but narrower than Normal(0, 4)<br />
+   - Effective standard deviation ≈ 2</p>
+</li>
+</ol>
+<p><strong>Key Insight:</strong><br />
+The mixture distribution appears "normal" at first glance, but has <strong>different characteristics</strong> than a single normal distribution.</p>
+<h3>8.2 Non-Constant Volatility</h3>
+<p><strong>Implication:</strong><br />
+If volatility is <strong>not constant</strong>, we have:<br />
+- <strong>Variance to the variance</strong> (variance of volatility)<br />
+- This will later be called <strong>"volatility of volatility"</strong> or <strong>"vol of vol"</strong><br />
+- Important for options pricing models</p>
+<p><strong>Excess Kurtosis in Mixture:</strong><br />
+A mixture of normal distributions typically has:<br />
+- <strong>Excess kurtosis ≈ 7-10</strong><br />
+- This indicates <strong>non-Gaussian distribution</strong><br />
+- Despite being composed of Gaussian components</p>
+<hr />
+<h2>9. Are Returns Normally Distributed?</h2>
+<h3>9.1 The Framework</h3>
+<p><strong>Ideal Scenario:</strong><br />
+If returns are normal (Gaussian):<br />
+- Jobs are "much easier"<br />
+- Mean and standard deviation are proper representatives<br />
+- Easy to make estimations of percentiles and probabilities</p>
+<p><strong>Problem Scenario:</strong><br />
+If normal distribution is <strong>inappropriate</strong>, we must:<br />
+1. Switch to a distribution that reflects skewness, kurtosis, or both<br />
+   - May involve additional modeling skills<br />
+   - Examples: Student's t-distribution, skew-t distribution<br />
+2. Use <strong>nonparametric methods</strong><br />
+   - Retain original data<br />
+   - Don't impose a distribution<br />
+   - More flexible but less mathematically tractable</p>
+<h3>9.2 Excess Kurtosis as a Quality Check</h3>
+<p><strong>Excess Kurtosis for Normal Distribution:</strong><br />
+- Normal distribution: Excess kurtosis = <strong>0</strong><br />
+- Variance is "known with certainty"<br />
+- No uncertainty about the variance</p>
+<p><strong>Excess Kurtosis for Empirical Distributions:</strong><br />
+- If excess kurtosis ≠ 0: Suggests distribution did <strong>not</strong> come from a normal distribution<br />
+- <strong>Mixture of normals:</strong> Excess kurtosis ≈ 7-10<br />
+- Indicates <strong>non-Gaussian distribution</strong></p>
+<h3>9.3 Detecting Non-Normality</h3>
+<p><strong>Criterion:</strong><br />
+An <strong>excess kurtosis significantly larger than 0</strong> means the assumption of normality is likely <strong>violated</strong>.</p>
+<p><strong>Example: Mixture of Normals</strong><br />
+- Excess kurtosis ≈ <strong>10</strong><br />
+- This <strong>high excess kurtosis</strong> indicates there is effectively a <strong>"variance to the variance"</strong><br />
+- This will be called <strong>"volatility of volatility"</strong> or <strong>"vol of vol"</strong> in options pricing</p>
+<h3>9.4 Dangers of Assuming Normality When It Doesn't Hold</h3>
+<p><strong>Consequences:</strong></p>
+<ol>
+<li>
+<p><strong>Wrong Standard Deviation:</strong><br />
+   - Failing to get the right standard deviation can mean <strong>disaster</strong><br />
+   - Misestimating risk leads to poor decisions</p>
+</li>
+<li>
+<p><strong>Wrong Percentile Estimates:</strong><br />
+   - Normal distribution assumptions give wrong estimates of percentiles<br />
+   - Value at Risk (VaR) calculations become unreliable</p>
+</li>
+<li>
+<p><strong>False Confidence:</strong><br />
+   - Creates a <strong>false sense of confidence</strong><br />
+   - Creates a <strong>very false sense of security</strong><br />
+   - Investors may take on more risk than they realize</p>
+</li>
+</ol>
+<p><strong>Lesson:</strong><br />
+Always <strong>test for normality</strong> before assuming it. Measure excess kurtosis as a diagnostic tool.</p>
+<hr />
+<h2>10. Student's t-Distribution</h2>
+<h3>10.1 Introduction</h3>
+<p><strong>Purpose:</strong> Student's t-distribution is an example of a distribution with <strong>excess kurtosis</strong> (fatter tails) compared to the normal distribution.</p>
+<p><strong>Parameter:</strong><br />
+- Characterized by <strong>degrees of freedom</strong><br />
+- Denoted as t(df), where df = degrees of freedom</p>
+<h3>10.2 Degrees of Freedom and Kurtosis</h3>
+<p><strong>Relationship:</strong><br />
+- <strong>Small degrees of freedom</strong> (e.g., df = 4) → <strong>High excess kurtosis</strong> (very fat tails)<br />
+- <strong>Large degrees of freedom</strong> (e.g., df = 30) → <strong>Low excess kurtosis</strong> (closer to normal)<br />
+- <strong>As df → ∞</strong> → t-distribution <strong>approaches normal distribution</strong></p>
+<p><strong>Practical Implication:</strong><br />
+- Use t-distribution with small df when data shows heavy tails<br />
+- Adjust df based on observed excess kurtosis</p>
+<p><strong>Application:</strong><br />
+Student's t-distribution is often used in finance when returns exhibit:<br />
+- Heavy tails (positive excess kurtosis)<br />
+- More extreme events than normal distribution predicts<br />
+- Need for more conservative risk estimates</p>
+<hr />
+<h2>11. Key Takeaways</h2>
+<h3>11.1 Distribution Analysis</h3>
+<ol>
+<li><strong>Stock prices cannot be normally distributed</strong> - They're bounded below at zero</li>
+<li><strong>Returns can be normally distributed</strong> - But often are not in practice</li>
+<li><strong>Time series vs. distribution analysis</strong> - Both provide different insights</li>
+</ol>
+<h3>11.2 Normal Distribution</h3>
+<ol>
+<li><strong>Powerful tool</strong> - Can represent complex data with just two parameters (mean, std dev)</li>
+<li><strong>Easy to work with</strong> - Simplifies percentile and probability calculations</li>
+<li><strong>May not be appropriate</strong> - Financial returns often violate normality assumptions</li>
+</ol>
+<h3>11.3 Central Limit Theorem</h3>
+<ol>
+<li><strong>Doesn't apply to finance</strong> - Returns are not i.i.d. (independent and identically distributed)</li>
+<li><strong>Must test assumptions</strong> - Cannot blindly assume normality</li>
+</ol>
+<h3>11.4 Skewness</h3>
+<ol>
+<li><strong>Measures asymmetry</strong> - Positive (right tail), negative (left tail), or symmetric</li>
+<li><strong>Critical for risk</strong> - Negative skewness indicates higher probability of large losses</li>
+<li><strong>Standard deviation inadequate</strong> - For skewed distributions, std dev doesn't fully capture risk</li>
+<li><strong>Visual detection</strong> - Histograms and density plots reveal skewness</li>
+<li><strong>Statistical measures</strong> - Pearson's coefficient or sample skewness formula</li>
+</ol>
+<h3>11.5 Kurtosis</h3>
+<ol>
+<li><strong>Measures tail behavior</strong> - Peakedness/flatness indicates tail heaviness</li>
+<li><strong>Excess kurtosis</strong> - Kurtosis minus 3 (normal distribution baseline)</li>
+<li><strong>Positive excess kurtosis</strong> - Heavier tails, more extreme outcomes</li>
+<li><strong>Quality check</strong> - Used to detect departures from normality</li>
+<li><strong>Risk implications</strong> - Heavy tails mean higher probability of extreme losses</li>
+</ol>
+<h3>11.6 Volatility</h3>
+<ol>
+<li><strong>May not be constant</strong> - Volatility can change over time</li>
+<li><strong>Mixture of normals</strong> - Can create non-constant volatility</li>
+<li><strong>Volatility of volatility</strong> - When volatility itself varies (vol of vol)</li>
+<li><strong>Critical for modeling</strong> - Non-constant volatility requires advanced models</li>
+</ol>
+<h3>11.7 Practical Implications</h3>
+<ol>
+<li><strong>Always test normality</strong> - Don't assume, measure (excess kurtosis, skewness)</li>
+<li><strong>Choose appropriate distributions</strong> - Use distributions that match observed properties</li>
+<li><strong>Consider nonparametric methods</strong> - When distributional assumptions are problematic</li>
+<li><strong>Understand limitations</strong> - False assumptions lead to wrong risk estimates</li>
+</ol>
+<hr />
+<h2>12. Practice Problems</h2>
+<p>Refer to <code>lesson-04-practice-questions.md</code> for comprehensive practice problems covering:<br />
+- Symmetry and skewness detection<br />
+- Kurtosis and excess kurtosis calculations<br />
+- Normal distribution properties<br />
+- Distribution selection for different scenarios<br />
+- Risk implications of non-normality</p>
+<hr />
+<h2>Next Steps</h2>
+<p>In future lessons and modules, you'll learn:<br />
+- Advanced volatility models (GARCH, etc.)<br />
+- Option pricing with non-normal distributions<br />
+- Value at Risk (VaR) calculations<br />
+- Portfolio optimization considering skewness and kurtosis<br />
+- Risk management techniques for heavy-tailed distributions</p>
+<hr />
+<p><strong>End of Lesson 4 Study Guide</strong></p>

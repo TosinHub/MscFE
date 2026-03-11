@@ -1,0 +1,199 @@
+<p>Lesson 1 covered the basics of options: calls, puts, premiums, payoffs, and factors such as underlying price, strike, time to expiration, risk-free rate, dividend yield, and volatility. This lesson goes deeper into <strong>leverage</strong> and <strong>nonlinearity</strong>: how borrowing amplifies returns (and losses), how options provide leverage without borrowing, and how option payoffs are nonlinear. We also introduce <strong>straddles</strong> (betting on volatility rather than direction) and the three factors—direction, timing, and strike—that determine option success.</p>
+<hr />
+<h2>1. Leverage</h2>
+<h3>1.1 Definition</h3>
+<p><strong>Leverage</strong> is borrowing capital to invest more than your cash on hand, with the expectation that the return on the invested capital will exceed the borrowing rate. It is sometimes described as a "double bet": you bet on the asset and on being able to repay the loan.</p>
+<h3>1.2 Buying Stock with Cash (Unleveraged)</h3>
+<p><strong>Scenario:</strong> You buy 100 shares at $500 per share.</p>
+<ul>
+<li><strong>Investment:</strong> 100 × $500 = <strong>$50,000</strong> (all cash).</li>
+<li><strong>Return:</strong> If the stock earns 10%, profit = $50,000 × 10% = <strong>$5,000</strong>.</li>
+<li><strong>Key:</strong> No debt; returns are not magnified. This is <strong>unleveraged</strong> and requires full upfront capital.</li>
+</ul>
+<h3>1.3 Buying Stock with Financing (Leveraged)</h3>
+<p><strong>Scenario:</strong> You invest $100,000 in stock: $50,000 cash and $50,000 borrowed.</p>
+<ul>
+<li><strong>Assumption:</strong> Stock rises 10% overnight; financing cost is negligible.</li>
+<li><strong>Raw return:</strong> 10% on $100,000 = <strong>$10,000</strong> profit.</li>
+<li><strong>Your initial outlay:</strong> $50,000 (cash only).</li>
+<li><strong>Leveraged return:</strong> $10,000 / $50,000 = <strong>20%</strong> on your cash.</li>
+</ul>
+<p><strong>Insight:</strong> With 2:1 leverage (equal cash and borrowed funds), a 10% raw return becomes a 20% return on your investment. Leverage <strong>doubles</strong> the return when you borrow half the total.</p>
+<p><strong>Formula for leveraged return:</strong></p>
+<pre><code>leveraged return = (amount invested + amount borrowed) / amount invested × raw return (%)
+
+leveraged return = (50,000 + 50,000) / 50,000 × 10 = 2 × 10 = 20%
+</code></pre>
+<h3>1.4 Higher Leverage Example</h3>
+<p><strong>Scenario:</strong> You put down <strong>$25,000</strong> and borrow <strong>$25,000</strong> for a total investment of <strong>$50,000</strong>. Raw return is 10%.</p>
+<ul>
+<li>Profit = $50,000 × 10% = <strong>$5,000</strong>.</li>
+<li>Leveraged return = $5,000 / $25,000 = <strong>20%</strong> (again 2:1 leverage doubles the 10% return).</li>
+<li><strong>Takeaway:</strong> Only $25,000 was needed to earn $5,000, instead of the full $50,000.</li>
+</ul>
+<h3>1.5 Practice-Style Example: 5% Down</h3>
+<p><strong>Problem:</strong> Suppose you put down only <strong>5%</strong> of the cost: $5,000 cash and borrow $95,000 (total $100,000). What is the leveraged return if the raw return is 10%?</p>
+<p><strong>Calculation:</strong></p>
+<pre><code>leveraged return = (5,000 + 95,000) / 5,000 × 10 = 100,000 / 5,000 × 10 = 20 × 10 = 200%
+</code></pre>
+<p>So a 10% raw return becomes a <strong>200%</strong> return on your $5,000 (20:1 leverage). Profit = $100,000 × 10% = $10,000 on $5,000 invested.</p>
+<h3>1.6 Financing Costs</h3>
+<p>In practice, you pay <strong>interest</strong> on borrowed funds. In these examples we assume returns happen quickly so financing cost is ignored. A sound investment’s return should exceed the borrowing rate; otherwise leverage can reduce net return or amplify losses.</p>
+<hr />
+<h2>2. Leverage: Downside (Pessimistic Scenarios)</h2>
+<h3>2.1 Leverage Amplifies Losses</h3>
+<p>Leverage is <strong>indifferent to direction</strong>: it multiplies both gains and losses. If the raw return is <strong>negative</strong>, the leveraged return is <strong>more negative</strong>.</p>
+<h3>2.2 Example: 2:1 Leverage, −10% Raw Return</h3>
+<p><strong>Scenario:</strong> $50,000 cash + $50,000 borrowed = $100,000 invested. Stock <strong>drops 10%</strong>.</p>
+<ul>
+<li><strong>Raw return:</strong> −10%.</li>
+<li><strong>Leveraged return:</strong> (50,000 + 50,000) / 50,000 × (−10) = <strong>2 × (−10) = −20%</strong>.</li>
+<li><strong>Dollar loss:</strong> $100,000 × 10% = $10,000 (on $50,000 invested → −20%).</li>
+</ul>
+<h3>2.3 Example: 20:1 Leverage, −10% Raw Return</h3>
+<p><strong>Scenario:</strong> $5,000 cash + $95,000 borrowed = $100,000 invested. Stock drops 10%.</p>
+<ul>
+<li><strong>Loss:</strong> $100,000 × 10% = <strong>$10,000</strong>.</li>
+<li><strong>Leveraged return:</strong> (5,000 + 95,000) / 5,000 × (−10) = <strong>20 × (−10) = −200%</strong>.</li>
+<li><strong>Interpretation:</strong> You lose $10,000 on a $5,000 investment; you have lost <strong>more than your initial capital</strong> (and may owe the lender). This illustrates why regulation limits leverage and why lenders restrict leverage based on portfolio size, experience, and volatility.</li>
+</ul>
+<h3>2.4 Recap</h3>
+<ul>
+<li><strong>Leverage</strong> = raw return × (total investment / your investment).</li>
+<li>It is a <strong>multiplier</strong> and works the same for positive and negative returns.</li>
+<li><strong>Overleveraging</strong> can lead to catastrophic losses; prudent lenders and regulators cap leverage.</li>
+</ul>
+<hr />
+<h2>3. Buying Options: Inherent Leverage</h2>
+<h3>3.1 Options Must Be Paid in Full</h3>
+<p>Options must be bought <strong>fully with cash</strong>; they <strong>cannot</strong> be purchased on margin (unlike stocks). So option leverage does <strong>not</strong> come from borrowing.</p>
+<h3>3.2 Conversion Factor</h3>
+<p>Options provide leverage through a <strong>conversion factor</strong>:</p>
+<ul>
+<li>For <strong>equity options</strong>, one option contract typically controls <strong>100 shares</strong> of stock.</li>
+<li>A <strong>$1</strong> move in the stock price can change the option’s value by roughly <strong>$100</strong> (per contract), depending on moneyness and other factors.</li>
+<li>So a small move in the stock can produce a <strong>large percentage move</strong> in the option’s value.</li>
+</ul>
+<h3>3.3 Comparison</h3>
+<ul>
+<li><strong>Buying stock on margin:</strong> You borrow to buy more shares; leverage comes from <strong>debt</strong>.</li>
+<li><strong>Buying options:</strong> You pay the full premium; leverage comes from the <strong>conversion factor</strong> (e.g., 1 option → 100 shares) and from the <strong>nonlinear</strong> payoff (small premium, large potential payoff if right).</li>
+</ul>
+<p>Options can gain (or lose) <strong>100% or more</strong> in value, so they offer <strong>more leverage</strong> than typical margin on stocks. Leverage is <strong>inherent</strong> to the option.</p>
+<hr />
+<h2>4. Stocks or Options?</h2>
+<h3>4.1 Three Strategies When Bullish</h3>
+<p>If you are <strong>bullish</strong> on a stock, you can:</p>
+<ol>
+<li><strong>Buy the stock with cash</strong> (unleveraged).</li>
+<li><strong>Buy the stock with financing</strong> (leveraged: cash + borrowed funds).</li>
+<li><strong>Buy a call option</strong> (leveraged via conversion factor and optionality).</li>
+</ol>
+<h3>4.2 Same Time Horizon, Same Raw Move</h3>
+<p>Suppose you expect the stock to rise <strong>10% in one month</strong>.</p>
+<ul>
+<li><strong>Unleveraged stock:</strong> 10% return on capital.</li>
+<li><strong>Leveraged stock (e.g., 2:1):</strong> 20% return on your cash (minus borrowing cost).</li>
+<li><strong>Call option:</strong> Return depends on strike, premium, and how much the stock moves; can be much higher than 10% (or −100% if wrong).</li>
+</ul>
+<h3>4.3 When the Time Horizon Is Wrong</h3>
+<p><strong>Scenario:</strong> You expected the 10% move <strong>within 1 month</strong>, but it actually happens in <strong>1 month and 2 days</strong>.</p>
+<ul>
+<li><strong>Stocks (unleveraged and leveraged):</strong> The underlying has <strong>no expiration</strong>. You still earn the same return (or leveraged return); the only extra cost for leveraged stock is a bit more interest for two extra days. The double-digit leveraged return usually more than compensates for the extra interest.</li>
+<li><strong>Option:</strong> If the option <strong>expires in 1 month</strong>, it may have <strong>expired before</strong> the move. If it expired <strong>out of the money</strong>, it expires <strong>worthless</strong> and you lose <strong>100%</strong> of the premium.</li>
+</ul>
+<p><strong>Takeaway:</strong> Options require you to get <strong>timing</strong> right; stocks do not have an expiration. Getting the direction right but the timing wrong can turn an option into a total loss.</p>
+<h3>4.4 Complexity of Options: Strikes and Expirations</h3>
+<p>For a given stock (e.g., <strong>Meta</strong>, $200 per share):</p>
+<ul>
+<li><strong>Strikes:</strong> Many strikes at intervals (e.g., $2.50) around $200: $195, $197.50, $200, $202.50, $205, $207.50, $210, etc.—often <strong>over twenty</strong> strikes.</li>
+<li><strong>Expirations:</strong> This month, one month out, two months, three months, and so on.</li>
+<li><strong>Combination:</strong> Calls and puts × strikes × expirations can easily give <strong>over 100</strong> options on one stock.</li>
+</ul>
+<p>So the question is: <strong>Which option do you choose?</strong></p>
+<h3>4.5 Three Factors for Profitable Options Trading</h3>
+<p>To make money with options, you typically need to get <strong>three things</strong> right:</p>
+<ol>
+<li><strong>Direction:</strong> Call if you expect the price to go <strong>up</strong>, put if you expect it to go <strong>down</strong>.</li>
+<li><strong>Timing:</strong> The stock must move in your favor <strong>before</strong> (or by) expiration. If it moves too slowly, the option can expire worthless.</li>
+<li><strong>Strike:</strong> The stock must move <strong>far enough</strong> to be in the money. For a call, the final price must be <strong>above</strong> the strike.</li>
+</ol>
+<p><strong>Example:</strong> You buy a 1‑month call, stock at $200, strike $210. If the final stock price is <strong>$209</strong>, the option expires <strong>worthless</strong> ($209 &lt; $210). Choosing a lower strike (e.g., $205 or $207.50) would have produced a profit. <strong>Direction</strong> and <strong>timing</strong> were right, but <strong>strike</strong> was too high.</p>
+<p><strong>No partial credit:</strong> Getting only two of the three (direction, timing, strike) right can still mean the option expires <strong>out of the money</strong>.</p>
+<hr />
+<h2>5. Option Payoff: Nonlinear</h2>
+<h3>5.1 Linear vs Nonlinear</h3>
+<ul>
+<li><strong>Stocks and futures:</strong> Payoffs are <strong>linear</strong> in the price (e.g., $1 move in stock → $1 per share).</li>
+<li><strong>Bonds:</strong> Value has a <strong>convex</strong> relationship with interest rates.</li>
+<li><strong>Options:</strong> Payoffs are <strong>nonlinear</strong>—often described as <strong>“hockey stick”</strong> shapes.</li>
+</ul>
+<h3>5.2 Call Option Payoff Shape</h3>
+<p>For a <strong>European call</strong> at expiration:</p>
+<ul>
+<li><strong>Left side (flat):</strong> When stock price <strong>S_T ≤ K</strong>, payoff = <strong>0</strong>. This flat segment runs from 0 up to K.</li>
+<li><strong>Right side (upward slope):</strong> When <strong>S_T &gt; K</strong>, payoff = <strong>S_T − K</strong>, so the line slopes up with slope 1 from K to infinity.</li>
+<li><strong>At the money:</strong> When S_T = K, payoff = 0.</li>
+</ul>
+<p>So the payoff is <strong>zero</strong> until the strike, then <strong>increases linearly</strong> above the strike. The <strong>strike (K)</strong> is the “line in the sand”: only when the stock <strong>exceeds</strong> K does the call have a positive payoff.</p>
+<p>Although each segment (flat and sloping) is linear, the <strong>combination</strong> is <strong>nonlinear</strong> (a kink at K).</p>
+<h3>5.3 Intrinsic Value</h3>
+<p><strong>Intrinsic value</strong> is the option’s payoff <strong>as if it could be exercised now</strong> (with current price S, not necessarily at expiration).</p>
+<ul>
+<li><strong>Call:</strong> Intrinsic value = max{S − K, 0}. Zero when S ≤ K; positive when S &gt; K.</li>
+<li><strong>Put:</strong> Intrinsic value = max{K − S, 0}.</li>
+</ul>
+<p>Three equivalent ways to say the same thing for a call when S &lt; K:</p>
+<ol>
+<li>The option has <strong>no intrinsic value</strong>.</li>
+<li>The option is <strong>out of the money (OTM)</strong>.</li>
+<li>If expiration were <strong>immediate</strong>, the option would <strong>expire worthless</strong>.</li>
+</ol>
+<hr />
+<h2>6. Direction of Stock vs Volatility: Straddle</h2>
+<h3>6.1 Long Volatility (Straddle)</h3>
+<p>If you want to profit from <strong>volatility</strong> rather than <strong>direction</strong>, you can be <strong>long volatility</strong>:</p>
+<ul>
+<li><strong>Idea:</strong> You expect a <strong>large move</strong> in the stock, but you are <strong>uncertain</strong> whether it will go up or down.</li>
+<li><strong>If price drops:</strong> A <strong>put</strong> is in the money.</li>
+<li><strong>If price rises:</strong> A <strong>call</strong> is in the money.</li>
+<li><strong>Note:</strong> Both cannot be in the money at the same time at expiration (either S_T &gt; K or S_T &lt; K or S_T = K).</li>
+</ul>
+<p>A <strong>straddle</strong> is one way to implement this:</p>
+<ul>
+<li><strong>Long straddle:</strong> Buy <strong>one call</strong> and <strong>one put</strong> at the <strong>same strike</strong> and <strong>same expiration</strong>.</li>
+<li>You pay <strong>two premiums</strong> (call + put).</li>
+<li>To make a <strong>net profit</strong>, the stock must move a <strong>considerable distance</strong> away from the strike so that the payoff from one option <strong>covers the cost of both premiums</strong>.</li>
+<li>A trader who buys a straddle is <strong>long volatility</strong> and profits if volatility (and the size of the move) increases.</li>
+</ul>
+<h3>6.2 Short Volatility (Short Straddle)</h3>
+<p><strong>Short volatility</strong> is for when you believe volatility will <strong>decrease</strong> (price will <strong>not</strong> move much):</p>
+<ul>
+<li><strong>Strategy:</strong> <strong>Sell</strong> a call and <strong>sell</strong> a put at the <strong>same strike</strong> (short straddle).</li>
+<li><strong>Profit:</strong> When the stock price <strong>stays near</strong> the strike at expiration; you keep <strong>both premiums</strong> (maximum profit = call premium + put premium).</li>
+<li><strong>Risk:</strong> If the stock moves <strong>far enough</strong> in either direction, one of the options can go <strong>deep in the money</strong> and you can lose money. <strong>Hedging</strong> is important when selling options.</li>
+</ul>
+<h3>6.3 Straddle P&amp;L Diagram</h3>
+<p>For a <strong>long straddle</strong> (long call + long put, same strike K):</p>
+<ul>
+<li><strong>Combined P&amp;L</strong> = (call payoff − call premium) + (put payoff − put premium).</li>
+<li><strong>Maximum loss:</strong> Occurs when <strong>S_T = K</strong> (at the money). Both options expire worthless; you lose <strong>both premiums</strong>. So max loss = call premium + put premium (e.g., about −4 to −5 in the diagram if each premium is ~2).</li>
+<li><strong>Break-even:</strong> There are <strong>two</strong> break-even points:</li>
+<li><strong>Upper:</strong> S_T = K + (call premium + put premium). Above this, the call’s profit exceeds total premium cost.</li>
+<li><strong>Lower:</strong> S_T = K − (call premium + put premium). Below this, the put’s profit exceeds total premium cost.</li>
+<li><strong>Shape:</strong> The combined P&amp;L forms a <strong>V</strong>: minimum at the strike, profit when the stock moves sufficiently up or down.</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ol>
+<li><strong>Leverage</strong> = borrowing to invest more; leveraged return = (invested + borrowed) / invested × raw return (%). It amplifies both gains and losses.</li>
+<li><strong>Unleveraged</strong> stock: full capital, no magnification. <strong>Leveraged</strong> stock: margin/borrowing doubles or multiplies return (and risk).</li>
+<li><strong>Options</strong> are bought <strong>fully with cash</strong> (no margin on the option itself) but have <strong>inherent leverage</strong> via the <strong>conversion factor</strong> (e.g., 1 option = 100 shares) and nonlinear payoffs.</li>
+<li><strong>Stocks vs options:</strong> Stocks have no expiration; options do. Getting <strong>direction</strong> right but <strong>timing</strong> wrong can make an option expire worthless (−100%).</li>
+<li><strong>Three factors</strong> for options: <strong>direction</strong>, <strong>timing</strong>, <strong>strike</strong>. Missing one (e.g., strike too high) can mean no profit.</li>
+<li><strong>Option payoffs</strong> are <strong>nonlinear</strong> (hockey stick): flat below/at strike, then sloping. <strong>Intrinsic value</strong> = payoff if exercisable now.</li>
+<li><strong>Long straddle</strong> (long call + long put, same K): long volatility; profit if the stock moves a lot either way; max loss at S_T = K (both premiums). <strong>Short straddle</strong>: short volatility; max profit when price stays near K; risk of large loss if price moves far.</li>
+</ol>
+<hr />
+<h2>Next Lesson</h2>
+<p>The next lesson will extend these ideas to more option strategies and applications of leverage and nonlinearity.</p>
