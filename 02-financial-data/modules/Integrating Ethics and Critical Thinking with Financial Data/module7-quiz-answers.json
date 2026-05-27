@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "title": "Module 7 — Integrating Ethics & Critical Thinking / Financial Data methods — quiz answer key",
+    "course": "MScFE / Financial Data",
+    "topic": "Climate data, NetCDF, normalization, sparse matrices, modeling methods, climate projections",
+    "note": "MCQ bank with answer key. correct_option_index is 0-based (A=0, B=1, …)."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "topic": "GARCH and neural networks",
+      "question": "When combining GARCH with neural networks, what would be the most effective approach?",
+      "options": [
+        "Use only GARCH for all predictions",
+        "Replace GARCH completely with neural networks",
+        "Apply neural networks first, then GARCH",
+        "Use GARCH for volatility forecasting and neural networks for pattern recognition"
+      ],
+      "correct_option_index": 3,
+      "correct_option_label": "D",
+      "answer": "Use GARCH for volatility forecasting and neural networks for pattern recognition"
+    },
+    {
+      "id": 2,
+      "topic": "NetCDF4",
+      "question": "Why is NetCDF4 considered a self-describing data format?",
+      "options": [
+        "It automatically generates data documentation",
+        "It contains both the data and its metadata including attributes information",
+        "It provides data analysis tools",
+        "It creates its own data categories"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "It contains both the data and its metadata including attributes information"
+    },
+    {
+      "id": 3,
+      "topic": "HFT missing data",
+      "question": "How would you design a data cleaning pipeline for handling missing values in high-frequency trading data?",
+      "options": [
+        "Simply delete all rows with missing values",
+        "Implement a hierarchical approach using forward fill, interpolation, and statistical imputation.",
+        "Use mean imputation for all missing values.",
+        "Replace missing values with zeros."
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Implement a hierarchical approach using forward fill, interpolation, and statistical imputation."
+    },
+    {
+      "id": 4,
+      "topic": "Adjusted closing price",
+      "question": "How would you calculate the adjusted closing price given a 2-for-1 stock split and a $1 dividend?",
+      "options": [
+        "Multiply the closing price by 2 and add the dividend.",
+        "Divide the closing price by 2 and subtract the dividend.",
+        "Only divide the closing price by 2.",
+        "Only subtract the dividend."
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Divide the closing price by 2 and subtract the dividend."
+    },
+    {
+      "id": 5,
+      "topic": "CSR sparse storage",
+      "question": "If a sparse matrix has 100 elements with 80% zeros, how many values need to be stored in CSR format?",
+      "options": ["25", "15", "20", "30"],
+      "correct_option_index": 2,
+      "correct_option_label": "C",
+      "answer": "20"
+    },
+    {
+      "id": 6,
+      "topic": "Normalization choice",
+      "question": "What factors should be considered when choosing between different normalization methods?",
+      "options": [
+        "Just the presence of outliers",
+        "Only the data distribution",
+        "Data distribution, presence of outliers, and intended analysis method",
+        "Only the sample size"
+      ],
+      "correct_option_index": 2,
+      "correct_option_label": "C",
+      "answer": "Data distribution, presence of outliers, and intended analysis method"
+    },
+    {
+      "id": 7,
+      "topic": "Model risk",
+      "question": "How would you analyze the impact of model risk in a financial engineering context?",
+      "options": [
+        "By comparing with benchmark indices",
+        "By stress testing the model under various market conditions and comparing with historical crises",
+        "By checking code syntax only",
+        "By looking at average model performance"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "By stress testing the model under various market conditions and comparing with historical crises"
+    },
+    {
+      "id": 8,
+      "topic": "Climate projections",
+      "question": "What is the most effective approach to generating reliable climate projections?",
+      "options": [
+        "Using multiple GCMs with various climate scenarios and averaging their outputs",
+        "Using a single highly accurate GCM",
+        "Relying solely on historical data patterns",
+        "Using only the most extreme RCP scenario"
+      ],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "Using multiple GCMs with various climate scenarios and averaging their outputs"
+    },
+    {
+      "id": 9,
+      "topic": "Derivative pricing",
+      "question": "Which simulation approach would be most appropriate for pricing a complex derivative without a closed-form solution?",
+      "options": [
+        "Monte Carlo simulation",
+        "Simple linear interpolation",
+        "Historical simulation only",
+        "Agent-based modeling"
+      ],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "Monte Carlo simulation"
+    },
+    {
+      "id": 10,
+      "topic": "VWAP",
+      "question": "What transformation would you apply to create a volume-weighted average price (VWAP)?",
+      "options": [
+        "Sum of Price times Sum of Volume",
+        "Sum of (Price × Volume) divided by Total Volume",
+        "Median of Price weighted by Volume",
+        "Average of Price divided by Volume"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Sum of (Price × Volume) divided by Total Volume"
+    },
+    {
+      "id": 11,
+      "topic": "Z-score",
+      "question": "For a dataset with mean = 15, standard deviation = 3, and x = 21, what is the z-score?",
+      "options": ["2", "1.5", "2.5", "1"],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "2"
+    },
+    {
+      "id": 12,
+      "topic": "Climate normalization",
+      "question": "Which approach would best integrate multiple normalization methods for a climate dataset?",
+      "options": [
+        "Use the average of all methods",
+        "Select specific methods based on each variable's characteristics",
+        "Randomly assign methods to variables",
+        "Apply all methods sequentially"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Select specific methods based on each variable's characteristics"
+    },
+    {
+      "id": 13,
+      "topic": "Financial model debugging",
+      "question": "What approach would you take to implement a robust debugging system for a financial model?",
+      "options": [
+        "Compare with other models only",
+        "Implement systematic checks for financial constraints and mathematical consistency",
+        "Add print statements throughout the code",
+        "Run the model multiple times"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Implement systematic checks for financial constraints and mathematical consistency"
+    },
+    {
+      "id": 14,
+      "topic": "PRISM climate data",
+      "question": "According to 'Introduction to Climate Data and Climate Models', which feature uniquely distinguishes PRISM climate data from other climate datasets?",
+      "options": [
+        "It provides global coverage at high resolution",
+        "It updates data in real-time",
+        "It only uses satellite data for measurements",
+        "It incorporates expert knowledge of climate patterns such as rain shadows coastal effects and orographic lift"
+      ],
+      "correct_option_index": 3,
+      "correct_option_label": "D",
+      "answer": "It incorporates expert knowledge of climate patterns such as rain shadows coastal effects and orographic lift"
+    },
+    {
+      "id": 15,
+      "topic": "Monte Carlo vs agent-based modeling",
+      "question": "What is the key difference between Monte Carlo simulation and Agent-Based Modeling in financial markets?",
+      "options": [
+        "MC uses predefined distributions while ABM emerges from agent interactions",
+        "MC is always more accurate than ABM",
+        "ABM can only model simple systems",
+        "MC requires more computational power"
+      ],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "MC uses predefined distributions while ABM emerges from agent interactions"
+    },
+    {
+      "id": 16,
+      "topic": "Robust scaling",
+      "question": "If a matrix has IQR = 4 and median = 10, what is the robust scaled value for x = 18?",
+      "options": ["2.5", "2", "1.5", "3"],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "2"
+    }
+  ]
+}

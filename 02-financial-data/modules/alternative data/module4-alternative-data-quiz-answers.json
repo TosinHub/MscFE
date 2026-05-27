@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Module 4 (Alternative Data) — quiz answer key",
+    "course": "MScFE / Financial Data",
+    "topic": "Alternative Data",
+    "note": "Answer key verified 100% against course assessment. Options use 0-based correct_option_index."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "topic": "StockTwits vs traditional data",
+      "question": "How does StockTwits fundamentally differ from traditional financial data sources?",
+      "options": [
+        "It publishes regulatory filings",
+        "It provides official company financial statements",
+        "It offers direct access to market trading data",
+        "It's a social platform specifically designed for real-time financial discussions using cashtags"
+      ],
+      "correct_option_index": 3,
+      "correct_option_label": "D",
+      "answer": "It's a social platform specifically designed for real-time financial discussions using cashtags"
+    },
+    {
+      "id": 2,
+      "topic": "Definitions of social media",
+      "question": "What distinguishes Cambridge Dictionary's definition of social media from other definitions presented?",
+      "options": [
+        "Its emphasis on content sharing",
+        "Its emphasis on technological platforms over social aspects",
+        "Its focus on user interactions",
+        "Its description of community building"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Its emphasis on technological platforms over social aspects"
+    },
+    {
+      "id": 3,
+      "topic": "NER and TF-IDF",
+      "question": "How does Named Entity Recognition enhance TF-IDF analysis in financial contexts?",
+      "options": [
+        "It identifies specific companies and relationships",
+        "It improves calculation speed",
+        "It reduces preprocessing requirements",
+        "It simplifies document normalization"
+      ],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "It identifies specific companies and relationships"
+    },
+    {
+      "id": 4,
+      "topic": "TruncatedSVD / LSA",
+      "question": "How does the choice of n_components in TruncatedSVD affect LSA analysis?",
+      "options": [
+        "The number of components has no effect on the analysis",
+        "The optimal number balances dimensionality reduction with information preservation",
+        "More components always lead to better results",
+        "Fewer components always provide clearer insights"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "The optimal number balances dimensionality reduction with information preservation"
+    },
+    {
+      "id": 5,
+      "topic": "IDF",
+      "question": "Given a term that appears in 5 out of 100 documents, calculate its IDF value using natural logarithm.",
+      "options": ["3.912", "-2.996", "3.219", "2.996"],
+      "correct_option_index": 3,
+      "correct_option_label": "D",
+      "answer": "2.996"
+    },
+    {
+      "id": 6,
+      "topic": "Manhattan distance",
+      "question": "Calculate the Manhattan distance between vectors P = [1 0 2] and Q = [-1 1 0].",
+      "options": ["6", "3", "4", "5"],
+      "correct_option_index": 3,
+      "correct_option_label": "D",
+      "answer": "5"
+    },
+    {
+      "id": 7,
+      "topic": "Ensemble methods (Jin-Xian et al.)",
+      "question": "According to Jin-Xian et al, what is the main advantage of using ensemble methods in stock prediction models?",
+      "options": [
+        "They eliminate the need for preprocessing",
+        "They combine multiple classifiers to improve generalization and reduce overfitting",
+        "They process data faster than single models",
+        "They require less training data"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "They combine multiple classifiers to improve generalization and reduce overfitting"
+    },
+    {
+      "id": 8,
+      "topic": "Social media and markets",
+      "question": "What fundamental characteristic of social media data makes it particularly valuable for financial market analysis?",
+      "options": [
+        "From social media one can retrieve financial data as well, therefore investors do not have to pay for APIs and platforms like Bloomberg.",
+        "Its ability to capture real-time market sentiment through spontaneous user interactions",
+        "Social media data are filled with wisdom of the markets",
+        "People collectively seem to predict the price direction"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Its ability to capture real-time market sentiment through spontaneous user interactions"
+    },
+    {
+      "id": 9,
+      "topic": "Spearman correlation",
+      "question": "How would Spearman correlation be most effectively applied in market analysis?",
+      "options": [
+        "For identifying monotonic relationships in price movements",
+        "For text similarity measurement",
+        "For sentiment analysis",
+        "For document classification"
+      ],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "For identifying monotonic relationships in price movements"
+    },
+    {
+      "id": 10,
+      "topic": "Google Trends normalization",
+      "question": "Why is normalization important when analyzing Google Trends data?",
+      "options": [
+        "It makes the data more accurate",
+        "It allows for meaningful comparison of search terms across different time periods",
+        "It removes all seasonal patterns",
+        "It eliminates the need for data preprocessing"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "It allows for meaningful comparison of search terms across different time periods"
+    },
+    {
+      "id": 11,
+      "topic": "Cosine similarity (LSA coordinates)",
+      "question": "If two terms have LSA coordinates of (0.5, 0.3) and (0.4, 0.2) respectively, what is their cosine similarity? (use natural log)",
+      "options": ["0.582", "0.997", "0.897", "0.677"],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "0.997"
+    },
+    {
+      "id": 12,
+      "topic": "Cosine similarity (returns)",
+      "question": "For two stocks with daily returns [0.02 -0.01 0.03] and [0.03 0.01 0.02], calculate their cosine similarity.",
+      "options": ["0.65", "0.79", "0.86", "0.97"],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "0.79"
+    },
+    {
+      "id": 13,
+      "topic": "Taborda et al. (SA-MAIS)",
+      "question": "According to Taborda et al (SA-MAIS), how does sector-specific tweet distribution impact financial sentiment analysis?",
+      "options": [
+        "It determines market trading hours",
+        "It shows which sectors are more profitable",
+        "It only matters for technology companies",
+        "It reveals how sentiment patterns vary across different economic sectors affecting overall market analysis"
+      ],
+      "correct_option_index": 3,
+      "correct_option_label": "D",
+      "answer": "It reveals how sentiment patterns vary across different economic sectors affecting overall market analysis"
+    },
+    {
+      "id": 14,
+      "topic": "Cryptocurrency sentiment (Reddit)",
+      "question": "What would be a robust approach to cryptocurrency sentiment analysis using Reddit data?",
+      "options": [
+        "Counting total comments",
+        "Combining sentiment scores with market-specific terminology analysis",
+        "Using only standard sentiment dictionaries",
+        "Analyzing only price correlations"
+      ],
+      "correct_option_index": 1,
+      "correct_option_label": "B",
+      "answer": "Combining sentiment scores with market-specific terminology analysis"
+    },
+    {
+      "id": 15,
+      "topic": "Earnings call transcripts",
+      "question": "Which approach is most appropriate for analyzing sentiment in earnings call transcripts?",
+      "options": [
+        "Simple word counting",
+        "Basic keyword matching",
+        "TF-IDF with context-aware sentiment analysis",
+        "Document length normalization"
+      ],
+      "correct_option_index": 2,
+      "correct_option_label": "C",
+      "answer": "TF-IDF with context-aware sentiment analysis"
+    },
+    {
+      "id": 16,
+      "topic": "CountVectorizer vs TfidfVectorizer",
+      "question": "What is the primary difference between CountVectorizer and TfidfVectorizer in text analysis?",
+      "options": [
+        "TfidfVectorizer considers term importance across corpus while CountVectorizer only counts term frequency",
+        "CountVectorizer works with numbers while TfidfVectorizer works with text",
+        "CountVectorizer is faster but less accurate",
+        "TfidfVectorizer can only work with English text"
+      ],
+      "correct_option_index": 0,
+      "correct_option_label": "A",
+      "answer": "TfidfVectorizer considers term importance across corpus while CountVectorizer only counts term frequency"
+    }
+  ]
+}
